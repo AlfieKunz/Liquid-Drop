@@ -107,13 +107,13 @@ def CellWidthWeightingFunction(r, r_0 = 0.18075432): #r_0 is the location of the
 #! ~~~~~~~~~~~~~~~~~~~~ PROGRAM SETTINGS ~~~~~~~~~~~~~~~~~~~~
 # (Relative) file path to retieve data from. Set to '' for full simulation mode.
 SAVEFILE = '' #'SimulationResults27112026-232818,Nr=10000,Nt=10000'
-SAVESIMULATION = True
+SAVESIMULATION = False
 PlottingMode = 2 # 0 for both, 1 for only interface evolution, 2 for only HP comparison.
-GlobalSpeedupMultiplier = 5
+GlobalSpeedupMultiplier = 10
 ZoomFactor = 1/4
 
-Nr = 1000
-NtMax = 1000
+Nr = 500
+NtMax = 2000
 #! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 # Sets up water-like configuration into a non-dimensionless constant. Afer this, we can remove all dimensions from further points.
@@ -123,10 +123,14 @@ U = 1.0
 mu_g = 1.8e-5
 mu_l = 1e-3
 m = 1.0 # rho * np.pi * R**3 * 4/3
+sigma = 72.8e-3 # Surface tension of water.
 
 ScalingFactor = 1.0
 St = ScalingFactor * rho * R * U / mu_g
-print(f"Stokes Number: {St:.2e}")
+We = rho * U**2 * R / sigma
+Re = rho * U * R / mu_l #? Is this mu_g or mu_l?
+delta = np.cbrt(mu_g / (mu_l * Re))
+print(f"Stokes Number: {St:.2e}, Weber Number: {We:.2e}, delta: {delta:.2e}.")
 
 
 
@@ -145,11 +149,14 @@ dr = np.diff(r) # The distance from the centre of each cell to the next.
 dpdr = np.zeros(Nr + 1) # dp/dr, held at cell edges.
 FVMMultiplier = St / (12.0 * r * CellWidth)
 
-#TODO: changing h_0 has massive variance! :()
+#TODO: changing h_0 has massive variance! :(
 h_0 = 0.01098925673 # 4e-2 # h_0 << R for weak parabolic effect. Note: HP has t = -8, corresponding to h_0 = 0.01098925673
 h = h_0 + 0.5 * r**2 #TODO: HP uses h_0 + r**2, I use h_0 + 0.5 * r**2?
 dhdt = np.full(Nr, -U)
 d2hdt2 = np.zeros(Nr)
+
+hFlux = np.zeros(Nr + 1)
+p_l = np.zeros(Nr)
 
 fPrime = np.zeros(Nr)
 gPrime = np.zeros(Nr)
@@ -176,12 +183,19 @@ if SAVEFILE == "":
         # Lubrication Method.
         AB = ConstructBandedMatrix()
         p = solve_banded((1, 1), AB, dhdt, check_finite=False)
+        
+        # Uses Bernoulli to equate p_l = p_g. To add surface tension, we consider p_l = p_g + kappa/We, where
+        # kappa = (1/r) d/dr (r dh/dr), and We is the Weber number.
+        hFlux[0] = 0 # Boundary condition: no flux at r = 0.
+        hFlux[1:-1] = rHalf[1:-1] * (np.diff(h) / dr)
+        hFlux[-1] = rHalf[-1]**2 # Boundary condition: no flux at r = 0.
+        p_l = p + ((1 / r) * (np.diff(hFlux) / CellWidth) - 2.0) / We
 
         # Calculates dp/dr (note: why can't we just embed this inside the matrix construction? Van der Walls??).
         # Boundary conditions (as in InitMatrix: no-flux at r = 0, p(r=N) = 0).
         dpdr[0] = 0.0 
-        dpdr[1:-1] = np.diff(p) / dr #* This only works if the cell size doesn't change much??
-        dpdr[-1] = -2 * p[-1] / CellWidth[-1]
+        dpdr[1:-1] = np.diff(p_l) / dr #* This only works if the cell size doesn't change much??
+        dpdr[-1] = -2 * p_l[-1] / CellWidth[-1] #TODO: should be p???
         
         # Plugs into Boundary Integral. #TODO: verify this :).
         f = rHalf * dpdr
@@ -203,7 +217,7 @@ if SAVEFILE == "":
         # Saves results for the p[t = n] and h[t = n] update, so that they can be outputted. Note that we make everything symmetric also! :)
         if (n % GlobalSpeedupMultiplier == 0):
             hResults.append(np.concatenate((h[::-1], h)))
-            pResults.append(np.concatenate((p[::-1], p)))
+            pResults.append(np.concatenate((p[::-1], p))) #TODO: Do I also store p_l? Compare this against HP and James!!
             dtResults.append(dt)
             tResults.append(t)
         
@@ -397,8 +411,6 @@ print(f"{"Plotting" if PlottingMode != 1 else "Skipping Plotting for"} Hicks & P
 # Hicks & Purvis (2010), Figs. 3(a), 3(b): Free-surface height f(r, t) and Interfacial pressure p(r, t).
 # Converts our time domain to Hicks & Purvis time: shifts by TouchdownTime, and apply dimensions to the variables:
 # HP gives f = ~f * cbrt{2} / delta^2  ,  t = ~t * cbrt{2} / delta^2  ,  p = delta * cbrt{2} ~p  ,  x = cbrt{2}^2 x~ / delta           , where delta = cbrt{mu_g / mu_l Re}
-Re = rho * U * R / mu_l #? Is this mu_g or mu_l?
-delta = np.cbrt(mu_g / (mu_l * Re))
 rPlot = rPlot[len(rPlot)//2:] / (np.cbrt(2)**2 * delta)
 hResults = hResults[:, hResults.shape[1]//2:] / (np.cbrt(2) * delta**2)
 pResults = pResults[:, pResults.shape[1]//2:] * delta / np.cbrt(2)
