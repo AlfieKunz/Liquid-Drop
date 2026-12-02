@@ -108,12 +108,13 @@ def CellWidthWeightingFunction(r, r_0 = 0.18075432): #r_0 is the location of the
 # (Relative) file path to retieve data from. Set to '' for full simulation mode.
 SAVEFILE = '' #'SimulationResults27112026-232818,Nr=10000,Nt=10000'
 SAVESIMULATION = False
-PlottingMode = 2 # 0 for both, 1 for only interface evolution, 2 for only HP comparison.
-GlobalSpeedupMultiplier = 10
+PlottingMode = 0 # 0 for both, 1 for only interface evolution, 2 for only HP comparison.
+GlobalSpeedupMultiplier = 100
 ZoomFactor = 1/4
 
-Nr = 500
-NtMax = 2000
+Nr = 2000
+NtMax = 20 * Nr
+AddSurfaceTension = True
 #! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 # Sets up water-like configuration into a non-dimensionless constant. Afer this, we can remove all dimensions from further points.
@@ -141,7 +142,7 @@ rMax = 1 # 0.3141361257 #for HP
 rFine = np.linspace(0, 1, (Nr * 100) + 1)
 CellMeshrho = cumulative_trapezoid(CellWidthWeightingFunction(rFine), rFine, initial=0.0)
 CellMeshrho /= CellMeshrho[-1] # Normalises the mesh density function.
-rHalf = np.interp(np.linspace(0, 1, Nr + 1), CellMeshrho, rFine) * rMax
+rHalf = np.linspace(0, 1, Nr + 1) #np.interp(np.linspace(0, 1, Nr + 1), CellMeshrho, rFine) * rMax
 CellWidth = np.diff(rHalf) # The width of each cell.
 
 r = rHalf[:-1] + CellWidth / 2 # Size Nr, the cell centers
@@ -164,6 +165,8 @@ gPrime = np.zeros(Nr)
 t = 0
 TouchdownTime = h_0 / U
 dt0 = 3.0 * TouchdownTime / NtMax  # Time for a rigid drop to descent 3x its height.
+dt_cap = 2.0 * np.sqrt(We * (np.min(CellWidth) / np.pi)**3) # Capillary wave ahhhhhh????????
+if AddSurfaceTension: dt0 = min(dt0, dt_cap)
 
 hResults = []
 pResults = []
@@ -184,12 +187,14 @@ if SAVEFILE == "":
         AB = ConstructBandedMatrix()
         p = solve_banded((1, 1), AB, dhdt, check_finite=False)
         
-        # Uses Bernoulli to equate p_l = p_g. To add surface tension, we consider p_l = p_g + kappa/We, where
-        # kappa = (1/r) d/dr (r dh/dr), and We is the Weber number.
-        hFlux[0] = 0 # Boundary condition: no flux at r = 0.
-        hFlux[1:-1] = rHalf[1:-1] * (np.diff(h) / dr)
-        hFlux[-1] = rHalf[-1]**2 # Boundary condition: no flux at r = 0.
-        p_l = p + ((1 / r) * (np.diff(hFlux) / CellWidth) - 2.0) / We
+        p_l = p # Uses Bernoulli to equate p_l = p_g.
+        if AddSurfaceTension:
+            # To add surface tension, we consider p_l = p_g + kappa/We, where
+            # kappa = (1/r) d/dr (r dh/dr), and We is the Weber number.
+            hFlux[0] = 0 # Boundary condition: no flux at r = 0.
+            hFlux[1:-1] = rHalf[1:-1] * (np.diff(h) / dr)
+            hFlux[-1] = rHalf[-1]**2 # Boundary condition: no flux at r = 0.
+            p_l += ((1 / r) * (np.diff(hFlux) / CellWidth) - 2.0) / We
 
         # Calculates dp/dr (note: why can't we just embed this inside the matrix construction? Van der Walls??).
         # Boundary conditions (as in InitMatrix: no-flux at r = 0, p(r=N) = 0).
@@ -210,8 +215,8 @@ if SAVEFILE == "":
         #     dt = min(dt, Acceldt * 0.1)
         
         dt_h = 0.01 * np.min(np.where(dhdt < 0, h / np.maximum(-dhdt, 1e-300), np.inf))
-        Max1ccel = np.max(np.abs(d2hdt2))
-        dt_u = 0.01 * np.max(np.abs(dhdt)) / Max1ccel if Max1ccel > 1e-12 else np.inf
+        Maxaccel = np.max(np.abs(d2hdt2))
+        dt_u = 0.01 * np.max(np.abs(dhdt)) / Maxaccel if Maxaccel > 1e-12 else np.inf
         dt = min(dt0, dt_h, dt_u)
         
         # Saves results for the p[t = n] and h[t = n] update, so that they can be outputted. Note that we make everything symmetric also! :)
