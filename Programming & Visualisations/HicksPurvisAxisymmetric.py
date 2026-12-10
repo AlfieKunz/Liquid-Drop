@@ -109,11 +109,11 @@ def CellWidthWeightingFunction(r, r_0 = 0.18075432): #r_0 is the location of the
 SAVEFILE = '' #'SimulationResults27112026-232818,Nr=10000,Nt=10000'
 SAVESIMULATION = False
 PlottingMode = 0 # 0 for both, 1 for only interface evolution, 2 for only HP comparison.
-GlobalSpeedupMultiplier = 100
-ZoomFactor = 1/4
+GlobalSpeedupMultiplier = 250
+ZoomFactor = 1
 
-Nr = 2000
-NtMax = 20 * Nr
+Nr = 500
+NtMax = 25000
 AddSurfaceTension = True
 #! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -142,7 +142,7 @@ rMax = 1 # 0.3141361257 #for HP
 rFine = np.linspace(0, 1, (Nr * 100) + 1)
 CellMeshrho = cumulative_trapezoid(CellWidthWeightingFunction(rFine), rFine, initial=0.0)
 CellMeshrho /= CellMeshrho[-1] # Normalises the mesh density function.
-rHalf = np.linspace(0, 1, Nr + 1) #np.interp(np.linspace(0, 1, Nr + 1), CellMeshrho, rFine) * rMax
+rHalf = np.interp(np.linspace(0, 1, Nr + 1), CellMeshrho, rFine) * rMax
 CellWidth = np.diff(rHalf) # The width of each cell.
 
 r = rHalf[:-1] + CellWidth / 2 # Size Nr, the cell centers
@@ -269,9 +269,16 @@ else: # Retrieve data from save file.
 #* 1) H&P use implicit finite-difference discretization with backward Euler on a much coarser grid than mine - is that why my corners are much rougher? Is mine better??
 #* 2) Relacing Implicit Euler with RK4 doesn't actually help much. But switching to this, plus a stricter h^3_min aware timestep should stop stiffness near touchdown.
 #* 3) My peaks are approx 5% bigger than H&P consistently... what's going on? Am I not getting the right data or conditions from the paper?
-#* 
+#*
 
-
+#* see if I can find the exact stoke's number, interface drop speed, etc etc.
+#* check with James and TD results with surface tension on.
+#* check papers on capillary waves and overturning like in the other papers.
+#* consolidate code to have multiple add-ons.
+#* plot square grid and see how close we are to toppling over: to what extent does our strange scheme of single-valued functions resist as the gradient goes to infinity, and overshoots, and it's this which gives the capillary wave motion.
+#* Implicit vs semi-implicit vs explicit schemes?
+#* Possibly migrate code to lots of subproblems, and then launch a graphing suite: make a full module, accept all data, etc.
+#* Make more plots for evolution of system over time, with lots of sample points and steps.
 
 
 
@@ -322,6 +329,7 @@ ax2Twin = ax2.twinx()
 CellWidthLine, = ax2Twin.plot(rPlot, 1 / (Nr * np.concatenate((CellWidth[::-1], CellWidth))), color='grey', ls=':', lw=1.4, alpha=0.6, label=r'Domain Cell Distribution $(1 / \Delta r)$')
 
 ax2.set_ylim(0, np.max(pResults) * 1.05)
+#ax2.set_xlim(-0.35, 0.35)
 ax2.set_xlabel(r'Position ($r/R$)')
 ax2.set_ylabel(r'Pressure ($p / \rho U^2$)')
 ax2Twin.set_ylabel(r'Cells per $N_r^{-1}$ Region')
