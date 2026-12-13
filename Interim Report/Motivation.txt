@@ -1,0 +1,10 @@
+pesticides
+recent experiments turns out that air is the thing to consider
+full navier stoeks shit
+different approach good potential flow and all these assumptions and lubrication and so we can do x y z - transform to 1D instead of 3D
+used in the past, no-one has actually considered the contract problem (fisjoint pressure)
+
+
+
+taking what's already been done and add more physics, more accurate
+but can do down avenue of HPC (but probably less important as we're pitching to physics people);
