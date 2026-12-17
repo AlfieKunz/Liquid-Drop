@@ -5,24 +5,30 @@ from matplotlib.colors import LogNorm
 from matplotlib.ticker import ScalarFormatter, LogLocator, StrMethodFormatter
 from matplotlib import cm
 from matplotlib.lines import Line2D
+from scipy.spatial import cKDTree
 
 from HPFig3ExtractedData import HPFig3aResults, HPFig3bResults
+import JSExtractedData as JSData
 
 
-#! ~~~~~~~~~~~~~~~~~~~~ PLOTTING SETTINGS ~~~~~~~~~~~~~~~~~~~~
-ZoomFactor = 1/4
-#! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-def LoadParams(St_in, We_in, delta_in, Nr_in, h_0_in, TouchdownTime_in, CellWidth_in):
+
+
+
+St = We = delta = Nr = h_0 = TouchdownTime = CellWidth = None
+rPlot = hResults = pResults = tResults = dtResults = None
+AllowedJSComparisonValues = ["None", "NoSurfaceTension", "YesSurfaceTension"]
+
+def LoadParams(St_in, We_in, Nr_in, h_0_in, TouchdownTime_in, CellWidth_in):
     global St, We, delta, Nr, h_0, TouchdownTime, CellWidth
-    Nr = Nr
+    Nr = Nr_in
     h_0 = h_0_in
     St = St_in
     We = We_in
-    delta = delta_in
+    delta = St ** (-1.0 / 3.0)
     TouchdownTime = TouchdownTime_in
     CellWidth = CellWidth_in
-
+    
 def LoadData(rResults_in, hResults_in, pResults_in, tResults_in, dtResults_in):
     global rPlot, hResults, pResults, tResults, dtResults
     rPlot = rResults_in
@@ -30,11 +36,40 @@ def LoadData(rResults_in, hResults_in, pResults_in, tResults_in, dtResults_in):
     pResults = pResults_in
     tResults = tResults_in
     dtResults = dtResults_in
+    
+def ScaleDataHP(OutputDebug = False, Mode = "HP"): # Mode = ["HP", "Intermediate"]
+    # Converts our time domain to Hicks & Purvis time: shifts by TouchdownTime, and apply dimensions to the variables:
+    # HP gives f = ~f * cbrt{2} / delta^2  ,  t = ~t * cbrt{2} / delta^2  ,  p = delta * cbrt{2} ~p  ,  x = cbrt{2}^2 x~ / delta           , where delta = cbrt{mu_g / mu_l Re}
+    c2 = np.cbrt(2)
+    half = len(rPlot) // 2
+    rBar = rPlot[half:] / (c2**2 * delta)
+    hBar = hResults[:, half:] / (c2 * delta**2)
+    pBar = pResults[:, half:] * delta / c2
+    tBar = (tResults - TouchdownTime) / (c2 * delta**2)
+    tPlotValues = np.arange(-6, 7) if Mode == "HP" else np.array([6, 8, 10, 15, 20, 30, 40])
+    if OutputDebug: print(f"Translated Time Domain: [{tBar[0]:.2f}, {tBar[-1]:.2f}]s. Expected: [{tPlotValues[0]:.2f}, {tPlotValues[-1]:.2f}]s")
+    return (rBar, hBar, pBar, tBar, tPlotValues)
+
+def ScaleDataJS(OutputDebug = False):
+    half = len(rPlot) // 2
+    rBar = rPlot[half:]
+    hBar = hResults[:, half:]
+    pBar = pResults[:, half:]
+    tBar = tResults - TouchdownTime
+    tPlotValues = [0.0, 0.1, 0.2, 0.3, 0.4, 0.49]
+    if OutputDebug: print(f"Translated Time Domain: [{tBar[0]:.2f}, {tBar[-1]:.2f}]. Expected: [{tPlotValues[0]:.2f}, {tPlotValues[-1]:.2f}]s")
+    return (rBar, hBar, pBar, tBar, tPlotValues)
 
 
 
 
-def PlotInterfaceEvolution(GlobalSpeedupMultiplier = 1):
+
+
+
+
+
+
+def PlotInterfaceEvolution(VideoLength = 10, fps=50, ZoomFactor = 0.25):
     print("Plotting Interface Evolution...")
     hMax = hResults.max()
     pMiddlePlot = np.array([result[len(result) // 2] for result in pResults])
@@ -130,8 +165,8 @@ def PlotInterfaceEvolution(GlobalSpeedupMultiplier = 1):
     axT.set(xlim=(0, 1), ylim=(0, 1), xticks=[], yticks=[], facecolor='0.93')
     #axT.set_title(r"Linear Progression of Simulation time $t$")
     axT.set_xlabel(r"Linear Progression of Simulation time $t$")
-    Frames = range(0, len(hResults), GlobalSpeedupMultiplier)
-
+    n_frames = min(len(hResults), max(2, int(VideoLength * fps)))
+    Frames = np.linspace(0, len(hResults) - 1, n_frames, dtype=int)
 
 
     Artists = (IMPlot, DropletMesh, DropletBoundary, PressureMap, RigidPressure, BRTracker, BRMarker, BRLabel, TRTracker, TRMarker, TRLabel, TimeBar)
@@ -153,7 +188,7 @@ def PlotInterfaceEvolution(GlobalSpeedupMultiplier = 1):
         TRMarker.set_data([t_f], [pMiddlePlot[frame]])
         return Artists
 
-    Animation = FuncAnimation(fig, DrawFrame, frames=Frames, interval=20, blit=True)
+    Animation = FuncAnimation(fig, DrawFrame, frames=Frames, interval=1000/fps, blit=True)
     # Suppresses some errors that appear during playback (exiting last frame early).
     _Step = Animation._step
     def QuietStep(*args):
@@ -170,79 +205,154 @@ def PlotInterfaceEvolution(GlobalSpeedupMultiplier = 1):
 
 
 
-def PlotHicksPurvisComparison(CompareHP = True, CompareJS = True):
+
+
+def PlotHicksPurvisFigure3(CompareHP = True, CompareJS = "None"):
+    # Supports CompareJS = ["None", "NoSurfaceTension", "YesSurfaceTension"]
     print("Plotting Hicks & Purvis Comparison...")
-    # Hicks & Purvis (2010), Figs. 3(a), 3(b): Free-surface height f(r, t) and Interfacial pressure p(r, t).
-    # Converts our time domain to Hicks & Purvis time: shifts by TouchdownTime, and apply dimensions to the variables:
-    # HP gives f = ~f * cbrt{2} / delta^2  ,  t = ~t * cbrt{2} / delta^2  ,  p = delta * cbrt{2} ~p  ,  x = cbrt{2}^2 x~ / delta           , where delta = cbrt{mu_g / mu_l Re}
-    rPlot = rPlot[len(rPlot)//2:] / (np.cbrt(2)**2 * delta)
-    hResults = hResults[:, hResults.shape[1]//2:] / (np.cbrt(2) * delta**2)
-    pResults = pResults[:, pResults.shape[1]//2:] * delta / np.cbrt(2)
-    tResults = (tResults - TouchdownTime) / (np.cbrt(2) * delta**2)
-    tPlotValues = np.arange(-6, 7)
-    print(f"Translated Time Domain: [{tResults[0]:.2f}, {tResults[-1]:.2f}]s.")
-
-
-
-    # import solver_suite as ss
-    # c2 = np.cbrt(2.0)
-    # t_end_hp6 = h_0 + 6.0 * (c2 * delta**2)  # stop exactly at t_HP = 6
-    # runs = {
-    #     "DtN (K_P+K_S) RK4":     ss.run_dtn_rk4(St, h_0, Nr=250, t_end=t_end_hp6),
-    #     "NtD (M^-1) RK4":        ss.run_ntd_rk4(St, h_0, Nr=250, t_end=t_end_hp6),
-    #     "NtD Crank-Nicolson":    ss.run_ntd_implicit(St, h_0, Nr=250, theta=0.5, t_end=t_end_hp6),
-    #     "NtD Backward Euler":    ss.run_ntd_implicit(St, h_0, Nr=250, theta=1.0, dt_max=0.1*(c2*delta**2), t_end=t_end_hp6),
-    #     "Fourier-Bessel RK4":    ss.run_fourier_bessel_rk4(St, h_0, Nr=240, n_modes=120, t_end=t_end_hp6),
-    #     "2D Cartesian DCT RK4":  ss.run_2d_cartesian_dct_rk4(St, h_0, N=48, t_end=t_end_hp6),
-    # }
-    # print(f"{'Solver':24s} | {'f(0)':>7s} | {'f_min':>7s} @ {'r_min':>5s} | {'p_max':>7s} @ {'r_pk':>5s}")
-    # print("-" * 68)
-    # for name, res in runs.items():
-    #     r_hp = res['r'] / (c2**2 * delta)
-    #     f_hp = res['h'][-1] / (c2 * delta**2)
-    #     p_hp = res['p'][-1] * delta / c2
-    #     i_min, i_max = np.argmin(f_hp), np.argmax(p_hp)
-    #     print(f"{name:24s} | {f_hp[0]:7.4f} | {f_hp[i_min]:7.4f} @ {r_hp[i_min]:5.3f} | {p_hp[i_max]:7.4f} @ {r_hp[i_max]:5.3f}")
-    # res = ss.run_ntd_implicit(St, h_0, Nr=300, theta=0.5, t_end=h_0 + 8.5 * (c2 * delta**2))
-    # rPlot    = np.concatenate((-res['r'][::-1], res['r']))
-    # hResults = np.hstack((res['h'][:, ::-1], res['h']))
-    # pResults = np.hstack((res['p'][:, ::-1], res['p']))
-    # tResults = res['t']
-    # dtResults = res['dt']
-
-
-
+    rSim, hSim, pSim, tSim, tPlotValues = ScaleDataHP(True)
+    JSResultsNoST = JSData.JSInnerWindow.get((1000, 0), {})
+    JSResultsST = JSData.JSInnerWindow.get((3, 0), {})
+    
     Styles = {-6:(1.5,(0,(4,1.6))), -5:(0.7,(0,(5,4))), -4:(0.8,(0,(1,2))), -3:(0.7,(0,(11,3,1.5,3))),
             -2:(0.7,(0,(7,4,1.5,4))), -1:(0.7,(0,(4,7))), 0:(1.5,'-'), 1:(0.7,(0,(10,3,2,3))),
             2:(0.7,(0,(5,3))), 3:(0.7,'-'), 4:(0.7,(0,(9,3))), 5:(0.7,(0,(4,4))), 6:(1.2,(0,(1,1)))}
     Colors = cm.viridis(np.linspace(0.05, 0.92, len(tPlotValues)))
-    fig,(ax1, ax2)=plt.subplots(2,1,figsize=(9.2,7.0),sharex=True,gridspec_kw=dict(height_ratios=[418,446],hspace=0.045))
-
+    
+    fig,(ax1, ax2)=plt.subplots(2,1,figsize=(9.2,7.4),sharex=True,gridspec_kw=dict(height_ratios=[418,446],hspace=0.06))
     for t, col in zip(tPlotValues, Colors):
-        # Hicks & Purvis (2010) reference points
-        r_ref_f, f_ref = HPFig3aResults[t]
-        r_ref_p, p_ref = HPFig3bResults[t]
-        lw,ls=Styles[t]
-        ax1.plot(r_ref_f, f_ref, color=col, lw=lw, ls=ls, solid_capstyle='butt')
-        ax2.plot(r_ref_p, p_ref, color=col, lw=lw, ls=ls, solid_capstyle='butt')
-        
+        if CompareHP:
+            # Hicks & Purvis (2010) reference points
+            rHPFig3a, hHPFig3a = HPFig3aResults[t]
+            rHPFig3b, pHPFig3b = HPFig3bResults[t]
+            lw,ls = Styles[t]
+            ax1.plot(rHPFig3a, hHPFig3a, color="0.55", lw=0.95, ls=":", zorder=1)
+            ax2.plot(rHPFig3b, pHPFig3b, color="0.55", lw=0.95, ls=":", zorder=1)
+        if CompareJS in AllowedJSComparisonValues and CompareJS != "None":
+            # James Sprittles reference points
+            JSResults = JSResultsST[t] if CompareJS == "YesSurfaceTension" else JSResultsNoST[t]
+            r_surf = JSResults.get("r_bar_shape", JSResults["r_bar"])
+            f_surf = JSResults.get("f_bar_shape", JSResults["f_bar"])
+            ax1.plot(r_surf, f_surf, color=col, ls="--", lw=1.35, zorder=3)
+            ax2.plot(JSResults["r_bar"], JSResults["p_bar"], color=col, ls="--", lw=1.35, zorder=3)
+            
         # Finds closest datapoint in simulation and attempts to draw it.
-        SimTimeIndex = np.abs(tResults - t).argmin()
-        ax1.plot(rPlot, hResults[SimTimeIndex], "-", color=col, lw=1.6)
-        ax2.plot(rPlot, pResults[SimTimeIndex], "-", color=col, lw=1.6)
+        SimTimeIndex = np.abs(tSim - t).argmin()
+        ax1.plot(rSim, hSim[SimTimeIndex], "-", color=col, lw=1.6, zorder=4)
+        ax2.plot(rSim, pSim[SimTimeIndex], "-", color=col, lw=1.6, zorder=4)
 
     # Match Hicks & Purvis Fig. 3 formatting
-    ax1.tick_params(direction='in',top=True,right=True,length=5)
-    ax1.set_xlim(0,5)
-    ax2.tick_params(direction='in',top=True,right=True,length=5)
-    ax2.set_xlim(0,5)
+    for ax in (ax1, ax2):
+        ax.tick_params(direction="in", top=True, right=True, length=5)
+        ax.set_xlim(0, 5)
     ax1.set_ylim(0,10); ax2.set_ylim(0,0.7)
     ax1.set_yticks(range(0,11,2)); ax2.set_yticks([0.1,0.2,0.3,0.4,0.5,0.6,0.7])
-    ax1.set_ylabel('Free-surface height $h$'); ax2.set_ylabel('Pressure $p$'); ax2.set_xlabel('Radius $r$')
+    ax1.set_ylabel(r"Liquid surface height $\bar{h}$"); ax2.set_ylabel(r"Gas pressure $\bar{p}$"); ax2.set_xlabel('Radius $r$')
     ax1.annotate('$t=-6$',xy=(1.5,8.3),xytext=(0.15,9.0),va='center',arrowprops=dict(arrowstyle='-',lw=1.5,ls='--'))
     ax1.annotate('$t=0$',xy=(2.38,5.72),xytext=(4.45,6.15),va='center',arrowprops=dict(arrowstyle='-',lw=1.5))
     ax1.annotate('$t=6$',xy=(3.0,1.97),xytext=(4.45,1.0),va='center',arrowprops=dict(arrowstyle='-',lw=1.2,ls=':'))
+    ax1.set_title(rf"Inner Region Comparison ($\bar{{t}} = -6 \dots 6$, {"Surface Tension: We = 3" if CompareJS == "YesSurfaceTension" else "No Surface Tension"})", loc="center")
 
-    legend_elements = [ Line2D([0], [0], color='black', lw=1.2, ls='--', label=r'H\&P'), Line2D([0], [0], color='black', lw=2.0, ls='-', label=r'Simulation') ]
+    legend_elements = [Line2D([0], [0], color='black', lw=1.8, ls='-', label=r'Simulation')]
+    if CompareHP: legend_elements.append(Line2D([0], [0], color='black', lw=1.2, ls=':', label='Hicks & Purvis'))
+    if CompareJS in AllowedJSComparisonValues and CompareJS != "None": legend_elements.append(Line2D([0], [0], color="black", lw=1.35, ls="--", label="James Sprittles"))
     ax2.legend(handles=legend_elements, loc='upper right', frameon=True)
+    plt.show()
+
+
+
+
+
+
+
+
+
+
+def PlotIntermediate():
+    # Plots the intermediate region between HP Figure 3a and the overturning solution below.
+    # JS only has data until 6s for We = 1000, so only do this when AddSurfaceTension = True
+    print("Plotting Intermediate Evolution...")
+    rSim, hSim, pSim, tSim, tPlotValues = ScaleDataHP(True, Mode="Intermediate")
+    JSResultsST = JSData.JSExtensionCloseUp.get(0, {}).get("t_bar", {})
+
+    Colors = cm.viridis(np.linspace(0.03, 0.97, len(tPlotValues)))
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8.2, 8.2), sharex=True, gridspec_kw=dict(hspace=0.10))
+    for t, col in zip(tPlotValues, Colors):
+        JSResult = JSResultsST[t]
+        fp, sp = JSResult["film"], JSResult["shape"]
+        if sp is not None:
+            ax1.plot(sp["r_bar"], sp["f_bar"], color=col, ls="--", lw=1.35, zorder=3, label=rf"$\bar{{t}}={t}$")
+        if fp is not None:
+            ax2.plot(fp["r_bar"], fp["p_bar"], color=col, ls="--", lw=1.35, zorder=3)
+
+        # Finds closest datapoint in simulation and attempts to draw it.
+        SimTimeIndex = np.abs(tSim - t).argmin()
+        ax1.plot(rSim, hSim[SimTimeIndex], "-", color=col, lw=1.7, zorder=4)
+        ax2.plot(rSim, pSim[SimTimeIndex], "-", color=col, lw=1.7, zorder=4)
+
+    ax1.set_yscale("log")
+    for ax in (ax1, ax2):
+        ax.set_xlim(0, 9)
+        ax.tick_params(direction="in", top=True, right=True, length=5)
+        ax.grid(alpha=0.25)
+    ax1.set_ylim(0.15, 160); ax2.set_ylim(0, 0.34)
+    ax1.set_ylabel(r"Liquid surface height $\bar{h}$"); ax2.set_ylabel(r"Gas pressure $\bar{p}$"); ax2.set_xlabel('Radius $r$')
+    ax1.set_title(rf"Intermediate Evolution ($\bar{{t}} = 6 \dots 40$, Surface Tension: We = 3)", loc="center")
+
+    ax1.legend(ncol=7, loc="lower left", frameon=False, fontsize=9)
+    legend_elements = [ Line2D([0], [0], color="black", lw=1.7, ls="-", label="Simulation"), Line2D([0], [0], color="black", lw=1.35, ls="--", label="James Sprittles"), ]
+    ax2.legend(handles=legend_elements, loc="upper right", frameon=True)
+    plt.show()
+
+
+
+
+
+
+
+
+
+
+def PlotOverturning():
+    # Plots overturning cappilary-wave model in outer drop coordinates (r/R, z/R, t after touchdown)
+    # Note that this ONLY happens when we have surface tension effects!!
+    print("Plotting Overturning Cappilary Wave Motion...")
+    rSim, hSim, _, tSim, tPlotValues = ScaleDataJS(True)
+    JSResultsST = JSData.JSDropScale.get(0, {})
+ 
+    Colors = cm.viridis(np.linspace(0.02, 0.92, len(tPlotValues)))
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8.2, 9.6), gridspec_kw=dict(hspace=0.18))
+    for t, col in zip(tPlotValues, Colors):
+        # James Sprittles reference points (Oh = 0, so we only go until t = 0.49 after touchdown)
+        JSResults = JSResultsST[t]
+        rJS = np.concatenate((-JSResults["r"][::-1], JSResults["r"]))
+        zJS = np.concatenate((JSResults["z"][::-1], JSResults["z"]))
+        ax1.plot(rJS, zJS, color=col, ls="--", lw=1.35, zorder=2)
+        ax2.plot(JSResults["r"], JSResults["z"], color=col, ls="--", lw=1.3, zorder=2)
+
+        # Finds closest datapoint in simulation and attempts to draw it.
+        SimTimeIndex = np.abs(tSim - t).argmin()
+        ax1.plot(rSim, hSim[SimTimeIndex], "-", color=col, lw=1.5, zorder=3)
+        ax2.plot(rSim, hSim[SimTimeIndex], "-", color=col, lw=1.5, zorder=3)
+        
+    # Match James formatting.
+    ax1.set_xlim(-1.8, 1.8)
+    ax1.set_ylim(0.0, 2.6)
+    ax1.set_aspect("equal", adjustable="box")
+    ax1.grid(alpha=0.25); ax2.grid(alpha=0.25)
+    ax1.set_ylabel("z / R"); ax2.set_ylabel("z / R")
+    ax1.set_xlabel("r / R"); ax2.set_xlabel("r / R")
+    ax2.set_xlim(0.0, 1.2); ax2.set_ylim(0.0, 0.65)
+    ax2.set_aspect("equal", adjustable="box")
+    ax1.set_title("Drop Scale (We = 3, Oh = 0): Full Drop & Near-Wall Capillary Waves", loc="center")
+    
+    
+    # Top shared time colorbar-legend matching drop_scale.png
+    time_elements = [Line2D([0], [0], color=col, lw=1.5, label=f"{t_val:g}") for col, t_val in zip(Colors, tPlotValues)]
+    fig.legend(
+        handles=time_elements, title="t (R/W after touchdown)", loc="upper center",
+        ncol=len(tPlotValues), frameon=False, handlelength=1.4, columnspacing=1.0, bbox_to_anchor=(0.5, 0.99),
+    )
+    legend_elements = [ Line2D([0], [0], color="black", lw=1.35, ls="--", label="James Sprittles"), Line2D([0], [0], color="black", lw=1.6, ls="-", label="Simulation"), ]
+    ax2.legend(handles=legend_elements, loc="upper left", frameon=True, fontsize=9)
     plt.show()

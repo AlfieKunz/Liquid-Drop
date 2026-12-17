@@ -102,38 +102,58 @@ def CellWidthWeightingFunction(r, r_0 = 0.18075432): #r_0 is the location of the
 # (Relative) file path to retieve data from. Set to '' for full simulation mode.
 SAVEFILE = '' #'SimulationResults27112026-232818,Nr=10000,Nt=10000'
 SAVESIMULATION = False
-PlottingMode = 2 # 0 for both, 1 for only interface evolution, 2 for only HP comparison.
-GlobalSpeedupMultiplier = 1
-
-Nr = 1500
-NtMax = 2000
-AddSurfaceTension = False
+SimulationConfig = "JS-ST" # ["Water", "Water-ST", "JS", "JS-ST"]
+PlottingConfig = "Graphs" # ["Evolution", "Graphs", "All"]
+GlobalSpeedupMultiplier = 1 # Make sure to increase this for larger NtMax, especially when saving simulations! :O
 #! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-# Sets up water-like configuration into a non-dimensionless constant. Afer this, we can remove all dimensions from further points.
-rho = 1e3
-R = 5e-4
-U = 1.0
-mu_g = 1.8e-5
-mu_l = 1e-3
-m = 1.0 # rho * np.pi * R**3 * 4/3
-sigma = 72.8e-3 # Surface tension of water.
 
-ScalingFactor = 1.0
-St = ScalingFactor * rho * R * U / mu_g
-We = rho * U**2 * R / sigma
-Re = rho * U * R / mu_l #? Is this mu_g or mu_l?
-delta = np.cbrt(mu_g / (mu_l * Re))
-print(f"Stokes Number: {St:.2e}, Weber Number: {We:.2e}, delta: {delta:.2e}.")
+if SimulationConfig.endswith("-ST"):
+    AddSurfaceTension = True
+    Nr = 512
+    NtMax = 25000
+else:
+    AddSurfaceTension = False
+    Nr = 2000
+    NtMax = 5000
+
+
+
+if SimulationConfig.startswith("Water"):
+    # Sets up water-like configuration into a non-dimensionless constant. Afer this, we can remove all dimensions from further points.
+    rho = 1e3
+    R = 5e-4
+    U = 1.0
+    mu_g = 1.8e-5
+    mu_l = 1e-3
+    m = 1.0 # rho * np.pi * R**3 * 4/3
+    sigma = 72.8e-3 # Surface tension of water.
+    
+    ScalingFactor = 1.0
+    St = ScalingFactor * rho * R * U / mu_g
+    We = rho * U**2 * R / sigma
+
+elif SimulationConfig.startswith("JS"):
+    # Sets up configuration to match JS results. Again, produces non-dimensional results.
+    St = 1e4
+    We = 3
+    #! should I make rMax = 1.5, to match drop_scale.png?
+
+else:
+    print("Invalid Simulation Configuration.")
+    raise SystemExit()
+
+# Re = rho * U * R / mu_l #? Is this mu_g or mu_l?
+print(f"Stokes Number: {St:.2e}, Weber Number: {We:.2e}.")
 
 
 
 
 # Use the equidistribution principle to distribute CellWidth, using CellWidthWeightingFunction(r) for r from 0 to 1.
 # Get a really good mesh of the CellWidthWeightingFunction function, rho(r).
-rMax = 1.0 # 0.3141361257 #for HP
+rMax = 1.0
 rFine = np.linspace(0, 1, (Nr * 100) + 1)
-CellMeshrho = cumulative_trapezoid(CellWidthWeightingFunction(rFine), rFine, initial=0.0)
+CellMeshrho = cumulative_trapezoid(CellWidthWeightingFunction(rFine * rMax), rFine, initial=0.0)
 CellMeshrho /= CellMeshrho[-1] # Normalises the mesh density function.
 rHalf = np.interp(np.linspace(0, 1, Nr + 1), CellMeshrho, rFine) * rMax
 CellWidth = np.diff(rHalf) # The width of each cell.
@@ -144,7 +164,7 @@ dpdr = np.zeros(Nr + 1) # dp/dr, held at cell edges.
 FVMMultiplier = St / (12.0 * r * CellWidth)
 
 #TODO: changing h_0 has massive variance! :(
-h_0 = 0.01098925673 # 4e-2 # h_0 << R for weak parabolic effect. Note: HP has t = -8, corresponding to h_0 = 0.01098925673
+h_0 = 8 * np.cbrt(2) * St ** (-2/3) # R-scaled HP. # 4e-2 # h_0 << R for weak parabolic effect. Note: HP has t = -8, corresponding to h_0 = 0.01098925673
 h = h_0 + 0.5 * r**2 #TODO: HP uses h_0 + r**2, I use h_0 + 0.5 * r**2?
 dhdt = np.full(Nr, -1.0)
 d2hdt2 = np.zeros(Nr)
@@ -156,9 +176,9 @@ fPrime = np.zeros(Nr)
 gPrime = np.zeros(Nr)
 
 t = 0
-TouchdownTime = h_0 / U
+TouchdownTime = h_0 / 1.0 # Non-dimensional.
 dt0 = 3.0 * TouchdownTime / NtMax  # Time for a rigid drop to descent 3x its height.
-dt_cap = 2.0 * np.sqrt(We * (np.min(CellWidth) / np.pi)**3) # Capillary wave ahhhhhh????????
+dt_cap = 0.75 * (2.0 * np.sqrt(We * (np.min(CellWidth) / np.pi)**3)) # Capillary wave ahhhhhh???????? #TODO Multiplied by 0.75 for safety: 0.45??
 if AddSurfaceTension: dt0 = min(dt0, dt_cap)
 
 hResults = []
@@ -273,7 +293,28 @@ else: # Retrieve data from save file.
 #* Possibly migrate code to lots of subproblems, and then launch a graphing suite: make a full module, accept all data, etc.
 #* Make more plots for evolution of system over time, with lots of sample points and steps.
 
+# AI thoughts on why my results differ from JS and HP:
+# Vs. JS (0.57): JS solves the full nonlinear spherical drop at St = 1e4, finite sphere curvature, and cutting off the film at hbar = 18.4,
+# which slightly softens the rebound and pressure peak compared to the linearised infinite half-space.
+# Vs. HP (2010) (0.47): HP's 2010 implicit backward-Euler / coarser-grid solver (and sensitivity to release height—starting at tBar_0 = -16 drops
+# p_max from 0.665 to 0.569!) yields a noticeably blunter peak at tBar = -6.
 
 
 
-Plot.LoadData
+
+
+
+# plotting time yay :D
+Plot.LoadParams(St, We, Nr, h_0, TouchdownTime, CellWidth)
+Plot.LoadData(rPlot, hResults, pResults, tResults, dtResults)
+
+if PlottingConfig in ["Evolution", "All"]:
+    Plot.PlotInterfaceEvolution()   
+     
+if PlottingConfig in ["Graphs", "All"]:
+    Plot.PlotHicksPurvisFigure3(True, "YesSurfaceTension" if AddSurfaceTension else "NoSurfaceTension")
+    if AddSurfaceTension:
+        Plot.PlotIntermediate()
+        Plot.PlotOverturning()
+
+if PlottingConfig not in ["Evolution", "Graphs", "All"]: print("Invalid Plotting Configuration.")
