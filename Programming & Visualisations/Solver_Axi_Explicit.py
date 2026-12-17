@@ -9,6 +9,14 @@ from scipy.integrate import cumulative_trapezoid
 
 import PlottingSuite as Plot
 
+import signal
+stop_requested = False
+def handle_sigint(signum, frame):
+    global stop_requested
+    stop_requested = True
+signal.signal(signal.SIGINT, handle_sigint)
+
+
 # import warnings
 # from scipy.integrate import IntegrationWarning
 # warnings.filterwarnings("ignore", category=IntegrationWarning)
@@ -93,21 +101,23 @@ def FluxCoefficientMinusHalf(i):
     return hIndexMinusHalf(i)**3 * rHalf[i]
 
 
-def CellWidthWeightingFunction(r, r_0 = 0.18075432): #r_0 is the location of the pressure asymptote (where the droplet touches the surface).
-    return np.exp(-2.0 * r) + 2.0 * np.exp(-(15.0 * (r - r_0))**2) #TODO: Replace 2.0 with 10.0 - 20.0 when we find out exactly where the asymptote is!!
-    return 1
+def MeshWeighFunctionAsymptote(r, r_kink): #r_0 is the location of the pressure asymptote (where the droplet touches the surface).
+    return np.exp(-2.0 * r) + 2.0 * np.exp(-(20.0 * (r - r_kink))**2) #TODO: Replace 2.0 with 10.0 - 20.0 when we find out exactly where the asymptote is!!
+def MeshWeighFunctionSmooth(r): # Smooth decaying function for when adding surface tension (but doesn't decay quite as much: capillary wave effects are everywhere!)
+    return np.exp(-0.6 * r) + 0.1 # Good balance of far-field pressure effects, whilst not clustering too tightly (capillary effects make dt tiny)
+
 
 
 #! ~~~~~~~~~~~~~~~~~~~~ PROGRAM SETTINGS ~~~~~~~~~~~~~~~~~~~~
 # (Relative) file path to retieve data from. Set to '' for full simulation mode.
-SAVEFILE = '' #'SimulationResults27112026-232818,Nr=10000,Nt=10000'
+SAVEFILE = '' #'SimulationResults17122026-205455,Nr=2000,Nt=4000,Config=Water'
 SAVESIMULATION = False
 SimulationConfig = "JS-ST" # ["Water", "Water-ST", "JS", "JS-ST"]
 PlottingConfig = "Graphs" # ["Evolution", "Graphs", "All"]
-CustomGridMesh = False #TODO: Change back to True when this is all working!
-GlobalSpeedupMultiplier = 50 # Make sure to increase this for larger NtMin, especially when saving simulations! :O
+CustomGridMesh = True
+GlobalSpeedupMultiplier = 25 # Make sure to increase this for larger NtMin, especially when saving simulations! :O
 tBar0 = -8.0
-rMax = 1.5 #TODO: should I make rMax = 1.5 (previously 1), to match drop_scale.png???
+rMax = 2.0 #TODO: should I make rMax = 1.5 (previously 1), to match drop_scale.png???
 #! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
@@ -124,6 +134,7 @@ if SimulationConfig.startswith("Water"):
     ScalingFactor = 1.0
     St = ScalingFactor * rho * R * U / mu_g
     We = rho * U**2 * R / sigma
+    # Re = rho * U * R / mu_l #? Is this mu_g or mu_l?
 
 elif SimulationConfig.startswith("JS"):
     # Sets up configuration to match JS results. Again, produces non-dimensional results.
@@ -133,26 +144,25 @@ elif SimulationConfig.startswith("JS"):
 else:
     raise SystemExit("Invalid Simulation Configuration.")
 
-# Re = rho * U * R / mu_l #? Is this mu_g or mu_l?
-print(f"Stokes Number: {St:.2e}, Weber Number: {We:.2e}.")
 
-
-HPTimeScalingFactor = np.cbrt(2) * St**(-2/3)
+HPTimeScalingFactor = np.cbrt(2) * St**(-2/3) # Multiplying time by this turns it from HP time to R/W time.
 #TODO: changing h_0 has massive variance! :(
 h_0 = abs(tBar0) * HPTimeScalingFactor # R-scaled HP. # 4e-2 # h_0 << R for weak parabolic effect. Note: HP has t = -8, corresponding to h_0 = 0.01098925673
-TouchdownTime = h_0 / 1.0 # Non-dimensional, in HP units.
+TouchdownTime = h_0 / 1.0 # Non-dimensional, in R/W units.
 
 if SimulationConfig.endswith("-ST"):
     AddSurfaceTension = True
     Nr = 512
-    NtMin = 1000
-    tEnd = TouchdownTime + 181.0 * HPTimeScalingFactor # Must reach overturning area at t=0.49, in OUR coordinates.
+    NtMin = 10000
+    tEnd = TouchdownTime + 40.5 * HPTimeScalingFactor # Must reach overturning area at t=0.49, in OUR coordinates. 40.5 or 181.1.
 else:
     AddSurfaceTension = False
     Nr = 2000
-    NtMin = 25000
-    tEnd = TouchdownTime + 6 * HPTimeScalingFactor # Must reach HP comparison figure results.
+    NtMin = 4000
+    tEnd = TouchdownTime + 6.1 * HPTimeScalingFactor # Must reach HP comparison figure results. 6.1
 
+print(f"Simulation Configured! Config:  Explicit ({SimulationConfig}), Mesh Resolution: {Nr}, Custom Mesh: {CustomGridMesh}, Total Simulated Time: {tEnd:.4f} (R/W).")
+print(f"                       Params:  Stokes Number: {St:.2e}, Weber Number: {f'{We:.2e}' if AddSurfaceTension else '∞'}.")
 
 
 
@@ -160,7 +170,15 @@ else:
 # Get a really good mesh of the CellWidthWeightingFunction function, rho(r).
 if CustomGridMesh:
     rFine = np.linspace(0, 1, (Nr * 100) + 1)
-    CellMeshrho = cumulative_trapezoid(CellWidthWeightingFunction(rFine * rMax), rFine, initial=0.0)
+    if AddSurfaceTension:
+        CellMeshrho = cumulative_trapezoid(MeshWeighFunctionSmooth(rFine * rMax), rFine, initial=0.0)
+    else:
+        # The pressure kink will form - asymptote: cluster all the points around this.
+        # The pre-factor comes from matching the characteristic scaling St**(-1/3) with the experimentally derived 
+        # r_kink^water = 0.18075432. I claim that this is the constant, and allows for rescaling for any St.
+        # Multiply by 0.9 as we approach from lower times - make sure we can still resolve it!
+        r_kink = 5.474188643 * St**(-1/3) * 0.9
+        CellMeshrho = cumulative_trapezoid(MeshWeighFunctionAsymptote(rFine * rMax, r_kink), rFine, initial=0.0)
     CellMeshrho /= CellMeshrho[-1] # Normalises the mesh density function.
     rHalf = np.interp(np.linspace(0, 1, Nr + 1), CellMeshrho, rFine) * rMax
 else:
@@ -183,8 +201,9 @@ fPrime = np.zeros(Nr)
 gPrime = np.zeros(Nr)
 
 t = 0
-dt0 = (tEnd / NtMin) * HPTimeScalingFactor
-dt_cap = 0.75 * (2.0 * np.sqrt(We * (np.min(CellWidth) / np.pi)**3)) # Capillary wave ahhhhhh???????? #TODO Multiplied by 0.75 for safety: 0.45??
+dt0 = (tEnd / NtMin)
+dt_cap = 0.5 * (2.0 * np.sqrt(We * (np.min(CellWidth) / np.pi)**3)) # Capillary wave ahhhhhh????????
+#TODO: multiplied by 0.5 for safety: had issues where the fastest resolved capillary wave slams into the outer boundary, spiking pressure and then bad.
 if AddSurfaceTension: dt0 = min(dt0, dt_cap)
 accumulated_dt = 0.0
 
@@ -203,7 +222,7 @@ if SAVEFILE == "":
 
     IterationCounter = 0
     st = time.time()
-    with tqdm(total=tEnd, desc="Running Lubrication + Boundary Integral Time Iteration") as pbar:
+    with tqdm(total=tEnd, desc="Running Lubrication + Boundary Integral Time Iteration", bar_format="{l_bar}{bar}| {n:.4f}/{total:.4f} R/W [{elapsed}<{remaining}]") as pbar:
         while t < tEnd:
             # Lubrication Method.
             AB = ConstructBandedMatrix()
@@ -264,16 +283,28 @@ if SAVEFILE == "":
             IterationCounter += 1
             if np.min(h) < h_0 * 1e-3:
                 EXITCode = 1
+                pbar.update(accumulated_dt)
                 break
-            if IterationCounter >= NtMin * 10000:
+            if IterationCounter >= 500000:
                 EXITCode = 2
+                pbar.update(accumulated_dt)
+                break
+            if dt <= 1e-12:
+                EXITCode = 3
+                pbar.update(accumulated_dt)
+                break
+            if stop_requested:
+                EXITCode = 4
+                pbar.update(accumulated_dt)
                 break
         
     ft = time.time()
     match EXITCode:
         case 0: print(f"Simulation Completed Normally, Reaching a Maximum Droplet Time of ({tEnd:.2f}).")
         case 1: print("Simulation Exited Early Due to Droplet Touching Solid.")
-        case 2: print(f"Simulation Exited Early as the Maximum Iteration Counter ({tEnd:.2f}) was Reached.")
+        case 2: print(f"Simulation Exited Early as the Maximum Iteration Counter ({IterationCounter}) was Reached.")
+        case 3: print(f"Simulation Exited Early as the Timestep ({dt:.2e}) was Too Low to Make Progress.")
+        case 4: print(f"Simulation Exited Early: User Input.")
             
     print(f"Simulation Completed in {ft - st:.2f}s! Simulation Time: {tResults[-1]:.4f}")
 
@@ -281,11 +312,11 @@ if SAVEFILE == "":
     rPlot = np.concatenate((-r[::-1], r))
     hResults, pResults, tResults, dtResults = np.array(hResults), np.array(pResults), np.array(tResults), np.array(dtResults)
     if SAVESIMULATION:
-        NewSaveFile = f'SimulationResults{datetime.datetime.now().strftime("%d%m%Y-%H%M%S")},Nr={Nr},Nt={NtMin},St={'Yes' if AddSurfaceTension else 'No'}.npz'
+        NewSaveFile = f'SimulationResults{datetime.datetime.now().strftime("%d%m%Y-%H%M%S")},Nr={Nr},Nt={NtMin},Config={SimulationConfig}.npz'
         np.savez_compressed('./Programming & Visualisations/SavedSimulations/' + NewSaveFile, rPlot=rPlot, hResults=hResults, pResults=pResults, tResults=tResults, dtResults=dtResults)
         print(f"Successfully Saved Simulation Results into file: {NewSaveFile}")
     
-    print(f"Predicted Pressure Asymptote at r = {rPlot[np.where(pResults[-1] == np.max(pResults[-1]))[-1]]}.")
+    if not AddSurfaceTension: print(f"Predicted Pressure Asymptote at r = {rPlot[np.where(pResults[-1] == np.max(pResults[-1]))[-1]]}.")
 
 else: # Retrieve data from save file.
     SaveData = np.load(f'./Programming & Visualisations/SavedSimulations/{SAVEFILE}.npz')
@@ -333,7 +364,7 @@ if PlottingConfig in ["Evolution", "All"]:
     Plot.PlotInterfaceEvolution()   
      
 if PlottingConfig in ["Graphs", "All"]:
-    Plot.PlotHicksPurvisFigure3(True, "YesSurfaceTension" if AddSurfaceTension else "NoSurfaceTension")
+    Plot.PlotHicksPurvisFigure3(True, "YesSurfaceTension" if AddSurfaceTension else "NoSurfaceTension", AddSurfaceTension)
     if AddSurfaceTension:
         Plot.PlotIntermediate()
         Plot.PlotOverturning()

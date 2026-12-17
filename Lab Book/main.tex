@@ -402,7 +402,7 @@
 	
 	
 	
-		\section{Methodology}
+	\section{Methodology}
 	
 	\subsection{Formation of the Problem}
 	Now we have non-dimensionalisd, we turn to the symmetries that allow for a simpler argument.
@@ -564,6 +564,12 @@
 	Combining this with our new expansions for equation \eqref{BIAQuad}, through expressions \eqref{BIANonSingular} and \eqref{BIASingular}, we produce the numerical method for solving \eqref{BoundaryIntegral}.
 	
 	Given this interface acceleration $\partial _{tt}h(r,t)$, we must finally integrate this in time to fit into the lubrication equation \eqref{LubricationND}... Actually no, form a 1st order ODE system for the state $y(t) = (h(t), w(t))$ with $dw/dt = d^2h/dt^2$ and let python do its thing! Just remember to use solve ivp with method="BDF" or "Radau"!
+	
+	
+	
+	\subsection{Numerical Methods}
+	We started with a fully explicit scheme, however this requires hurdling many stiffness arguments and restoring forces. Possible ones of this are the simple "droplet cannot, in a single step, move across the interface" (requires separate checks for velocity and distance), "capillary waves do something and we are therefore restricted by the frequency of these capillary waves", "something to do with lubrication and stiffness involved with making a dimple??"
+	Hence, due to the inherent stiffness of the program, encouraged by papers which are on the Teams chat we migrate to an implicit scheme, specifically ???
 
 
 	

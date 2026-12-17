@@ -69,7 +69,7 @@ def ScaleDataJS(OutputDebug = False):
 
 
 
-def PlotInterfaceEvolution(VideoLength = 10, fps=50, ZoomFactor = 0.25):
+def PlotInterfaceEvolution(VideoLength = 15, fps = 25, ZoomFactor = 0.75):
     print("Plotting Interface Evolution...")
     hMax = hResults.max()
     pMiddlePlot = np.array([result[len(result) // 2] for result in pResults])
@@ -89,7 +89,8 @@ def PlotInterfaceEvolution(VideoLength = 10, fps=50, ZoomFactor = 0.25):
     IMPlot = ax1.imshow(pResults[0][np.newaxis, :], extent=[rPlot[0], rPlot[-1], 0, hMax], aspect='auto', origin='lower',
                         cmap='plasma', norm=LogNorm(vmin=0.05, vmax=np.max(pResults)), interpolation='nearest')
     DropletXVertices = np.concatenate(([rPlot[0]], rPlot, [rPlot[-1]]))
-    DropletMesh = ax1.fill(DropletXVertices, np.concatenate(([hMax], hResults[0], [hMax])), color='paleturquoise', zorder=2)[0]
+    DropletXY = np.column_stack((DropletXVertices, np.concatenate(([hMax], hResults[0], [hMax])))) # Precomputation, for faster DrawUpdate.
+    DropletMesh = ax1.fill(DropletXY[:, 0], DropletXY[:, 1], color='paleturquoise', zorder=2)[0]
     DropletBoundary, = ax1.plot(rPlot, hResults[0], color='dodgerblue', lw=2.5, zorder=3)
 
     cbar = fig.colorbar(IMPlot, ax=ax1, fraction=0.035, pad=-0.05)
@@ -99,7 +100,7 @@ def PlotInterfaceEvolution(VideoLength = 10, fps=50, ZoomFactor = 0.25):
     cbar.ax.yaxis.set_major_locator(LogLocator(base=10, subs=(1, 2, 5)))
 
     ax1.set_xlim(-ZoomFactor, ZoomFactor)
-    ax1.set_ylim(0, np.max(hResults[0][VisibleRegion]) * 0.75)
+    ax1.set_ylim(0, np.max(hResults[0][VisibleRegion]) * 0.667)
     ax1.set_xlabel(r'Position ($r/R$)')
     ax1.set_ylabel(r'Dimensionless Height ($h/R$)')
     ax1.set_title('Droplet Interface Evolution')
@@ -134,7 +135,7 @@ def PlotInterfaceEvolution(VideoLength = 10, fps=50, ZoomFactor = 0.25):
     TRLabel = ax3.text(0.04, 0.95, '', transform=ax3.transAxes, va='top', fontsize=8.5, bbox=Box('purple'))
 
     ax3.set_xlim(tResults[0], tResults[-1])
-    ax3.set_xlabel(r'Time ($t U / R$)')
+    ax3.set_xlabel(r'Time ($t\ U / R$)')
     ax3.set_ylim(min(pMaxPlot) * 0.5, max(pMaxPlot) * 2.0)
     ax3.set_ylabel(r'Pressure ($p / \rho U^2$)')
     ax3.yaxis.set_major_formatter(StrMethodFormatter('{x:g}'))
@@ -146,12 +147,12 @@ def PlotInterfaceEvolution(VideoLength = 10, fps=50, ZoomFactor = 0.25):
 
 
 
-    # Bottom-right: Evolution of the time-step.
-    ax4.semilogy(tResults, dtResults, color='teal', lw=2.0)
+    # Bottom-right: Evolution of the time-step. Ignores the last step, as the implicit scheme automatically sets this to tEnd - t.
+    ax4.semilogy(tResults[:-2], dtResults[:-2], color='teal', lw=2.0)
     BRTracker = ax4.axvline(tResults[0], color='darkorange', ls='--', lw=1.5)
     BRMarker, = ax4.plot(tResults[0], dtResults[0], 'o', color='teal', ms=6, zorder=4)
     BRLabel = ax4.text(0.04, 0.08, '', transform=ax4.transAxes, fontsize=9, bbox=Box('teal'))
-    ax4.set_xlim(tResults[0], tResults[-1])
+    ax4.set_xlim(tResults[0], tResults[-2])
     ax4.set_xlabel(r'Time ($t U / R$)')
     ax4.set_ylim(min(dtResults) * 0.5, max(dtResults) * 2.0)
     ax4.set_ylabel(r'Timestep ($\Delta t$)')
@@ -173,7 +174,8 @@ def PlotInterfaceEvolution(VideoLength = 10, fps=50, ZoomFactor = 0.25):
     def DrawFrame(frame):
         h_f, p_f, t_f = hResults[frame], pResults[frame], tResults[frame]
         IMPlot.set_data(p_f[np.newaxis, :])
-        DropletMesh.set_xy(np.column_stack((DropletXVertices, np.concatenate(([hMax], h_f, [hMax])))))
+        DropletXY[1:-1, 1] = h_f
+        DropletMesh.set_xy(DropletXY)
         DropletBoundary.set_ydata(h_f)
         PressureMap.set_ydata(p_f)
 
@@ -207,7 +209,7 @@ def PlotInterfaceEvolution(VideoLength = 10, fps=50, ZoomFactor = 0.25):
 
 
 
-def PlotHicksPurvisFigure3(CompareHP = True, CompareJS = "None"):
+def PlotHicksPurvisFigure3(CompareHP = True, CompareJS = "None", SurfaceTension = True):
     # Supports CompareJS = ["None", "NoSurfaceTension", "YesSurfaceTension"]
     print("Plotting Hicks & Purvis Comparison...")
     rSim, hSim, pSim, tSim, tPlotValues = ScaleDataHP(True)
@@ -245,16 +247,16 @@ def PlotHicksPurvisFigure3(CompareHP = True, CompareJS = "None"):
     for ax in (ax1, ax2):
         ax.tick_params(direction="in", top=True, right=True, length=5)
         ax.set_xlim(0, 5)
-    ax1.set_ylim(0,10); ax2.set_ylim(0,0.7)
-    ax1.set_yticks(range(0,11,2)); ax2.set_yticks([0.1,0.2,0.3,0.4,0.5,0.6,0.7])
-    ax1.set_ylabel(r"Liquid surface height $\bar{h}$"); ax2.set_ylabel(r"Gas pressure $\bar{p}$"); ax2.set_xlabel('Radius $r$')
-    ax1.annotate('$t=-6$',xy=(1.5,8.3),xytext=(0.15,9.0),va='center',arrowprops=dict(arrowstyle='-',lw=1.5,ls='--'))
-    ax1.annotate('$t=0$',xy=(2.38,5.72),xytext=(4.45,6.15),va='center',arrowprops=dict(arrowstyle='-',lw=1.5))
-    ax1.annotate('$t=6$',xy=(3.0,1.97),xytext=(4.45,1.0),va='center',arrowprops=dict(arrowstyle='-',lw=1.2,ls=':'))
+    ax1.set_ylim(0,10); ax2.set_ylim(0, 0.5 if SurfaceTension else 0.7)
+    ax1.set_yticks(range(0,11,2)); ax2.set_yticks(np.arange(0.1, 0.5 if SurfaceTension else 0.7, 0.1))
+    ax1.set_ylabel(r"Liquid surface height $\bar{h}$"); ax2.set_ylabel(r"Gas pressure $\bar{p}$"); ax2.set_xlabel(r'Radius $\bar{r}$')
+    ax1.annotate(r'$\bar{t}=-6$', xy=(1.5,8.3), xytext=(0.15,9.0), va='center', arrowprops=dict(arrowstyle='-', lw=1.5, ls='--'))
+    ax1.annotate(r'$\bar{t}=0$', xy=(2.38,5.72), xytext=(4.45,6.15), va='center', arrowprops=dict(arrowstyle='-', lw=1.5))
+    ax1.annotate(r'$\bar{t}=6$', xy=(3.0,1.97), xytext=(4.45,1.0), va='center', arrowprops=dict(arrowstyle='-', lw=1.2, ls=':'))
     ax1.set_title(rf"Inner Region Comparison ($\bar{{t}} = -6 \dots 6$, {"Surface Tension: We = 3" if CompareJS == "YesSurfaceTension" else "No Surface Tension"})", loc="center")
 
     legend_elements = [Line2D([0], [0], color='black', lw=1.8, ls='-', label=r'Simulation')]
-    if CompareHP: legend_elements.append(Line2D([0], [0], color='black', lw=1.2, ls=':', label='Hicks & Purvis'))
+    if CompareHP: legend_elements.append(Line2D([0], [0], color='0.55', lw=1.2, ls=':', label='Hicks & Purvis'))
     if CompareJS in AllowedJSComparisonValues and CompareJS != "None": legend_elements.append(Line2D([0], [0], color="black", lw=1.35, ls="--", label="James Sprittles"))
     ax2.legend(handles=legend_elements, loc='upper right', frameon=True)
     plt.show()
@@ -280,10 +282,8 @@ def PlotIntermediate():
     for t, col in zip(tPlotValues, Colors):
         JSResult = JSResultsST[t]
         fp, sp = JSResult["film"], JSResult["shape"]
-        if sp is not None:
-            ax1.plot(sp["r_bar"], sp["f_bar"], color=col, ls="--", lw=1.35, zorder=3, label=rf"$\bar{{t}}={t}$")
-        if fp is not None:
-            ax2.plot(fp["r_bar"], fp["p_bar"], color=col, ls="--", lw=1.35, zorder=3)
+        ax1.plot(sp["r_bar"], sp["f_bar"], color=col, ls="--", lw=1.35, zorder=3)
+        ax2.plot(fp["r_bar"], fp["p_bar"], color=col, ls="--", lw=1.35, zorder=3)
 
         # Finds closest datapoint in simulation and attempts to draw it.
         SimTimeIndex = np.abs(tSim - t).argmin()
@@ -296,10 +296,11 @@ def PlotIntermediate():
         ax.tick_params(direction="in", top=True, right=True, length=5)
         ax.grid(alpha=0.25)
     ax1.set_ylim(0.15, 160); ax2.set_ylim(0, 0.34)
-    ax1.set_ylabel(r"Liquid surface height $\bar{h}$"); ax2.set_ylabel(r"Gas pressure $\bar{p}$"); ax2.set_xlabel('Radius $r$')
+    ax1.set_ylabel(r"Liquid surface height $\bar{h}$"); ax2.set_ylabel(r"Gas pressure $\bar{p}$"); ax2.set_xlabel(r'Radius $\bar{r}$')
     ax1.set_title(rf"Intermediate Evolution ($\bar{{t}} = 6 \dots 40$, Surface Tension: We = 3)", loc="center")
 
-    ax1.legend(ncol=7, loc="lower left", frameon=False, fontsize=9)
+    time_handles = [Line2D([0], [0], color=col, lw=1.8, label=rf"$\bar{{t}}={t}$") for t, col in zip(tPlotValues, Colors)]
+    ax1.legend(handles=time_handles, ncol=len(tPlotValues), loc="lower center", frameon=False, fontsize=9, handlelength=1.5, columnspacing=1.0)
     legend_elements = [ Line2D([0], [0], color="black", lw=1.7, ls="-", label="Simulation"), Line2D([0], [0], color="black", lw=1.35, ls="--", label="James Sprittles"), ]
     ax2.legend(handles=legend_elements, loc="upper right", frameon=True)
     plt.show()
@@ -332,7 +333,7 @@ def PlotOverturning():
 
         # Finds closest datapoint in simulation and attempts to draw it.
         SimTimeIndex = np.abs(tSim - t).argmin()
-        ax1.plot(rSim, hSim[SimTimeIndex], "-", color=col, lw=1.5, zorder=3)
+        ax1.plot(rPlot, hResults[SimTimeIndex], "-", color=col, lw=1.5, zorder=3) # Plots full results: symmetric plot.
         ax2.plot(rSim, hSim[SimTimeIndex], "-", color=col, lw=1.5, zorder=3)
         
     # Match James formatting.
@@ -341,7 +342,7 @@ def PlotOverturning():
     ax1.set_aspect("equal", adjustable="box")
     ax1.grid(alpha=0.25); ax2.grid(alpha=0.25)
     ax1.set_ylabel("z / R"); ax2.set_ylabel("z / R")
-    ax1.set_xlabel("r / R"); ax2.set_xlabel("r / R")
+    ax1.set_xlabel("x / R"); ax2.set_xlabel("r / R")
     ax2.set_xlim(0.0, 1.2); ax2.set_ylim(0.0, 0.65)
     ax2.set_aspect("equal", adjustable="box")
     ax1.set_title("Drop Scale (We = 3, Oh = 0): Full Drop & Near-Wall Capillary Waves", loc="center")
@@ -353,6 +354,6 @@ def PlotOverturning():
         handles=time_elements, title="t (R/W after touchdown)", loc="upper center",
         ncol=len(tPlotValues), frameon=False, handlelength=1.4, columnspacing=1.0, bbox_to_anchor=(0.5, 0.99),
     )
-    legend_elements = [ Line2D([0], [0], color="black", lw=1.35, ls="--", label="James Sprittles"), Line2D([0], [0], color="black", lw=1.6, ls="-", label="Simulation"), ]
+    legend_elements = [ Line2D([0], [0], color="black", lw=1.6, ls="-", label="Simulation"), Line2D([0], [0], color="black", lw=1.35, ls="--", label="James Sprittles"), ]
     ax2.legend(handles=legend_elements, loc="upper left", frameon=True, fontsize=9)
     plt.show()
