@@ -15,12 +15,12 @@ import JSExtractedData as JSData
 
 
 
-St = We = delta = Nr = h_0 = TouchdownTime = CellWidth = None
+St = We = delta = Nr = h_0 = TouchdownTime = CellWidth = rMax = None
 rPlot = hResults = pResults = tResults = dtResults = None
 AllowedJSComparisonValues = ["None", "NoSurfaceTension", "YesSurfaceTension"]
 
-def LoadParams(St_in, We_in, Nr_in, h_0_in, TouchdownTime_in, CellWidth_in):
-    global St, We, delta, Nr, h_0, TouchdownTime, CellWidth
+def LoadParams(St_in, We_in, Nr_in, h_0_in, TouchdownTime_in, CellWidth_in, rMax_in):
+    global St, We, delta, Nr, h_0, TouchdownTime, CellWidth, rMax
     Nr = Nr_in
     h_0 = h_0_in
     St = St_in
@@ -28,6 +28,7 @@ def LoadParams(St_in, We_in, Nr_in, h_0_in, TouchdownTime_in, CellWidth_in):
     delta = St ** (-1.0 / 3.0)
     TouchdownTime = TouchdownTime_in
     CellWidth = CellWidth_in
+    rMax = rMax_in
     
 def LoadData(rResults_in, hResults_in, pResults_in, tResults_in, dtResults_in):
     global rPlot, hResults, pResults, tResults, dtResults
@@ -69,13 +70,13 @@ def ScaleDataJS(OutputDebug = False):
 
 
 
-def PlotInterfaceEvolution(VideoLength = 15, fps = 25, ZoomFactor = 0.75):
+def PlotInterfaceEvolution(VideoLength = 15, fps = 25, ZoomFactor = 0.5):
     print("Plotting Interface Evolution...")
     hMax = hResults.max()
     pMiddlePlot = np.array([result[len(result) // 2] for result in pResults])
     pMaxPlot = np.array([np.max(result) for result in pResults])
 
-    VisibleRegion = np.abs(rPlot) <= ZoomFactor
+    VisibleRegion = np.abs(rPlot) <= ZoomFactor * rMax
     # The rigid drop only exists until it hits the film. As the rigid film descends with velocity U = -1, this happens at t = h_0.
     RigidTime = tResults[tResults < h_0]
     Rigidp = lambda t, r: 3.0 / (St * (h_0 - t + 0.5 * r**2)**2)  #TODO: Analytic rigid-drop pressure: CHECK!!!!!
@@ -99,7 +100,7 @@ def PlotInterfaceEvolution(VideoLength = 15, fps = 25, ZoomFactor = 0.75):
     cbar.ax.yaxis.set_major_formatter(ScalarFormatter())
     cbar.ax.yaxis.set_major_locator(LogLocator(base=10, subs=(1, 2, 5)))
 
-    ax1.set_xlim(-ZoomFactor, ZoomFactor)
+    ax1.set_xlim(-ZoomFactor * rMax, ZoomFactor * rMax)
     ax1.set_ylim(0, np.max(hResults[0][VisibleRegion]) * 0.667)
     ax1.set_xlabel(r'Position ($r/R$)')
     ax1.set_ylabel(r'Dimensionless Height ($h/R$)')

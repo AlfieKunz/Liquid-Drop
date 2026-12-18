@@ -110,14 +110,14 @@ def MeshWeighFunctionSmooth(r): # Smooth decaying function for when adding surfa
 
 #! ~~~~~~~~~~~~~~~~~~~~ PROGRAM SETTINGS ~~~~~~~~~~~~~~~~~~~~
 # (Relative) file path to retieve data from. Set to '' for full simulation mode.
-SAVEFILE = '' #'SimulationResults17122026-205455,Nr=2000,Nt=4000,Config=Water'
+SAVEFILE = '' #'SimulationResults18122026-004242,Nr=1000,Nt=100000,Config=JS-ST' #'SimulationResults17122026-205455,Nr=2000,Nt=4000,Config=Water'
 SAVESIMULATION = False
 SimulationConfig = "JS-ST" # ["Water", "Water-ST", "JS", "JS-ST"]
-PlottingConfig = "Graphs" # ["Evolution", "Graphs", "All"]
+PlottingConfig = "All" # ["Evolution", "Graphs", "All"]
 CustomGridMesh = True
 GlobalSpeedupMultiplier = 25 # Make sure to increase this for larger NtMin, especially when saving simulations! :O
 tBar0 = -8.0
-rMax = 2.0 #TODO: should I make rMax = 1.5 (previously 1), to match drop_scale.png???
+rMax = 5.0 #TODO: should I make rMax = 1.5 (previously 1), to match drop_scale.png???
 #! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
@@ -152,9 +152,9 @@ TouchdownTime = h_0 / 1.0 # Non-dimensional, in R/W units.
 
 if SimulationConfig.endswith("-ST"):
     AddSurfaceTension = True
-    Nr = 512
+    Nr = 1500
     NtMin = 10000
-    tEnd = TouchdownTime + 40.5 * HPTimeScalingFactor # Must reach overturning area at t=0.49, in OUR coordinates. 40.5 or 181.1.
+    tEnd = TouchdownTime + 181.5 * HPTimeScalingFactor # Must reach overturning area at t=0.49, in OUR coordinates. 40.5 or 181.5.
 else:
     AddSurfaceTension = False
     Nr = 2000
@@ -285,11 +285,11 @@ if SAVEFILE == "":
                 EXITCode = 1
                 pbar.update(accumulated_dt)
                 break
-            if IterationCounter >= 500000:
-                EXITCode = 2
-                pbar.update(accumulated_dt)
-                break
-            if dt <= 1e-12:
+            # if IterationCounter >= 500000:
+            #     EXITCode = 2
+            #     pbar.update(accumulated_dt)
+            #     break
+            if dt <= 1e-12 and abs(t - tEnd) > 1e-12:
                 EXITCode = 3
                 pbar.update(accumulated_dt)
                 break
@@ -357,7 +357,7 @@ else: # Retrieve data from save file.
 
 
 # plotting time yay :D
-Plot.LoadParams(St, We, Nr, h_0, TouchdownTime, CellWidth)
+Plot.LoadParams(St, We, Nr, h_0, TouchdownTime, CellWidth, rMax)
 Plot.LoadData(rPlot, hResults, pResults, tResults, dtResults)
 
 if PlottingConfig in ["Evolution", "All"]:

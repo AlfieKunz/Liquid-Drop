@@ -215,9 +215,9 @@
 	\end{equation}
 	Scaling radial lengths by the drop radius $R$, film thickness by $H$, time by $R/U$, and pressures by the liquid inertial scale $\rho_l U^2$, this can be expressed in non-dimensional form as:
 	\begin{equation}\label{LubricationND}
-		\frac{\partial h(r,t)}{\partial t} = \frac{1}{r}\frac{\partial }{\partial r}\left( \frac{\text{St}}{12} rh^3 \frac{\partial p_g(r,t)}{\partial r} \right),
+		\frac{\partial h(r,t)}{\partial t} = \frac{\text{St}}{12} \frac{1}{r}\frac{\partial q(r,t)}{\partial r} := \frac{\text{St}}{12} \frac{1}{r}\frac{\partial }{\partial r}\left(  rh^3 \frac{\partial p_g(r,t)}{\partial r} \right),
 	\end{equation}
-	where $\text{St} = \frac{\rho_l R U}{\mu_g}$ is the Stokes number.
+	where $\text{St} = \frac{\rho_l R U}{\mu_g}$ is the Stokes number, and $q$ is the effective radial flux through the gas.
 	
 	
 	
@@ -412,14 +412,7 @@
 	Again, we can consider normal impact as even oblique impacts are normal to leading order!
 	Also, assume that the initial pressure in the gas is $p = 0$.
 	
-	Consider the discretisation of the $r$ axis, where we keep $r_i$ at the centre of cells of width $\Delta r_i$. Note that this means that the point $r = 0$ (represented by $r_{-1/2}$) is never actually covered by a spline, instead only being a point we evaluate the kernel $\mathcal{K}$ with!
-
-	The lubrication equation \eqref{LubricationND} and boundary integral formula \eqref{BoundaryIntegral} coupled to form an iterative method. Given the initial condition of the downward moving drop in the far field, we update the pressure via \eqref{LubricationND}, then use this pressure to update the interface via \eqref{BoundaryIntegral}, etc etc.
-	\todo[inline, color=pink]{Something about picking a predictor step?}
-	
-	Common to use the equidistribution principle using a mesh density function $\rho(r)$ with $\int^R_0 \rho(r) \ dr = N$, s.t $\Delta r_i = r_{i+1/2} - r_{i-1/2} \approx \frac{1}{\rho(r_i)}$. I propose $\rho(r) = e^{-2r} + 2e^{-(15(r-r_0)^2}$, with $r_0$ as the position of the dimple radius (rather, the dimple half-length $\ell/2$)??
-	
-	\subsection{Numerical Evaluation of the Boundary Integral \eqref{BoundaryIntegral}}
+	\subsection{Numerical Evaluation of the Boundary Integral \eqref{BoundaryIntegral}} \label{sec:AffineApprox}
 	In the derivation as outlined in \ref{sec:CauchyPV}, we use the Cauchy Principal Value to evaluate the elliptical integral singularities. This is an exact expression, but as FVM methods are of order $O(\Delta r^2)$, we can make a much cheaper approximation and still generate the same results to leading order, as long as all the integrand components are of order $O(\Delta r^2)$! Specifically, we will assume that the function $f(r) := r \frac{\partial p_l(r,0)}{\partial r}$ varies \underline{linearly} across a cell of size $\Delta r_j$ (see the verification below), where
 	\begin{subequations}
 		\label{fFVMDefinition}
@@ -568,8 +561,184 @@
 	
 	
 	\subsection{Numerical Methods}
-	We started with a fully explicit scheme, however this requires hurdling many stiffness arguments and restoring forces. Possible ones of this are the simple "droplet cannot, in a single step, move across the interface" (requires separate checks for velocity and distance), "capillary waves do something and we are therefore restricted by the frequency of these capillary waves", "something to do with lubrication and stiffness involved with making a dimple??"
+	Combining equations \eqref{LubricationND} and \eqref{BoundaryIntegral} forms a coupled system: given initial conditions for the droplet interface (a weak parabolic, as previously covered) we update the pressure via \eqref{LubricationND}, then use this to update the interface via \eqref{BoundaryIntegral}, continuing for an arbitrary temporal domain.
+	\todo[inline, color=pink]{Something about picking a predictor step?}
+	
+	We first discretise the arbitrary spacial domain $r \in [0, R]$ using the Finite Volume Method (FVM), by enforcing divergence-free flow within each cell $i$, centred at $r_i$ with length $s_i$ (we don't need to define a notion of cell `width', as the problem is 1D). Relevant differential operators in equations \eqref{LubricationND} and \eqref{BoundaryIntegral} require the notion of half-cell indices, which for operations defined on affine functions can simply be expressed as the weighted average of the function evaluated at the left and right faces respectively. Hence, we use our discretisation to form a `half-grid' notation, at points $r_{i\pm 1/2}$ enclosing a central-point distance of $\Delta r_i$.
+	
+	\begin{figure}[htbp]
+		\centering
+		\begin{tikzpicture}[
+			>=Latex,
+			font=\normalsize,
+			cellwall/.style={draw=gridgray, line width=1.1pt},
+			guideline/.style={draw=gridgray!45, densely dotted, line width=0.7pt},
+			yellowdot/.style={circle, fill=amberdot, draw=amberdark, line width=0.8pt, inner sep=2.4pt},
+			greendot/.style={circle, fill=greendot, draw=greendark, line width=0.8pt, inner sep=2.4pt},
+			reddot/.style={circle, fill=reddot, draw=reddark, line width=0.8pt, inner sep=2.6pt},
+			topbrace/.style={draw=greenmain, line width=1.1pt, line cap=round,
+				decorate, decoration={brace, amplitude=6pt, raise=0pt}},
+			botbrace/.style={draw=amberline, line width=1.1pt, line cap=round,
+				decorate, decoration={brace, amplitude=6pt, mirror, raise=0pt}},
+			]
+			
+			\definecolor{gridgray}{HTML}{334155}
+			\definecolor{amberline}{HTML}{C27803}
+			\definecolor{amberdot}{HTML}{FBBF24}
+			\definecolor{amberdark}{HTML}{B45309}
+			\definecolor{greenmain}{HTML}{15803D}
+			\definecolor{greendot}{HTML}{22C55E}
+			\definecolor{greendark}{HTML}{166534}
+			\definecolor{bluecurve}{HTML}{2563EB}
+			\definecolor{redline}{HTML}{DC2626}
+			\definecolor{reddot}{HTML}{EF4444}
+			\definecolor{reddark}{HTML}{991B1B}
+			
+			% --- Geometry parameters ---
+			% Cell interface x-coordinates: r_{-1/2}, r_{1/2}, r_{3/2}, r_{5/2}, r_{7/2}
+			\pgfmathsetmacro{\xA}{0.0}
+			\pgfmathsetmacro{\xB}{2.5}
+			\pgfmathsetmacro{\xC}{7.3}
+			\pgfmathsetmacro{\xD}{9.9}
+			\pgfmathsetmacro{\xE}{11.2}
+			
+			% Cell center x-coordinates: r_0, r_1, r_2, r_3
+			\pgfmathsetmacro{\rZero}{0.5*(\xA+\xB)}
+			\pgfmathsetmacro{\rOne}{0.5*(\xB+\xC)}
+			\pgfmathsetmacro{\rTwo}{0.5*(\xC+\xD)}
+			\pgfmathsetmacro{\rThree}{0.5*(\xD+\xE)}
+			
+			% Vertical coordinates
+			\pgfmathsetmacro{\cellH}{2.70}
+			\pgfmathsetmacro{\ymid}{0.5*\cellH}
+			\pgfmathsetmacro{\yTopBrace}{3.70}
+			\pgfmathsetmacro{\yBotBrace}{-0.46}
+			
+			% Analytic blue curve f(r) = c0 + c1 * exp(k * r) passing through (r_1, yOne) and (r_2, yTwo)
+			\pgfmathsetmacro{\kVal}{0.52}
+			\pgfmathsetmacro{\yOne}{0.50}
+			\pgfmathsetmacro{\yTwo}{4.85}
+			\pgfmathsetmacro{\cOne}{(\yTwo - \yOne) / (exp(\kVal*\rTwo) - exp(\kVal*\rOne))}
+			\pgfmathsetmacro{\cZero}{\yOne - \cOne * exp(\kVal*\rOne)}
+			
+			% Exact blue curve value and linearly interpolated red value at r_{3/2} = \xC
+			\pgfmathsetmacro{\yBlueMid}{\cZero + \cOne * exp(\kVal*\xC)}
+			\pgfmathsetmacro{\yRedMid}{\yOne + (\yTwo - \yOne) * (\xC - \rOne) / (\rTwo - \rOne)}
+			
+			% --- 1. Grid cells ---
+			\draw[cellwall] (\xA, 0) rectangle (\xE, \cellH);
+			\draw[cellwall] (\xB, 0) -- (\xB, \cellH);
+			\draw[cellwall] (\xC, 0) -- (\xC, \cellH);
+			\draw[cellwall] (\xD, 0) -- (\xD, \cellH);
+			
+			% --- 2. Subtle vertical alignment guide lines ---
+			\draw[guideline] (\rZero, \cellH) -- (\rZero, \yTopBrace - 0.06);
+			\draw[guideline] (\rOne, \cellH) -- (\rOne, \yTopBrace - 0.06);
+			\draw[guideline] (\rTwo, \cellH) -- (\rTwo, \yTwo);
+			\draw[guideline] (\rThree, \cellH) -- (\rThree, \yTopBrace - 0.06);
+			\draw[guideline] (\rOne, \ymid) -- (\rOne, \yOne);
+			\draw[guideline] (\xC, \cellH) -- (\xC, \yRedMid);
+			
+			% --- 3. Bottom braces (cell widths S_i) ---
+			\draw[botbrace] (\xA + 0.06, \yBotBrace) -- (\xB - 0.06, \yBotBrace)
+			node[midway, below=8pt, text=amberline] {$s_0$};
+			\draw[botbrace] (\xB + 0.06, \yBotBrace) -- (\xC - 0.06, \yBotBrace)
+			node[midway, below=8pt, text=amberline] {$s_1$};
+			\draw[botbrace] (\xC + 0.06, \yBotBrace) -- (\xD - 0.06, \yBotBrace)
+			node[midway, below=8pt, text=amberline] {$s_2$};
+			\draw[botbrace] (\xD + 0.06, \yBotBrace) -- (\xE - 0.06, \yBotBrace)
+			node[midway, below=8pt, text=amberline] {$s_3$};
+			
+			% --- 4. Top braces (center-to-center spacings \Delta r_i) ---
+			\draw[topbrace] (\rZero + 0.04, \yTopBrace) -- (\rOne - 0.04, \yTopBrace)
+			node[midway, above=8pt, text=greenmain] {$\Delta r_0$};
+			\draw[topbrace] (\rOne + 0.04, \yTopBrace) -- (\rTwo - 0.04, \yTopBrace)
+			node[midway, above=8pt, text=greenmain] {$\Delta r_1$};
+			\draw[topbrace] (\rTwo + 0.04, \yTopBrace) -- (\rThree - 0.04, \yTopBrace)
+			node[midway, above=8pt, text=greenmain] {$\Delta r_2$};
+			
+			% --- 5. Domain boundary labels r = 0 and r = N ---
+			\node[text=amberline, anchor=base] at (\xA, \yTopBrace + 0.25) {$r = 0$};
+			\node[text=amberline, anchor=base] at (\xE, \yTopBrace + 0.25) {$r = N$};
+			\draw[guideline, draw=amberline!60] (\xA, \cellH + 0.06) -- (\xA, \yTopBrace + 0.08);
+			\draw[guideline, draw=amberline!60] (\xE, \cellH + 0.06) -- (\xE, \yTopBrace + 0.08);
+			
+			% --- 6. Blue function curve f(r) and red linear interpolation ---
+			\draw[bluecurve, line width=1.6pt, line cap=round, smooth, samples=100, domain=1.15:9.05]
+			plot (\x, {\cZero + \cOne * exp(\kVal * \x)});
+			
+			\draw[redline, line width=1.4pt] (\rOne, \yOne) -- (\rTwo, \yTwo);
+			
+			% --- 7. Cell center dots and labels (green) ---
+			\node[greendot] (c0) at (\rZero, \ymid) {};
+			\node[greendot] (c1) at (\rOne, \ymid) {};
+			\node[greendot] (c2) at (\rTwo, \ymid) {};
+			\node[greendot] (c3) at (\rThree, \ymid) {};
+			
+			\node[text=greenmain, above=5pt] at (c0) {$r_0$};
+			\node[text=greenmain, above=5pt] at (c1) {$r_1$};
+			\node[text=greenmain, above=5pt] at (c2) {$r_2$};
+			\node[text=greenmain, above=5pt] at (c3) {$r_3$};
+			
+			% --- 8. Cell interface dots and labels (amber/yellow) ---
+			\node[yellowdot] (w0) at (\xA, \ymid) {};
+			\node[yellowdot] (w1) at (\xB, \ymid) {};
+			\node[yellowdot] (w2) at (\xC, \ymid) {};
+			\node[yellowdot] (w3) at (\xD, \ymid) {};
+			\node[yellowdot] (w4) at (\xE, \ymid) {};
+			
+			\node[text=amberline, fill=white, inner sep=1.5pt, below=7pt] at (w0) {$r_{-1/2}$};
+			\node[text=amberline, fill=white, inner sep=1.5pt, below=7pt] at (w1) {$r_{1/2}$};
+			\node[text=amberline, fill=white, inner sep=1.5pt, below=7pt] at (w2) {$r_{3/2}$};
+			\node[text=amberline, fill=white, inner sep=1.5pt, below=7pt] at (w3) {$r_{5/2}$};
+			\node[text=amberline, fill=white, inner sep=1.5pt, below=7pt] at (w4) {$r_{7/2}$};
+			
+			% Red points: f(r_1), linearly interpolated f(r_{3/2}), f(r_2)
+			\node[reddot] (f1) at (\rOne, \yOne) {};
+			\node[reddot] (fMid) at (\xC, \yRedMid) {};
+			\node[reddot] (f2) at (\rTwo, \yTwo) {};
+			
+			\node[text=redline, anchor=west] at ($(f1) + (0.34, -0.10)$) {$f(r_1)$};
+			\node[text=redline, anchor=east] at ($(fMid) + (-0.22, 0.06)$) {$f(r_{3/2})$};
+			\node[text=redline, anchor=south east] at ($(f2) + (-0.08, 0.16)$) {$f(r_2)$};
+			
+			% --- 10. Right-side "arbitrary width" annotation ---
+			\pgfmathsetmacro{\xArr}{\xE + 1.05}
+			\draw[guideline] (\xE + 0.12, 0) -- (\xArr + 0.16, 0);
+			\draw[guideline] (\xE + 0.12, \cellH) -- (\xArr + 0.16, \cellH);
+			\draw[gridgray, <->, line width=1.1pt] (\xArr, 0) -- (\xArr, \cellH)
+			node[midway, right=7pt, align=left, text=gridgray] {arbitrary\\width};
+			
+		\end{tikzpicture}
+		\caption{A visualisation of the FVM scheme used to discretise a spacial domain into four cells, along with linearly approximating the half-cell values of some function $f$. The curvature of $f$ has been greatly exaggerated, to the extent that it is ill-suited for affine approximations.}
+	\end{figure}
+	
+	With this comes the boundary conditions $q(r=0) = q(r=N) = 0$, enforced naturally by inventing a `ghost' cell of index $N+1$, and write $p(r=N) = -p(r=-N)$.	Equation \eqref{LubricationND} can then be solved numerically simply by forming a tridiagonal matrix in $\{p_{i-1},p_i,p_{i+1}\}$, with components in $\{h_{i-1/2},h_{i+1/2}\}$, which can be solved via Scipy's \texttt{solve\_banded} function.
+	
+	In the coupling to \eqref{BoundaryIntegral}, we form the dynamic boundary condition $\mathbf{T}_g\cdot \hat{\underline{n}} = \mathbf{T}_l\cdot \hat{\underline{n}}$, where $\mathbf{T}_{g/l}$ is the stress tensor of the gas and liquid respectively. As the fluids are inviscid, neglecting capillary pressure jumps across the interface at leading order gives the simple potential flow Bernoulli equation $p_\text{liquid} = p_\text{gas}$ at the interface. When considering capillary effects, we recover:
+	\begin{equation}
+		\begin{aligned}
+			p_\text{liquid} &= p_\text{gas} + \frac{\kappa}{\text{We}},\\
+			\text{where } \kappa &= \frac{1}{r} \frac{\partial}{\partial r} \left(r \frac{\partial h(r,t)}{\partial r}\right).
+		\end{aligned}
+	\end{equation}
+	\todo[inline, color=cyan]{find a cite for this pls :)}
+	
+	However, equation \eqref{BoundaryIntegral} is non-trivial to solve numerically via the singularities that naturally emerge from integrals over elliptical functions. To proceed with this, we follow the theory in \ref{sec:AffineApprox} \todo[color=orange]{EMBED WITH ABOVE SECTION!!}.
+	
+	
+
+
+	Configure for JS in explicit scheme, St = something, We = something else, set rmax = 1 and get the following results.
+	
+	One can show that this converges arbitrarily close to HP depending on St. For water, we get... Best matching at ...
+	(get graphs!) Convergence of Nr and Nt for these specific cases
+	Common to use the equidistribution principle using a mesh density function $\rho(r)$ with $\int^R_0 \rho(r) \ dr = N$, s.t $\Delta r_i = r_{i+1/2} - r_{i-1/2} \approx \frac{1}{\rho(r_i)}$. I propose $\rho(r) = e^{-2r} + 2e^{-(15(r-r_0)^2}$, with $r_0$ as the position of the dimple radius (rather, the dimple half-length $\ell/2$)??
+	
+	
+	We started with a fully explicit scheme, however this requires hurdling many stiffness arguments and restoring forces. Possible ones of this are the simple "droplet cannot, in a single step, move across the interface" (requires separate checks for velocity and distance), "capillary waves do something and we are therefore restricted by the frequency of these capillary waves", "something to do with lubrication and stiffness involved with making a dimple??" TALK ABOUT ALL THESE!!!!!
 	Hence, due to the inherent stiffness of the program, encouraged by papers which are on the Teams chat we migrate to an implicit scheme, specifically ???
+	
 
 
 	

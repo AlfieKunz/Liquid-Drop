@@ -163,7 +163,7 @@ h_0 = abs(tBar0) * HPTimeScalingFactor
 TouchdownTime = h_0                       # Outer time (R/W) when undeformed drop touches wall
 
 if AddSurfaceTension:
-    Nr = 400                              # 350–450 is sweet spot for implicit O(Nr^3) speed + accuracy
+    Nr = 512                              # 350–450 is sweet spot for implicit O(Nr^3) speed + accuracy
     rMax = 3.5 if tBarEnd_ST > 50 else 1.8  # Keeps capillary waves from reflecting back into r < 1.5!
     tEnd = TouchdownTime + tBarEnd_ST * HPTimeScalingFactor
 else:
