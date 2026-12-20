@@ -20,8 +20,8 @@
 \contentsline {section}{\numberline {6}Analysis \& Numerics}{19}{section.6}%
 \contentsline {subsection}{\numberline {6.1}Asymptotics}{19}{subsection.6.1}%
 \contentsline {subsection}{\numberline {6.2}Figures}{19}{subsection.6.2}%
-\contentsline {section}{\numberline {7}Additions to Purvis-Hicks}{19}{section.7}%
-\contentsline {section}{\numberline {8}Report Layout}{19}{section.8}%
-\contentsline {subsection}{\numberline {8.1}Introduction}{19}{subsection.8.1}%
-\contentsline {subsection}{\numberline {8.2}Work to Delegate to Jiya}{19}{subsection.8.2}%
+\contentsline {section}{\numberline {7}Additions to Purvis-Hicks}{20}{section.7}%
+\contentsline {section}{\numberline {8}Report Layout}{20}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Introduction}{20}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Work to Delegate to Jiya}{20}{subsection.8.2}%
 \contentsline {section}{\numberline {9}Handwritten Uploads}{20}{section.9}%

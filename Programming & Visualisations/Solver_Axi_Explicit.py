@@ -6,6 +6,7 @@ from scipy.special import ellipkm1
 from tqdm import tqdm
 import datetime
 from scipy.integrate import cumulative_trapezoid
+import argparse, os
 
 import PlottingSuite as Plot
 
@@ -112,15 +113,34 @@ def MeshWeighFunctionSmooth(r): # Smooth decaying function for when adding surfa
 # (Relative) file path to retieve data from. Set to '' for full simulation mode.
 SAVEFILE = '' #'SimulationResults18122026-004242,Nr=1000,Nt=100000,Config=JS-ST' #'SimulationResults17122026-205455,Nr=2000,Nt=4000,Config=Water'
 SAVESIMULATION = False
-SimulationConfig = "JS-ST" # ["Water", "Water-ST", "JS", "JS-ST"]
-PlottingConfig = "All" # ["Evolution", "Graphs", "All"]
+SimulationConfig = "JS" # ["Water", "Water-ST", "JS", "JS-ST"]
+PlottingConfig = "Graphs" # ["Evolution", "Graphs", "All"]
 CustomGridMesh = True
 GlobalSpeedupMultiplier = 25 # Make sure to increase this for larger NtMin, especially when saving simulations! :O
 tBar0 = -8.0
-rMax = 5.0 #TODO: should I make rMax = 1.5 (previously 1), to match drop_scale.png???
+rMax = 1.0 #TODO: should I make rMax = 1.5 (previously 1), to match drop_scale.png???
 #! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
+#* Batch Manager Script: Creates configurable parameters from script, then overrides config settings.
+_p = argparse.ArgumentParser(add_help=False)
+_p.add_argument("--config", type=str, default=None)
+_p.add_argument("--nr", type=int, default=None)
+_p.add_argument("--nt", type=int, default=None)
+_p.add_argument("--custom-mesh", type=int, choices=[0, 1], default=None)
+_p.add_argument("--no-adaptive-dt", action="store_true")
+_p.add_argument("--out", type=str, default=None)
+_p.add_argument("--kernel-cache", type=str, default=None)
+_p.add_argument("--st", type=float, default=None)
+_p.add_argument("--tbar-end", type=float, default=None)
+_p.add_argument("--touchdown-ratio", type=float, default=1e-3)
+BATCH_Args, _ = _p.parse_known_args()
+if BATCH_Args.config is not None: SimulationConfig = BATCH_Args.config
+if BATCH_Args.out: SAVEFILE = ""; SAVESIMULATION = False
+#* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+#! ~~~~~~~~~~~~~~~~~~~~ Stokes Number Config ~~~~~~~~~~~~~~~~~~~~
 if SimulationConfig.startswith("Water"):
     # Sets up water-like configuration into a non-dimensionless constant. Afer this, we can remove all dimensions from further points.
     rho = 1e3
@@ -138,11 +158,16 @@ if SimulationConfig.startswith("Water"):
 
 elif SimulationConfig.startswith("JS"):
     # Sets up configuration to match JS results. Again, produces non-dimensional results.
-    St = 1e4
+    St = 1e4 #0.35e4 for best results.
     We = 3
+#! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 else:
     raise SystemExit("Invalid Simulation Configuration.")
+
+#* Batch Manager Script: Overwrites St settings for this specific entry in the bulk testing.
+if BATCH_Args.st is not None: St = BATCH_Args.st
+#* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
 HPTimeScalingFactor = np.cbrt(2) * St**(-2/3) # Multiplying time by this turns it from HP time to R/W time.
@@ -150,16 +175,25 @@ HPTimeScalingFactor = np.cbrt(2) * St**(-2/3) # Multiplying time by this turns i
 h_0 = abs(tBar0) * HPTimeScalingFactor # R-scaled HP. # 4e-2 # h_0 << R for weak parabolic effect. Note: HP has t = -8, corresponding to h_0 = 0.01098925673
 TouchdownTime = h_0 / 1.0 # Non-dimensional, in R/W units.
 
+#! ~~~~~~~~~~~~~~~~~~~~ Discretisation Config ~~~~~~~~~~~~~~~~~~~~
 if SimulationConfig.endswith("-ST"):
     AddSurfaceTension = True
     Nr = 1500
     NtMin = 10000
-    tEnd = TouchdownTime + 181.5 * HPTimeScalingFactor # Must reach overturning area at t=0.49, in OUR coordinates. 40.5 or 181.5.
+    tEnd = TouchdownTime + 6.1 * HPTimeScalingFactor # Must reach overturning area at t=0.49, in OUR coordinates. 40.5 or 181.5.
 else:
     AddSurfaceTension = False
-    Nr = 2000
-    NtMin = 4000
+    Nr = 4096
+    NtMin = 32000
     tEnd = TouchdownTime + 6.1 * HPTimeScalingFactor # Must reach HP comparison figure results. 6.1
+#! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    
+#* Batch Manager Script: Overwrites mesh settings for this specific entry in the bulk testing.
+if BATCH_Args.nr is not None: Nr = BATCH_Args.nr
+if BATCH_Args.nt is not None: NtMin = BATCH_Args.nt
+if BATCH_Args.custom_mesh is not None: CustomGridMesh = bool(BATCH_Args.custom_mesh)
+if BATCH_Args.tbar_end is not None: tEnd = TouchdownTime + BATCH_Args.tbar_end * HPTimeScalingFactor
+#* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 print(f"Simulation Configured! Config:  Explicit ({SimulationConfig}), Mesh Resolution: {Nr}, Custom Mesh: {CustomGridMesh}, Total Simulated Time: {tEnd:.4f} (R/W).")
 print(f"                       Params:  Stokes Number: {St:.2e}, Weber Number: {f'{We:.2e}' if AddSurfaceTension else '∞'}.")
@@ -214,19 +248,45 @@ dtResults = []
 EXITCode = 0 # 0 for all good, 1 for exit early due to droplet touching solid.
      
 if SAVEFILE == "":           
-    st = time.time()
-    K_P, K_S = ConstructKernel()          
-    ft = time.time()
-    print(f"Precomputed Kernel Data in {ft - st:.2f}s!")
+    #* Batch Manager Script: Creates and attempts to retrieve known cache for ConstructKernel (reuses data across a sweep of Nt at fixed Nr).
+    _kfile = os.path.join(BATCH_Args.kernel_cache, f"K_Nr={Nr}_Custom={int(CustomGridMesh)}_St={St:.4e}_ST={int(AddSurfaceTension)}.npz") if BATCH_Args.kernel_cache else None
+    if _kfile and os.path.exists(_kfile):
+        _kd = np.load(_kfile); K_P, K_S = _kd["K_P"], _kd["K_S"]
+        KernelRuntime = 0
+        print(f"Precomputed Kernel Data from Available Cache!")
+    #* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    else: # Unable to find cache data for kernel - make and store.
+        st = time.time()
+        K_P, K_S = ConstructKernel()
+        if _kfile:
+            os.makedirs(BATCH_Args.kernel_cache, exist_ok=True)
+            np.savez(_kfile, K_P=K_P, K_S=K_S)    
+        KernelRuntime = time.time() - st
+        print(f"Precomputed Kernel Data in {KernelRuntime:.2f}s!")
 
 
     IterationCounter = 0
     st = time.time()
     with tqdm(total=tEnd, desc="Running Lubrication + Boundary Integral Time Iteration", bar_format="{l_bar}{bar}| {n:.4f}/{total:.4f} R/W [{elapsed}<{remaining}]") as pbar:
+        
+        #* Batch Manager Script: creates storage for specific timesteps, for comparison.
+        BATCH_TargetTimeValues = np.arange(-6.0, 7.0, 1.0)
+        BATCH_TargetTimes = TouchdownTime + BATCH_TargetTimeValues * HPTimeScalingFactor
+        BATCH_TrackedBucketCount = 0
+        BATCH_TrackedhBucket = np.full((len(BATCH_TargetTimeValues), Nr), np.nan)
+        BATCH_TrackedpBucket = np.full((len(BATCH_TargetTimeValues), Nr), np.nan)
+        #* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        
         while t < tEnd:
             # Lubrication Method.
             AB = ConstructBandedMatrix()
             p = solve_banded((1, 1), AB, dhdt, check_finite=False)
+            
+            #* Batch Manager Script: stores h and p results in the relevant bucket, if we have a timestep match.
+            if BATCH_Args.out and BATCH_TrackedBucketCount < len(BATCH_TargetTimes) and abs(t - BATCH_TargetTimes[BATCH_TrackedBucketCount]) <= 1e-13 * max(1.0, tEnd):
+                BATCH_TrackedhBucket[BATCH_TrackedBucketCount], BATCH_TrackedpBucket[BATCH_TrackedBucketCount] = h.copy(), p.copy()
+                BATCH_TrackedBucketCount += 1
+            #* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
             
             p_l = p.copy() # Uses Bernoulli to equate p_l = p_g.
             if AddSurfaceTension:
@@ -240,7 +300,7 @@ if SAVEFILE == "":
             # Calculates dp/dr (note: why can't we just embed this inside the matrix construction? Van der Walls??).
             # Boundary conditions (as in InitMatrix: no-flux at r = 0, p(r=N) = 0).
             dpdr[0] = 0.0 
-            dpdr[1:-1] = np.diff(p_l) / dr #* This only works if the cell size doesn't change much??
+            dpdr[1:-1] = np.diff(p_l) / dr #? This only works if the cell size doesn't change much??
             dpdr[-1] = -2 * p_l[-1] / CellWidth[-1] #TODO: should be p???
             
             # Plugs into Boundary Integral. #TODO: verify this :).
@@ -263,10 +323,18 @@ if SAVEFILE == "":
             Maxaccel = np.max(np.abs(d2hdt2))
             dt_u = 0.01 * np.max(np.abs(dhdt)) / Maxaccel if Maxaccel > 1e-12 else np.inf
             dt = min(dt0, dt_h, dt_u, dt_lub, tEnd - t) # Prevents overshooting the final step.
+            
+            #* Batch Manager Script: overwrites timestep if we are forcing a static timestep, or are requiring specific t value outputs.
+            if BATCH_Args.no_adaptive_dt:
+                dt = min(dt0, tEnd - t)
+            dt_raw = dt
+            if BATCH_Args.out and BATCH_TrackedBucketCount < len(BATCH_TargetTimes) and t + dt >= BATCH_TargetTimes[BATCH_TrackedBucketCount] > t:
+                dt = BATCH_TargetTimes[BATCH_TrackedBucketCount] - t
+            #* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
             accumulated_dt += dt
             
             # Saves results for the p[t = n] and h[t = n] update, so that they can be outputted. Note that we make everything symmetric also! :)
-            if (IterationCounter % GlobalSpeedupMultiplier == 0) or (t + dt >= tEnd):
+            if (not BATCH_Args.out) and (IterationCounter % GlobalSpeedupMultiplier == 0) or (t + dt >= tEnd):
                 hResults.append(np.concatenate((h[::-1], h)))
                 pResults.append(np.concatenate((p[::-1], p))) #TODO: Do I also store p_l? Compare this against HP and James!!
                 dtResults.append(dt)
@@ -281,7 +349,7 @@ if SAVEFILE == "":
             t += dt
             
             IterationCounter += 1
-            if np.min(h) < h_0 * 1e-3:
+            if np.min(h) < h_0 * BATCH_Args.touchdown_ratio:
                 EXITCode = 1
                 pbar.update(accumulated_dt)
                 break
@@ -289,7 +357,7 @@ if SAVEFILE == "":
             #     EXITCode = 2
             #     pbar.update(accumulated_dt)
             #     break
-            if dt <= 1e-12 and abs(t - tEnd) > 1e-12:
+            if dt_raw <= 1e-12 and abs(t - tEnd) > 1e-12:
                 EXITCode = 3
                 pbar.update(accumulated_dt)
                 break
@@ -299,6 +367,16 @@ if SAVEFILE == "":
                 break
         
     ft = time.time()
+    
+    #* Batch Manager Script: saves all results so the batch script can retrieve, then exit early so we don't plot everything.
+    if BATCH_Args.out:
+        os.makedirs(os.path.dirname(BATCH_Args.out) or ".", exist_ok=True)
+        np.savez_compressed(BATCH_Args.out, r=r, t_bars=BATCH_TargetTimeValues, h=BATCH_TrackedhBucket, p=BATCH_TrackedpBucket,
+                            h_final=h, p_final=p, t_final=t, TouchdownTime=TouchdownTime, exit_code=EXITCode, St=St, Nr=Nr, NtMin=NtMin,
+                            CustomGridMesh=CustomGridMesh, n_steps=IterationCounter, kernel_time=KernelRuntime, loop_time=ft - st )
+        raise SystemExit(0) # Error code of success.
+    #* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    
     match EXITCode:
         case 0: print(f"Simulation Completed Normally, Reaching a Maximum Droplet Time of ({tEnd:.2f}).")
         case 1: print("Simulation Exited Early Due to Droplet Touching Solid.")
@@ -330,20 +408,20 @@ else: # Retrieve data from save file.
         
 
 #TODO: research analytical solution, check dt conditions, study St^1/3 scaling and put on graph
-#* Notes from Gemini about things to improve:
-#* 1) H&P use implicit finite-difference discretization with backward Euler on a much coarser grid than mine - is that why my corners are much rougher? Is mine better??
-#* 2) Relacing Implicit Euler with RK4 doesn't actually help much. But switching to this, plus a stricter h^3_min aware timestep should stop stiffness near touchdown.
-#* 3) My peaks are approx 5% bigger than H&P consistently... what's going on? Am I not getting the right data or conditions from the paper?
-#*
+#? Notes from Gemini about things to improve:
+#? 1) H&P use implicit finite-difference discretization with backward Euler on a much coarser grid than mine - is that why my corners are much rougher? Is mine better??
+#? 2) Relacing Implicit Euler with RK4 doesn't actually help much. But switching to this, plus a stricter h^3_min aware timestep should stop stiffness near touchdown.
+#? 3) My peaks are approx 5% bigger than H&P consistently... what's going on? Am I not getting the right data or conditions from the paper?
+#?
 
-#* see if I can find the exact stoke's number, interface drop speed, etc etc.
-#* check with James and TD results with surface tension on.
-#* check papers on capillary waves and overturning like in the other papers.
-#* consolidate code to have multiple add-ons.
-#* plot square grid and see how close we are to toppling over: to what extent does our strange scheme of single-valued functions resist as the gradient goes to infinity, and overshoots, and it's this which gives the capillary wave motion.
-#* Implicit vs semi-implicit vs explicit schemes?
-#* Possibly migrate code to lots of subproblems, and then launch a graphing suite: make a full module, accept all data, etc.
-#* Make more plots for evolution of system over time, with lots of sample points and steps.
+#? see if I can find the exact stoke's number, interface drop speed, etc etc.
+#? check with James and TD results with surface tension on.
+#? check papers on capillary waves and overturning like in the other papers.
+#? consolidate code to have multiple add-ons.
+#? plot square grid and see how close we are to toppling over: to what extent does our strange scheme of single-valued functions resist as the gradient goes to infinity, and overshoots, and it's this which gives the capillary wave motion.
+#? Implicit vs semi-implicit vs explicit schemes?
+#? Possibly migrate code to lots of subproblems, and then launch a graphing suite: make a full module, accept all data, etc.
+#? Make more plots for evolution of system over time, with lots of sample points and steps.
 
 # AI thoughts on why my results differ from JS and HP:
 # Vs. JS (0.57): JS solves the full nonlinear spherical drop at St = 1e4, finite sphere curvature, and cutting off the film at hbar = 18.4,
@@ -364,7 +442,10 @@ if PlottingConfig in ["Evolution", "All"]:
     Plot.PlotInterfaceEvolution()   
      
 if PlottingConfig in ["Graphs", "All"]:
-    Plot.PlotHicksPurvisFigure3(True, "YesSurfaceTension" if AddSurfaceTension else "NoSurfaceTension", AddSurfaceTension)
+    if SimulationConfig.startswith("JS"):
+        Plot.PlotHicksPurvisFigure3(True, "YesSurfaceTension" if AddSurfaceTension else "NoSurfaceTension", AddSurfaceTension)
+    else:
+        Plot.PlotHicksPurvisFigure3(True, "None", AddSurfaceTension)
     if AddSurfaceTension:
         Plot.PlotIntermediate()
         Plot.PlotOverturning()

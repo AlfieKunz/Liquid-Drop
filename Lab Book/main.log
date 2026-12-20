@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.3.23)  18 DEC 2026 14:37
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.3.23)  20 DEC 2026 22:06
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1289,83 +1289,88 @@ Overfull \hbox (11.08417pt too wide) in paragraph at lines 537--537
 \OT1/bch/m/n/10 (-20) Abramowitz 
  []
 
-[17] [18]
-<images/Notes_261014_112957.jpg, id=461, 1084.05pt x 2896.06969pt>
+[17]
+<images/Stokes_Scaling.pdf, id=453, 499.867pt x 355.32385pt>
+File: images/Stokes_Scaling.pdf Graphic file (type pdf)
+<use images/Stokes_Scaling.pdf>
+Package pdftex.def Info: images/Stokes_Scaling.pdf  used on input line 732.
+(pdftex.def)             Requested size: 317.07614pt x 225.39499pt.
+ [18] [19 <./images/Stokes_Scaling.pdf>]
+<images/Notes_261014_112957.jpg, id=529, 1084.05pt x 2896.06969pt>
 File: images/Notes_261014_112957.jpg Graphic file (type jpg)
 <use images/Notes_261014_112957.jpg>
-Package pdftex.def Info: images/Notes_261014_112957.jpg  used on input line 776
+Package pdftex.def Info: images/Notes_261014_112957.jpg  used on input line 782
 .
 (pdftex.def)             Requested size: 1084.04736pt x 2896.06265pt.
-<images/Notes_261013_215824_1.jpg, id=462, 1084.05pt x 4598.17876pt>
+<images/Notes_261013_215824_1.jpg, id=530, 1084.05pt x 4598.17876pt>
 File: images/Notes_261013_215824_1.jpg Graphic file (type jpg)
 <use images/Notes_261013_215824_1.jpg>
 Package pdftex.def Info: images/Notes_261013_215824_1.jpg  used on input line 7
-81.
+87.
 (pdftex.def)             Requested size: 1084.04736pt x 4598.1676pt.
- [19]
-<images/Notes_261013_165541.jpg, id=471, 1084.05pt x 3207.73407pt>
+<images/Notes_261013_165541.jpg, id=531, 1084.05pt x 3207.73407pt>
 File: images/Notes_261013_165541.jpg Graphic file (type jpg)
 <use images/Notes_261013_165541.jpg>
-Package pdftex.def Info: images/Notes_261013_165541.jpg  used on input line 786
+Package pdftex.def Info: images/Notes_261013_165541.jpg  used on input line 792
 .
 (pdftex.def)             Requested size: 1084.04736pt x 3207.72629pt.
-<images/Notes_261013_121959.jpg, id=472, 1084.05pt x 2652.91125pt>
+ [20 <./images/Notes_261014_112957.jpg>]
+<images/Notes_261013_121959.jpg, id=540, 1084.05pt x 2652.91125pt>
 File: images/Notes_261013_121959.jpg Graphic file (type jpg)
 <use images/Notes_261013_121959.jpg>
-Package pdftex.def Info: images/Notes_261013_121959.jpg  used on input line 791
+Package pdftex.def Info: images/Notes_261013_121959.jpg  used on input line 797
 .
 (pdftex.def)             Requested size: 1084.04736pt x 2652.90482pt.
- [20 <./images/Notes_261014_112957.jpg> <./images/Notes_261013_215824_1.jpg> <.
-/images/Notes_261013_165541.jpg>]
-<images/20261116_143633.jpg, id=480, 2284.535pt x 3252.15pt>
+<images/20261116_143633.jpg, id=541, 2284.535pt x 3252.15pt>
 File: images/20261116_143633.jpg Graphic file (type jpg)
 <use images/20261116_143633.jpg>
-Package pdftex.def Info: images/20261116_143633.jpg  used on input line 802.
+Package pdftex.def Info: images/20261116_143633.jpg  used on input line 808.
 (pdftex.def)             Requested size: 203.83417pt x 290.15005pt.
-<images/20261116_143748.jpg, id=487, 2497.33pt x 3573.35pt>
+<images/20261116_143748.jpg, id=548, 2497.33pt x 3573.35pt>
 File: images/20261116_143748.jpg Graphic file (type jpg)
 <use images/20261116_143748.jpg>
-Package pdftex.def Info: images/20261116_143748.jpg  used on input line 807.
+Package pdftex.def Info: images/20261116_143748.jpg  used on input line 813.
 (pdftex.def)             Requested size: 203.83417pt x 291.65347pt.
-<images/20261116_143721.jpg, id=496, 2348.775pt x 3348.51pt>
+ [21 <./images/Notes_261013_215824_1.jpg> <./images/Notes_261013_165541.jpg> <.
+/images/Notes_261013_121959.jpg>]
+<images/20261116_143721.jpg, id=564, 2348.775pt x 3348.51pt>
 File: images/20261116_143721.jpg Graphic file (type jpg)
 <use images/20261116_143721.jpg>
-Package pdftex.def Info: images/20261116_143721.jpg  used on input line 814.
+Package pdftex.def Info: images/20261116_143721.jpg  used on input line 820.
 (pdftex.def)             Requested size: 203.83417pt x 290.57205pt.
-<images/20261116_143736.jpg, id=497, 2421.045pt x 3416.765pt>
+<images/20261116_143736.jpg, id=565, 2421.045pt x 3416.765pt>
 File: images/20261116_143736.jpg Graphic file (type jpg)
 <use images/20261116_143736.jpg>
-Package pdftex.def Info: images/20261116_143736.jpg  used on input line 815.
+Package pdftex.def Info: images/20261116_143736.jpg  used on input line 821.
 (pdftex.def)             Requested size: 203.83417pt x 287.63193pt.
- [21 <./images/Notes_261013_121959.jpg> <./images/20261116_143633.jpg> <./image
-s/20261116_143748.jpg>]
 File: images/20261116_143748.jpg Graphic file (type jpg)
 <use images/20261116_143748.jpg>
-Package pdftex.def Info: images/20261116_143748.jpg  used on input line 821.
+Package pdftex.def Info: images/20261116_143748.jpg  used on input line 827.
 (pdftex.def)             Requested size: 144.95303pt x 207.35805pt.
-<images/20261116_143758.jpg, id=507, 2549.525pt x 3605.47pt>
+<images/20261116_143758.jpg, id=568, 2549.525pt x 3605.47pt>
 File: images/20261116_143758.jpg Graphic file (type jpg)
 <use images/20261116_143758.jpg>
-Package pdftex.def Info: images/20261116_143758.jpg  used on input line 822.
+Package pdftex.def Info: images/20261116_143758.jpg  used on input line 828.
 (pdftex.def)             Requested size: 144.95303pt x 204.98578pt.
-<images/20261116_143815.jpg, id=508, 2429.075pt x 3440.855pt>
+<images/20261116_143815.jpg, id=569, 2429.075pt x 3440.855pt>
 File: images/20261116_143815.jpg Graphic file (type jpg)
 <use images/20261116_143815.jpg>
-Package pdftex.def Info: images/20261116_143815.jpg  used on input line 823.
+Package pdftex.def Info: images/20261116_143815.jpg  used on input line 829.
 (pdftex.def)             Requested size: 144.95303pt x 205.28732pt.
-<images/20261116_143826.jpg, id=509, 2457.18pt x 3513.125pt>
+<images/20261116_143826.jpg, id=570, 2457.18pt x 3513.125pt>
 File: images/20261116_143826.jpg Graphic file (type jpg)
 <use images/20261116_143826.jpg>
-Package pdftex.def Info: images/20261116_143826.jpg  used on input line 824.
+Package pdftex.def Info: images/20261116_143826.jpg  used on input line 830.
 (pdftex.def)             Requested size: 144.95303pt x 207.24042pt.
-<images/20261116_143839.jpg, id=510, 2549.525pt x 3593.425pt>
+<images/20261116_143839.jpg, id=571, 2549.525pt x 3593.425pt>
 File: images/20261116_143839.jpg Graphic file (type jpg)
 <use images/20261116_143839.jpg>
-Package pdftex.def Info: images/20261116_143839.jpg  used on input line 825.
+Package pdftex.def Info: images/20261116_143839.jpg  used on input line 831.
 (pdftex.def)             Requested size: 144.95303pt x 204.30098pt.
- [22 <./images/20261116_143721.jpg> <./images/20261116_143736.jpg>] [23 <./imag
-es/20261116_143758.jpg> <./images/20261116_143815.jpg> <./images/20261116_14382
-6.jpg> <./images/20261116_143839.jpg>] (main.aux)
+ [22 <./images/20261116_143633.jpg> <./images/20261116_143748.jpg> <./images/20
+261116_143721.jpg> <./images/20261116_143736.jpg>] [23 <./images/20261116_14375
+8.jpg> <./images/20261116_143815.jpg> <./images/20261116_143826.jpg> <./images/
+20261116_143839.jpg>] (main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -1374,11 +1379,11 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 4F80DEA0508E815E39A710C6E6C0E33A;4440.
  ) 
 Here is how much of TeX's memory you used:
- 26934 strings out of 467871
- 506997 string characters out of 5418376
+ 26945 strings out of 467871
+ 507277 string characters out of 5418376
  1018584 words of memory out of 5000000
- 54852 multiletter control sequences out of 15000+600000
- 683064 words of font info for 295 fonts, out of 8000000 for 9000
+ 54859 multiletter control sequences out of 15000+600000
+ 683312 words of font info for 297 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  89i,23n,107p,1544b,1037s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Alfie\AppData\Local\MiKTeX\fonts/pk/ljfour/public/esint/dpi600\esi
@@ -1409,9 +1414,9 @@ fonts/cm/cmsy6.pfb><C:/Users/Alfie/AppData/Local/Programs/MiKTeX/fonts/type1/pu
 blic/amsfonts/cm/cmsy7.pfb><C:/Users/Alfie/AppData/Local/Programs/MiKTeX/fonts/
 type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/Alfie/AppData/Local/Programs/MiKTe
 X/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on main.pdf (23 pages, 39678246 bytes).
+Output written on main.pdf (23 pages, 39699951 bytes).
 PDF statistics:
- 683 PDF objects out of 1000 (max. 8388607)
- 205 named destinations out of 1000 (max. 500000)
- 59169 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 746 PDF objects out of 1000 (max. 8388607)
+ 206 named destinations out of 1000 (max. 500000)
+ 59174 words of extra memory for PDF output out of 61914 (max. 10000000)
 

@@ -6,9 +6,11 @@ from matplotlib.ticker import ScalarFormatter, LogLocator, StrMethodFormatter
 from matplotlib import cm
 from matplotlib.lines import Line2D
 from scipy.spatial import cKDTree
+from scipy.interpolate import PchipInterpolator
+from scipy.integrate import trapezoid
 
-from HPFig3ExtractedData import HPFig3aResults, HPFig3bResults
-import JSExtractedData as JSData
+from Data.HPFig3ExtractedData import HPFig3aResults, HPFig3bResults
+import Data.JSExtractedData as JSData
 
 
 
@@ -18,6 +20,7 @@ import JSExtractedData as JSData
 St = We = delta = Nr = h_0 = TouchdownTime = CellWidth = rMax = None
 rPlot = hResults = pResults = tResults = dtResults = None
 AllowedJSComparisonValues = ["None", "NoSurfaceTension", "YesSurfaceTension"]
+SavedPlots = "./Programming & Visualisations/SavedSimulations/"
 
 def LoadParams(St_in, We_in, Nr_in, h_0_in, TouchdownTime_in, CellWidth_in, rMax_in):
     global St, We, delta, Nr, h_0, TouchdownTime, CellWidth, rMax
@@ -60,6 +63,64 @@ def ScaleDataJS(OutputDebug = False):
     tPlotValues = [0.0, 0.1, 0.2, 0.3, 0.4, 0.49]
     if OutputDebug: print(f"Translated Time Domain: [{tBar[0]:.2f}, {tBar[-1]:.2f}]. Expected: [{tPlotValues[0]:.2f}, {tPlotValues[-1]:.2f}]s")
     return (rBar, hBar, pBar, tBar, tPlotValues)
+
+
+
+
+
+def ComputeCurveErrors(x1, f1, x2, f2, xMax, fMax = None, OnlyCalculateLowerBranch=False):
+    # Calculates the L2 and Linf norms between two datasets.
+    x1, f1 = np.asarray(x1, dtype=float), np.asarray(f1, dtype=float)
+    x2, f2 = np.asarray(x2, dtype=float), np.asarray(f2, dtype=float)
+    
+    FiniteMask = np.isfinite(x1) & np.isfinite(f1)
+    x1, id = np.unique(x1[FiniteMask], return_index=True)
+    f1 = f1[FiniteMask][id]
+    FiniteMask = np.isfinite(x2) & np.isfinite(f2)
+    x2, f2 = x2[FiniteMask], f2[FiniteMask]
+    
+    if OnlyCalculateLowerBranch:
+        # Start from the bottom pole (smaller y) and stop before the drop curves back over the top
+        if f2[0] > f2[-1]:
+            x2, f2 = x2[::-1], f2[::-1]
+        TurningPoint = np.flatnonzero(np.diff(x2) < 0)
+        if len(TurningPoint) > 0: x2, f2 = x2[:TurningPoint[0] + 1], f2[:TurningPoint[0] + 1]
+    x2, id = np.unique(x2, return_index=True)
+    f2 = f2[id]
+    if fMax is not None: x2, f2 = x2[f2 <= fMax], f2[f2 <= fMax]
+
+    xLow = max(0.0, x1[0], x2[0])
+    xHigh = min(xMax, x1[-1], x2[-1])
+    if xHigh <= xLow or len(x2) < 2: return np.nan, np.nan
+    xData = np.linspace(xLow, xHigh, 2000)
+    Error = PchipInterpolator(x1, f1)(xData) - PchipInterpolator(x2, f2)(xData)
+    return np.sqrt(trapezoid(Error ** 2, xData)), np.max(np.abs(Error)) #L2, Linf
+
+
+def PrintNormTable(Title, Data, IncludePressure=True):
+    Header = f"{'Metric':<9} | " + " | ".join(f"{t:>9g}" for t in [r[0] for r in Data]) + f" | {'RMS L2':>9}"
+    TitleString = f"\n~~~~~~~~~~ Normed Differences of Simulation vs {Title} ~~~~~~~~~~"
+    print(TitleString)
+    print(Header)
+    print("-" * len(Header))
+
+    def FormatRow(Tag, Data, RMSValue = None):
+        cells = " | ".join(f"{v:>9.5f}" for v in Data)
+        tail = f"{RMSValue:>9.5f}" if RMSValue is not None else f"{'-':>9}"
+        print(f"{Tag:<8} | {cells} | {tail}")
+
+    if IncludePressure:
+        L2h, Linfh = [r[1] for r in Data], [r[2] for r in Data]
+        L2p, Linfp = [r[3] for r in Data], [r[4] for r in Data]
+        FormatRow("L2(h)",   L2h, np.sqrt(np.nanmean(np.square(L2h))))
+        FormatRow("Linf(h)", Linfh)
+        FormatRow("L2(p)",   L2p, np.sqrt(np.nanmean(np.square(L2p))))
+        FormatRow("Linf(p)", Linfp)
+    else:
+        L2z, Linfz = [r[1] for r in Data], [r[2] for r in Data]
+        FormatRow("L2(z/R)",   L2z, np.sqrt(np.nanmean(np.square(L2z))))
+        FormatRow("Linf(z/R)", Linfz)
+    print("~" * len(TitleString))
 
 
 
@@ -221,9 +282,14 @@ def PlotHicksPurvisFigure3(CompareHP = True, CompareJS = "None", SurfaceTension 
             -2:(0.7,(0,(7,4,1.5,4))), -1:(0.7,(0,(4,7))), 0:(1.5,'-'), 1:(0.7,(0,(10,3,2,3))),
             2:(0.7,(0,(5,3))), 3:(0.7,'-'), 4:(0.7,(0,(9,3))), 5:(0.7,(0,(4,4))), 6:(1.2,(0,(1,1)))}
     Colors = cm.viridis(np.linspace(0.05, 0.92, len(tPlotValues)))
+    hp_norms, js_norms = [], []
     
     fig,(ax1, ax2)=plt.subplots(2,1,figsize=(9.2,7.4),sharex=True,gridspec_kw=dict(height_ratios=[418,446],hspace=0.06))
     for t, col in zip(tPlotValues, Colors):
+        # Finds closest datapoint in simulation and attempts to draw it.
+        SimTimeIndex = np.abs(tSim - t).argmin()
+        h_curr, p_curr = hSim[SimTimeIndex], pSim[SimTimeIndex]
+
         if CompareHP:
             # Hicks & Purvis (2010) reference points
             rHPFig3a, hHPFig3a = HPFig3aResults[t]
@@ -231,18 +297,25 @@ def PlotHicksPurvisFigure3(CompareHP = True, CompareJS = "None", SurfaceTension 
             lw,ls = Styles[t]
             ax1.plot(rHPFig3a, hHPFig3a, color="0.55", lw=0.95, ls=":", zorder=1)
             ax2.plot(rHPFig3b, pHPFig3b, color="0.55", lw=0.95, ls=":", zorder=1)
+            L2h, Linfh = ComputeCurveErrors(rSim, h_curr, rHPFig3a, hHPFig3a, xMax=5.0)
+            L2p, Linfp = ComputeCurveErrors(rSim, p_curr, rHPFig3b, pHPFig3b, xMax=5.0)
+            hp_norms.append((t, L2h, Linfh, L2p, Linfp))
         if CompareJS in AllowedJSComparisonValues and CompareJS != "None":
             # James Sprittles reference points
             JSResults = JSResultsST[t] if CompareJS == "YesSurfaceTension" else JSResultsNoST[t]
             r_surf = JSResults.get("r_bar_shape", JSResults["r_bar"])
             f_surf = JSResults.get("f_bar_shape", JSResults["f_bar"])
-            ax1.plot(r_surf, f_surf, color=col, ls="--", lw=1.35, zorder=3)
-            ax2.plot(JSResults["r_bar"], JSResults["p_bar"], color=col, ls="--", lw=1.35, zorder=3)
+            ax1.plot(r_surf, f_surf, color=col, ls="--", lw=1.15, zorder=3)
+            ax2.plot(JSResults["r_bar"], JSResults["p_bar"], color=col, ls="--", lw=1.15, zorder=3)
+            L2h, Linfh = ComputeCurveErrors(rSim, h_curr, r_surf, f_surf, xMax=5.0, fMax=10.0, OnlyCalculateLowerBranch=True)
+            L2p, Linfp = ComputeCurveErrors(rSim, p_curr, JSResults["r_bar"], JSResults["p_bar"], xMax=5.0)
+            js_norms.append((t, L2h, Linfh, L2p, Linfp))
             
-        # Finds closest datapoint in simulation and attempts to draw it.
-        SimTimeIndex = np.abs(tSim - t).argmin()
-        ax1.plot(rSim, hSim[SimTimeIndex], "-", color=col, lw=1.6, zorder=4)
-        ax2.plot(rSim, pSim[SimTimeIndex], "-", color=col, lw=1.6, zorder=4)
+        ax1.plot(rSim, h_curr, "-", color=col, lw=1.9, zorder=4)
+        ax2.plot(rSim, p_curr, "-", color=col, lw=1.9, zorder=4)
+
+    if hp_norms: PrintNormTable("Hicks & Purvis (Initial)", hp_norms)
+    if js_norms: PrintNormTable("James Sprittles (Initial)", js_norms)
 
     # Match Hicks & Purvis Fig. 3 formatting
     for ax in (ax1, ax2):
@@ -260,12 +333,9 @@ def PlotHicksPurvisFigure3(CompareHP = True, CompareJS = "None", SurfaceTension 
     if CompareHP: legend_elements.append(Line2D([0], [0], color='0.55', lw=1.2, ls=':', label='Hicks & Purvis'))
     if CompareJS in AllowedJSComparisonValues and CompareJS != "None": legend_elements.append(Line2D([0], [0], color="black", lw=1.35, ls="--", label="James Sprittles"))
     ax2.legend(handles=legend_elements, loc='upper right', frameon=True)
+    plt.rcParams["path.snap"] = False
+    fig.savefig(SavedPlots + "Initial_Plot.pdf", bbox_inches="tight")
     plt.show()
-
-
-
-
-
 
 
 
@@ -279,17 +349,25 @@ def PlotIntermediate():
     JSResultsST = JSData.JSExtensionCloseUp.get(0, {}).get("t_bar", {})
 
     Colors = cm.viridis(np.linspace(0.03, 0.97, len(tPlotValues)))
+    js_norms = []
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8.2, 8.2), sharex=True, gridspec_kw=dict(hspace=0.10))
     for t, col in zip(tPlotValues, Colors):
         JSResult = JSResultsST[t]
         fp, sp = JSResult["film"], JSResult["shape"]
-        ax1.plot(sp["r_bar"], sp["f_bar"], color=col, ls="--", lw=1.35, zorder=3)
-        ax2.plot(fp["r_bar"], fp["p_bar"], color=col, ls="--", lw=1.35, zorder=3)
+        ax1.plot(sp["r_bar"], sp["f_bar"], color=col, ls="--", lw=1.15, zorder=3)
+        ax2.plot(fp["r_bar"], fp["p_bar"], color=col, ls="--", lw=1.15, zorder=3)
 
         # Finds closest datapoint in simulation and attempts to draw it.
         SimTimeIndex = np.abs(tSim - t).argmin()
-        ax1.plot(rSim, hSim[SimTimeIndex], "-", color=col, lw=1.7, zorder=4)
-        ax2.plot(rSim, pSim[SimTimeIndex], "-", color=col, lw=1.7, zorder=4)
+        h_curr, p_curr = hSim[SimTimeIndex], pSim[SimTimeIndex]
+        ax1.plot(rSim, h_curr, "-", color=col, lw=1.9, zorder=4)
+        ax2.plot(rSim, p_curr, "-", color=col, lw=1.9, zorder=4)
+
+        L2h, Linfh = ComputeCurveErrors(rSim, h_curr, sp["r_bar"], sp["f_bar"], xMax=9.0, fMax=160.0, OnlyCalculateLowerBranch=True)
+        L2p, Linfp = ComputeCurveErrors(rSim, p_curr, fp["r_bar"], fp["p_bar"], xMax=9.0)
+        js_norms.append((t, L2h, Linfh, L2p, Linfp))
+
+    PrintNormTable("James Sprittles (Intermediate)", js_norms)
 
     ax1.set_yscale("log")
     for ax in (ax1, ax2):
@@ -302,40 +380,43 @@ def PlotIntermediate():
 
     time_handles = [Line2D([0], [0], color=col, lw=1.8, label=rf"$\bar{{t}}={t}$") for t, col in zip(tPlotValues, Colors)]
     ax1.legend(handles=time_handles, ncol=len(tPlotValues), loc="lower center", frameon=False, fontsize=9, handlelength=1.5, columnspacing=1.0)
-    legend_elements = [ Line2D([0], [0], color="black", lw=1.7, ls="-", label="Simulation"), Line2D([0], [0], color="black", lw=1.35, ls="--", label="James Sprittles"), ]
+    legend_elements = [Line2D([0], [0], color="black", lw=1.7, ls="-", label="Simulation"), Line2D([0], [0], color="black", lw=1.35, ls="--", label="James Sprittles")]
     ax2.legend(handles=legend_elements, loc="upper right", frameon=True)
+    plt.rcParams["path.snap"] = False
+    fig.savefig(SavedPlots + "Intermediate_Plot.pdf", bbox_inches="tight")
     plt.show()
 
 
 
 
 
-
-
-
-
-
 def PlotOverturning():
-    # Plots overturning cappilary-wave model in outer drop coordinates (r/R, z/R, t after touchdown)
+    # Plots overturning capillary-wave model in outer drop coordinates (r/R, z/R, t after touchdown)
     # Note that this ONLY happens when we have surface tension effects!!
-    print("Plotting Overturning Cappilary Wave Motion...")
+    print("Plotting Overturning Capillary Wave Motion...")
     rSim, hSim, _, tSim, tPlotValues = ScaleDataJS(True)
     JSResultsST = JSData.JSDropScale.get(0, {})
  
     Colors = cm.viridis(np.linspace(0.02, 0.92, len(tPlotValues)))
+    js_norms = []
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8.2, 9.6), gridspec_kw=dict(hspace=0.18))
     for t, col in zip(tPlotValues, Colors):
         # James Sprittles reference points (Oh = 0, so we only go until t = 0.49 after touchdown)
         JSResults = JSResultsST[t]
         rJS = np.concatenate((-JSResults["r"][::-1], JSResults["r"]))
         zJS = np.concatenate((JSResults["z"][::-1], JSResults["z"]))
-        ax1.plot(rJS, zJS, color=col, ls="--", lw=1.35, zorder=2)
-        ax2.plot(JSResults["r"], JSResults["z"], color=col, ls="--", lw=1.3, zorder=2)
+        ax1.plot(rJS, zJS, color=col, ls="--", lw=1.15, zorder=2)
+        ax2.plot(JSResults["r"], JSResults["z"], color=col, ls="--", lw=1.15, zorder=2)
 
         # Finds closest datapoint in simulation and attempts to draw it.
         SimTimeIndex = np.abs(tSim - t).argmin()
-        ax1.plot(rPlot, hResults[SimTimeIndex], "-", color=col, lw=1.5, zorder=3) # Plots full results: symmetric plot.
-        ax2.plot(rSim, hSim[SimTimeIndex], "-", color=col, lw=1.5, zorder=3)
+        ax1.plot(rPlot, hResults[SimTimeIndex], "-", color=col, lw=1.9, zorder=3) # Plots full results: symmetric plot.
+        ax2.plot(rSim, hSim[SimTimeIndex], "-", color=col, lw=1.9, zorder=3)
+
+        L2z, Linfz = ComputeCurveErrors(rSim, hSim[SimTimeIndex], JSResults["r"], JSResults["z"], xMax=1.2, OnlyCalculateLowerBranch=True)
+        js_norms.append((t, L2z, Linfz))
+
+    PrintNormTable("James Sprittles (Extended)", js_norms, IncludePressure=False)
         
     # Match James formatting.
     ax1.set_xlim(-1.8, 1.8)
@@ -348,13 +429,14 @@ def PlotOverturning():
     ax2.set_aspect("equal", adjustable="box")
     ax1.set_title("Drop Scale (We = 3, Oh = 0): Full Drop & Near-Wall Capillary Waves", loc="center")
     
-    
     # Top shared time colorbar-legend matching drop_scale.png
     time_elements = [Line2D([0], [0], color=col, lw=1.5, label=f"{t_val:g}") for col, t_val in zip(Colors, tPlotValues)]
     fig.legend(
         handles=time_elements, title="t (R/W after touchdown)", loc="upper center",
         ncol=len(tPlotValues), frameon=False, handlelength=1.4, columnspacing=1.0, bbox_to_anchor=(0.5, 0.99),
     )
-    legend_elements = [ Line2D([0], [0], color="black", lw=1.6, ls="-", label="Simulation"), Line2D([0], [0], color="black", lw=1.35, ls="--", label="James Sprittles"), ]
+    legend_elements = [Line2D([0], [0], color="black", lw=1.6, ls="-", label="Simulation"), Line2D([0], [0], color="black", lw=1.35, ls="--", label="James Sprittles")]
     ax2.legend(handles=legend_elements, loc="upper left", frameon=True, fontsize=9)
+    plt.rcParams["path.snap"] = False
+    fig.savefig(SavedPlots + "Extended_Plot.pdf", bbox_inches="tight")
     plt.show()
