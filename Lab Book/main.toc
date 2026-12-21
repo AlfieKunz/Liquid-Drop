@@ -17,11 +17,11 @@
 \contentsline {subsection}{\numberline {5.2}Numerical Evaluation of the Boundary Integral \eqref {BoundaryIntegral}}{13}{subsection.5.2}%
 \contentsline {subsubsection}{\numberline {5.2.1}Failed Asymptotic Expansions}{16}{subsubsection.5.2.1}%
 \contentsline {subsection}{\numberline {5.3}Numerical Methods}{17}{subsection.5.3}%
-\contentsline {section}{\numberline {6}Analysis \& Numerics}{19}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Asymptotics}{19}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Figures}{19}{subsection.6.2}%
-\contentsline {section}{\numberline {7}Additions to Purvis-Hicks}{20}{section.7}%
-\contentsline {section}{\numberline {8}Report Layout}{20}{section.8}%
-\contentsline {subsection}{\numberline {8.1}Introduction}{20}{subsection.8.1}%
-\contentsline {subsection}{\numberline {8.2}Work to Delegate to Jiya}{20}{subsection.8.2}%
-\contentsline {section}{\numberline {9}Handwritten Uploads}{20}{section.9}%
+\contentsline {section}{\numberline {6}Analysis \& Numerics}{25}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Asymptotics}{25}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Figures}{25}{subsection.6.2}%
+\contentsline {section}{\numberline {7}Additions to Purvis-Hicks}{25}{section.7}%
+\contentsline {section}{\numberline {8}Report Layout}{26}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Introduction}{26}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Work to Delegate to Jiya}{26}{subsection.8.2}%
+\contentsline {section}{\numberline {9}Handwritten Uploads}{26}{section.9}%

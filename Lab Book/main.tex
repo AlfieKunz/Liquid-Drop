@@ -727,24 +727,97 @@
 	However, equation \eqref{BoundaryIntegral} is non-trivial to solve numerically via the singularities that naturally emerge from integrals over elliptical functions. To proceed with this, we follow the theory in \ref{sec:AffineApprox} \todo[color=orange]{EMBED WITH ABOVE SECTION!!}.
 	
 	
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{images/Initial_Plot_NoST.pdf}
+		\caption{A comparison of the droplet's early dimple and ridge formation (no surface tension), with both Hicks \& Purvis (2010), and James Sprittles (internal benchmark: BIM solver for the full droplet surface). Simulation parameters of $N_r = 4096$, $N_t = 8000$ are used.}
+		\label{fig:Figure3HPJS}
+	\end{figure}
+	
+	In the above tests, we achieve a $L^2$ RMS error of $0.19169$ and $0.04626$ (for $\bar{h}$ and $\bar{h}$ respectively) when comparing against Hicks \& Purvis (2010), and $0.14992$ and $0.03688$ when comparing against James Sprittles. A maximum $L_\infty$ error of $0.71086$ and $0.39380$ is achieved in the $\bar{t} = 6$ plot of Hicks \& Purvis, and $0.56049$ and $0.32377$ for the same plot in James Sprittles' results.
+	
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.7\textwidth]{images/Stokes_Scaling.pdf}
-		\caption{Scaling Results for the Dimple Radius against $O(St^{-1/3})$, with no surface tension.}
+		\caption{Scaling Results for the Dimple Radius against $O(St^{-1/3})$, with no surface tension. 16 equidistant values of Stokes' Number are selected from the range $[3\times 10^3, 3 \times 10^5]$, and results for the dimple radius are scaled by the common factor $\approx 5.0763$ to fit with the theoretical $St^{-1/3}$ curve. Simulations are ran with fixed $N_r = 1500$, $N_t = 32000$.}
 	\end{figure}
-	We achieve a maximum deviation of $0.0940\%$ from the theoretical $St^{-1/3}$.
 	
-
-	Configure for JS in explicit scheme, St = something, We = something else, set rmax = 1 and get the following results.
+	We achieve a maximum deviation of $\approx 0.0484\%$ from the theoretical $St^{-1/3}$.
 	
-	One can show that this converges arbitrarily close to HP depending on St. For water, we get... Best matching at ...
-	(get graphs!) Convergence of Nr and Nt for these specific cases
-	Common to use the equidistribution principle using a mesh density function $\rho(r)$ with $\int^R_0 \rho(r) \ dr = N$, s.t $\Delta r_i = r_{i+1/2} - r_{i-1/2} \approx \frac{1}{\rho(r_i)}$. I propose $\rho(r) = e^{-2r} + 2e^{-(15(r-r_0)^2}$, with $r_0$ as the position of the dimple radius (rather, the dimple half-length $\ell/2$)??
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{images/Convergence_JS_UniformMesh.pdf}
+		\caption{Convergence Results of my simulation (spacial and temporal), tested across a wide variety of parameters, and compared against theoretical $O(N^{-2})$ and $O(N^{-1})$ convergence rates for space and time respectively. A uniform mesh is used, and a convergence threshold is drawn, characterising a 1-pixel difference on a 600DPI copy of Figure \ref{fig:Figure3HPJS}.}
+		\label{fig:ConvergenceUniform}
+	\end{figure}
 	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{images/Runtime_Complexity_JS_UniformMesh.pdf}
+		\caption{A plot of the space and time complexity of the simulation, for both the main solver (ie: solving the coupled system \eqref{LubricationND} and \eqref{BoundaryIntegral}) and the pre-computation of the kernel data in equation \eqref{BIAQuadFull}.}
+	\end{figure}
+	
+	By utilising Python vectorisation, we are able to compute elements of the kernel in $O(N_r^{1.2})$, whilst the coupled solver loop scales from $O(n)$ for small values of $N_r$ to $O(n^2)$ asymptotically. This is because AHHHHHH????????
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\textwidth]{images/DropletEarlyEvolutionNoST.png}
+		\caption{A small-scale snapshot of the droplet interface, and related pressure function, at non-dimensional outer time $t \approx 0.041\ U/R$. Simulation parameters of $N_r = 1024$, $N_t = 8000$ are used, and one observes a pressure asymptote forming near touchdown. The heat-map in the upper image illustrates the pressure distribution in the droplet.}
+		\label{fig:DropEvolutionNoST}
+	\end{figure}
+	
+	Common to use the equidistribution principle using a mesh density function $\rho(r)$ with $\int^R_0 \rho(r) \ dr = N$, s.t $\Delta r_i = r_{i+1/2} - r_{i-1/2} \approx \frac{1}{\rho(r_i)}$. I propose
+	\begin{equation}
+		\label{CustomGridMeshNoST}
+		\rho(r) = e^{-2r} + 2e^{-(15(r-r_0)^2},
+	\end{equation}
+	with $r_0$ as the position of the dimple radius (rather, the dimple half-length $\ell/2$)?? Origin bad, pressure asymptote even worse.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{images/Convergence_JS_CustomMesh.pdf}
+		\caption{A copy of Figure \ref{fig:ConvergenceUniform}, but using the custom grid as described by equation \eqref{CustomGridMeshNoST}.}
+	\end{figure}
+		
+	The data reveals that the addition of the custom mesh reduces $L^2$ error in $\bar{h}$ by $\approx 69\%$, and $\bar{p}$ $L^2$ error by $\approx 88\%$! Equivalently, we attain the same order of accuracy as a uniform grid, with $\approx 1.8 - 2.9\times$ fewer grid points respectively, corresponding to a simulation performance increase of $\approx 3-8\times$. Space and time complexity are unaffected.
+	
+	Talk about the new grid mesh??
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{images/Initial_Plot_ST.pdf}
+		\caption{A comparison of the droplet's early dimple and ridge formation (now with the inclusion of surface tension: $\text{We} = 3$), with both Hicks \& Purvis (2010), and James Sprittles (internal benchmark: BIM solver for the full droplet surface). The same simulation paramaters as in Figure \ref{fig:Figure3HPJS} are used. Note that the H\&P simulation does not take into account surface tension, and is used for reference only.}
+		\label{fig:Figure3HPJSSurfaceTension}
+	\end{figure}
+	
+	In the above tests, we achieve a $L^2$ RMS error of $0.13517$ and $0.01579$ (for $\bar{h}$ and $\bar{h}$ respectively) when comparing against James Sprittles. A maximum $L_\infty$ error of $0.48839$ and $0.06467$ is achieved in the $\bar{t} = 6$ plot of James Sprittles' results. This is a huge improvement over the results obtained in Figure \ref{fig:Figure3HPJS}, demonstrating the ill-fit nature of Hicks \& Purvis (2010), and the effortless handling of new physics with the simplified 1D BIM, compared to James Sprittles' full droplet solver.
+	Adding surface tension also smooths the ridges present in \ref{fig:DropEvolutionNoST}, meaning the custom mesh clustered around the pressure asymptote is no longer necessary, and we instead replace with the simpler formula:
+	\begin{equation}
+		\label{CustomGridMeshST}
+		\rho(r,t) = \text{something}.
+	\end{equation}
+	Something something still good for the origin.
 	
 	We started with a fully explicit scheme, however this requires hurdling many stiffness arguments and restoring forces. Possible ones of this are the simple "droplet cannot, in a single step, move across the interface" (requires separate checks for velocity and distance), "capillary waves do something and we are therefore restricted by the frequency of these capillary waves", "something to do with lubrication and stiffness involved with making a dimple??" TALK ABOUT ALL THESE!!!!!
 	Hence, due to the inherent stiffness of the program, encouraged by papers which are on the Teams chat we migrate to an implicit scheme, specifically ???
 	
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}[t]{0.49\textwidth}
+			\centering
+			\includegraphics[width=\linewidth]{images/Intermediate_Plot_Implicit_ST.pdf}
+		\end{subfigure}\hfill
+		\begin{subfigure}[t]{0.49\textwidth}
+			\centering
+			\includegraphics[width=\linewidth]{images/Extended_Plot_Implicit_ST.pdf}
+		\end{subfigure}
+		\caption{A full evolution of the droplet for times succeeding those measured in Figures \ref{fig:Figure3HPJS} and \ref{fig:Figure3HPJSSurfaceTension}, compared with internal benchmarks by James Sprittles (BIM, $\text{We} = 3$). The first figure contains data for non-dimensional times $\bar{t} \in [6, 40]$, whilst the second figure plots $\bar{t} \in [40, 181]$ To generate these results, the solver was upgraded to an implicit scheme, and simulation parameters $N_r = 2048$, were chosen.}
+		\label{fig:JSFullEvolution}
+	\end{figure}
+	
+	Yap about capillary stuff yay.
+
 
 
 	

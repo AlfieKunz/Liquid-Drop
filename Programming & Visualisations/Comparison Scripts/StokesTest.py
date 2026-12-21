@@ -5,6 +5,7 @@ import subprocess
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.interpolate import CubicSpline
+from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter
 
 # ==================== USER PARAMETERS ====================
 SOLVER_SCRIPT = "Programming & Visualisations/Solver_Axi_Explicit.py"
@@ -12,9 +13,9 @@ SCRIPT_DIR = "Programming & Visualisations/Comparison Scripts/"
 CACHE_DIR = SCRIPT_DIR + "ConvergenceCache"
 KERNEL_CACHE = SCRIPT_DIR + "ConvergenceCache/Kernels"
 
-ST_SWEEP = np.geomspace(3e3, 3e5, 8)    # Stokes numbers (keep >= ~2e3 so inner region fits rMax=1)
-NR = 512                                # Fixed Nr
-NT = 10000                              # Fixed NtMin (dynamic dt active!)
+ST_SWEEP = np.geomspace(3e3, 3e5, 16)    # Stokes numbers (keep >= ~2e3 so inner region fits rMax=1)
+NR = 1500                                # Fixed Nr
+NT = 32000                               # Fixed NtMin (dynamic dt active!)
 CUSTOM_GRID_MESH = True
 TBAR_END = 15.0                         # Large enough to guarantee touchdown before tEnd
 TOUCHDOWN_RATIO = 1e-2                  # h_min / h_0 touchdown cutoff (try 1e-3 if runtime allows)
@@ -101,15 +102,36 @@ if __name__ == "__main__":
     ax.loglog(st_line, o_curve, "k--", lw=1.4, zorder=3, label=r"Theoretical $O(St^{-1/3})$")
 
     # Rescaled simulation points (orange crosses landing on St^(-1/3))
+    # Rescaled simulation points (orange crosses landing on St^(-1/3))
     ax.loglog(St, r_rescaled, "x", color="darkorange", ms=7.5, mew=1.8, alpha=0.75, zorder=5,
-              label=rf"Rescaled Siulation $r_{{\mathrm{{ring}}}}$" + r" (fit to $St^{-1/3}$)")
+              label=rf"Rescaled Simulation $r_{{\mathrm{{ring}}}}$" + r" (fit to $St^{-1/3}$)")
+
+    # X-axis: clean half-decade ticks (3×10³, 10⁴, 3×10⁴, 10⁵, 3×10⁵)
+    def _fmt_sci(v, _):
+        if v <= 0:
+            return ""
+        exp = int(np.floor(np.log10(v) + 1e-12))
+        mant = v / (10.0 ** exp)
+        if np.isclose(mant, 1.0, rtol=1e-6):
+            return rf"$10^{{{exp}}}$"
+        return rf"${mant:g}\times 10^{{{exp}}}$"
+
+    ax.xaxis.set_major_locator(LogLocator(base=10.0, subs=(1.0, 3.0), numticks=15))
+    ax.xaxis.set_major_formatter(FuncFormatter(_fmt_sci))  # or lambda v, _: f"{int(round(v)):,}" for plain integers
+    ax.xaxis.set_minor_locator(LogLocator(base=10.0, subs=np.arange(2.0, 10.0), numticks=15))
+    ax.xaxis.set_minor_formatter(NullFormatter())
+
+    # Y-axis: plain decimal ticks (0.02, 0.04, 0.1, 0.2, 0.4), no scientific notation
+    ax.yaxis.set_major_locator(LogLocator(base=10.0, subs=(1.0, 2.0, 4.0), numticks=15))
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    ax.yaxis.set_minor_locator(LogLocator(base=10.0, subs=np.arange(2.0, 10.0), numticks=15))
+    ax.yaxis.set_minor_formatter(NullFormatter())
 
     ax.set_xlabel(r"Stokes Number $(St)$")
     ax.set_ylabel(r"Non-dimensional Dimple Radius $(r_{\mathrm{ring}} / R)$")
-    #ax.set_title(r"Dimple Radius Scaling: $O(St^{-1/3})$")
     ax.grid(True, which="both", alpha=0.25)
     ax.legend(fontsize=9, loc="upper right")
-    ax.tick_params(direction="in", top=True, right=True)
+    ax.tick_params(which="both", direction="in", top=True, right=True)
 
     fig.savefig(os.path.join(SCRIPT_DIR, "Stokes_Scaling.pdf"), bbox_inches="tight")
     plt.show()

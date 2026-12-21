@@ -133,7 +133,7 @@ def TridiagMatVec(sub, diag, sup, x):
 SAVEFILE = ''
 SAVESIMULATION = False
 SimulationConfig = "JS-ST"   # ["Water", "Water-ST", "JS", "JS-ST"]
-PlottingConfig = "All"    # ["Evolution", "Graphs", "All"]
+PlottingConfig = "Graphs"    # ["Evolution", "Graphs", "All"]
 
 tBar0 = -8.0                 # Release inner time (-8 matches JS; try -16 for HP sensitivity)
 tBarEnd_ST = 181.1            # 40.5 -> Fig. 2(a) only; 181.0 -> reaches t = 0.49 R/W (Fig. 3)!
@@ -163,7 +163,7 @@ h_0 = abs(tBar0) * HPTimeScalingFactor
 TouchdownTime = h_0                       # Outer time (R/W) when undeformed drop touches wall
 
 if AddSurfaceTension:
-    Nr = 512                              # 350–450 is sweet spot for implicit O(Nr^3) speed + accuracy
+    Nr = 2048                              # 350–450 is sweet spot for implicit O(Nr^3) speed + accuracy
     rMax = 3.5 if tBarEnd_ST > 50 else 1.8  # Keeps capillary waves from reflecting back into r < 1.5!
     tEnd = TouchdownTime + tBarEnd_ST * HPTimeScalingFactor
 else:
@@ -326,7 +326,7 @@ else:
 # ===========================================================================
 # 3. PLOTTING SUITE
 # ===========================================================================
-Plot.LoadParams(St, We, Nr, h_0, TouchdownTime, CellWidth)
+Plot.LoadParams(St, We, Nr, h_0, TouchdownTime, CellWidth, rMax)
 Plot.LoadData(rPlot, hResults, pResults, tResults, dtResults)
 
 if PlottingConfig in ["Evolution", "All"]:

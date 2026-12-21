@@ -8,7 +8,7 @@ import matplotlib.cm as cm
 from matplotlib.lines import Line2D
 from scipy.interpolate import CubicSpline
 from scipy.integrate import trapezoid
-from matplotlib.ticker import FixedLocator, FuncFormatter, NullFormatter
+from matplotlib.ticker import FixedLocator, FuncFormatter, LogLocator, NullFormatter
 
 # ==================== USER PARAMETERS ====================
 SOLVER_SCRIPT = "Programming & Visualisations/Solver_Axi_Explicit.py"
@@ -17,7 +17,7 @@ CACHE_DIR = SCRIPT_DIR + "ConvergenceCache"
 KERNEL_CACHE = SCRIPT_DIR + "ConvergenceCache/Kernels"
 
 SIMULATION_CONFIG = "JS"                        # "Water" or "JS" (no ST, as this really doesn't work well with Nt update)
-CUSTOM_GRID_MESH = True                         # Toggle True / False on separate runs
+CUSTOM_GRID_MESH = False                         # Toggle True / False on separate runs
 USE_FIXED_DT = True                             # Single consistent dt mode for all runs
 
 NR_REF = 4096                                   # Reference Nr (also fixed Nr for temporal sweep)
@@ -26,8 +26,8 @@ NR_SWEEP = [64, 128, 256, 512, 1024, 2048]      # Spatial sweep at fixed NT_REF
 NT_SWEEP = [1000, 2000, 4000, 8000, 16000]      # Temporal sweep at fixed NR_REF
 
 PIXEL_DPI = 600                                 # 100 = GUI window; 300 = print PNG
-YLIM_H = (1e-6, 2e-1)                           # Standardised L2 y-limits for h_bar (top row)
-YLIM_P = (1e-7, 2e-2)                           # Standardised L2 y-limits for p_bar (bottom row)
+YLIM_H = (1e-7, 3e-1)                           # Standardised L2 y-limits for h_bar (top row)
+YLIM_P = (2e-8, 3e-1)                           # Standardised L2 y-limits for p_bar (bottom row)
 # =========================================================
 
 if not os.path.exists(SOLVER_SCRIPT):
@@ -102,6 +102,33 @@ def _set_clean_log_xticks(ax, tick_vals):
     ax.xaxis.set_major_locator(FixedLocator(tick_vals))
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{int(round(v))}"))
     ax.xaxis.set_minor_formatter(NullFormatter())
+def _set_clean_log_yticks(ax):
+    """Ensure a log y-axis has multiple readable ticks even when spanning < 2 decades."""
+    ymin, ymax = ax.get_ylim()
+    if ymin <= 0 or ymax <= ymin:
+        return
+
+    # Leave default 10^k ticks alone if >= 3 powers of 10 are already visible
+    n_pow10 = int(np.floor(np.log10(ymax))) - int(np.ceil(np.log10(ymin))) + 1
+    if n_pow10 >= 3:
+        return
+
+    e_min = int(np.floor(np.log10(ymin)))
+    e_max = int(np.ceil(np.log10(ymax)))
+    decades = 10.0 ** np.arange(e_min, e_max + 1)
+    for subs in (
+        (1.0, 2.0, 5.0),
+        (1.0, 1.5, 2.0, 3.0, 5.0, 7.0),
+        (1.0, 1.2, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0),
+    ):
+        cand = np.outer(decades, subs).ravel()
+        if np.count_nonzero((cand >= ymin) & (cand <= ymax)) >= 4:
+            break
+
+    ax.yaxis.set_major_locator(LogLocator(base=10.0, subs=subs, numticks=15))
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    ax.yaxis.set_minor_locator(LogLocator(base=10.0, subs=np.arange(2.0, 10.0), numticks=15))
+    ax.yaxis.set_minor_formatter(NullFormatter())
 
 
 def plot_convergence_2x2(sp_runs, tm_runs, ref):
@@ -129,18 +156,21 @@ def plot_convergence_2x2(sp_runs, tm_runs, ref):
         tm_l2, tm_rms = np.array(tm_l2), np.array(tm_rms)
 
         panels = [
-            (ax_sp, Nr_arr, sp_l2, sp_rms, 2, "Spatial",  r"N_r", r"Spatial resolution $N_r$"),
-            (ax_tm, Nt_arr, tm_l2, tm_rms, 1, "Temporal", r"N_t", r"Temporal resolution $N_t$"),
+            (ax_sp, Nr_arr, sp_l2, sp_rms, 2, "Spatial",  r"N_r", r"Spatial Resolution $(N_r)$"),
+            (ax_tm, Nt_arr, tm_l2, tm_rms, 1, "Temporal", r"N_t", r"Temporal Resolution $(N_t)$"),
         ]
         for ax, x, errs, rms, order, kind, n_sym, xlabel in panels:
+            n_label = n_sym.replace("_", "")
             if np.any(rms > 0):
                 for k, col in enumerate(colors):
                     ax.loglog(x, errs[:, k], "o-", color=col, lw=1.4, ms=3.6, alpha=0.95)
-                ax.loglog(x, rms, "s-", color="black", lw=1.6, ms=4.4, zorder=5)
+                ax.loglog(x, rms, "s-", color="black", lw=1.8, ms=4.4, zorder=5)
 
                 # Fit RMS curve to C * N^(-a) and print
                 slope, log_c = np.polyfit(np.log(x), np.log(rms), 1)
                 print(f"  {kind:<8} ({field}_bar):  E_RMS ≈ {np.exp(log_c):.3e} * {n_sym.replace('_', '')}^(-{-slope:.3f})")
+                for n_val, e_val in zip(x, rms):
+                    print(f"    {n_label} = {int(n_val):>5d}:  E_RMS = {e_val:.4e}")
 
                 # Raised, bold dashed (---) reference slope above all colored curves
                 y_ref = 1.65 * np.max(errs[0]) * (x / x[0]) ** (-order)
@@ -150,19 +180,22 @@ def plot_convergence_2x2(sp_runs, tm_runs, ref):
                 ax.text(0.5, 0.5, "Zero difference", transform=ax.transAxes, ha="center", va="center")
 
             ax.axhline(px_l2, color="0.35", ls="-.", lw=1.3)
-            ax.text(x[-1], px_l2 * 1.15, f"1 px @ {PIXEL_DPI} DPI ({px_l2:.1e})",
+            ax.text(x[-1] * 1.1, px_l2 * 1.6, f"1 px @ {PIXEL_DPI} DPI ({px_l2:.1e})",
                     ha="right", va="bottom", fontsize=9.0, color="0.35")
 
             ax.set_ylim(*ylim)
             _set_clean_log_xticks(ax, x)
             ax.set_xlabel(xlabel)
-            ax.set_ylabel(rf"$L^2$ error in ${sym}$")
+            if field == "h":
+                ax.set_ylabel(rf"$L^2$ Norm Error in Interface Height $({sym})$")
+            else:
+                ax.set_ylabel(rf"$L^2$ Norm Error in Gas Pressure $({sym})$")
             ax.grid(True, which="both", alpha=0.25)
             ax.tick_params(direction="in", top=True, right=True)
             ax.legend(fontsize=10.0, loc="lower left")
 
-    axes[0, 0].set_title(rf"Spatial Convergence (fixed $N_t={NT_REF}$, ref $N_r={NR_REF}$)", fontsize=11)
-    axes[0, 1].set_title(rf"Temporal Convergence (fixed $N_r={NR_REF}$, ref $N_t={NT_REF}$)", fontsize=11)
+    axes[0, 0].set_title(rf"Spatial Convergence, Relative to $N_r={NR_REF}$ (Fixed $N_t={NT_REF}$)", fontsize=11)
+    axes[0, 1].set_title(rf"Temporal Convergence, Relative to $N_t={NT_REF}$ (Fixed $N_r={NR_REF}$)", fontsize=11)
 
     # Larger, spread-out top legend with a gap between t=6 and RMS L^2
     t_handles = [Line2D([0], [0], color=col, lw=2.2, marker="o", ms=4.5, label=f"{tv:g}") for col, tv in zip(colors, t_bars)]
@@ -170,7 +203,7 @@ def plot_convergence_2x2(sp_runs, tm_runs, ref):
     t_handles.append(Line2D([0], [0], color="black", lw=1.8, marker="s", ms=5.0, label=r"RMS $L^2$"))
     fig.legend(
         handles=t_handles,
-        title=rf"Dimensionless time $\bar{{t}}$  ({SIMULATION_CONFIG}, {mesh_label})",
+        title=rf"Non-dimensional Time $(\bar{{t}})$",
         loc="upper center", ncol=len(t_handles), frameon=False,
         handlelength=1.4, handletextpad=0.4, columnspacing=1.0,
         fontsize=10.0, title_fontsize=11, bbox_to_anchor=(0.53, 0.972),
@@ -187,21 +220,40 @@ def plot_complexity(sp_runs, tm_runs, ref):
     Nr_all = np.array([r["Nr"] for r in all_sp], dtype=float)
     t_loop_sp = np.array([r["loop_time"] for r in all_sp])
     t_kern_sp = np.array([r["kernel_time"] for r in all_sp])
+    order_sp = np.argsort(Nr_all)
+    Nr_all, t_loop_sp, t_kern_sp = Nr_all[order_sp], t_loop_sp[order_sp], t_kern_sp[order_sp]
 
     Nt_all = np.array([r["n_steps"] for r in all_tm], dtype=float)
     t_loop_tm = np.array([r["loop_time"] for r in all_tm])
+    order_tm = np.argsort(Nt_all)
+    Nt_all, t_loop_tm = Nt_all[order_tm], t_loop_tm[order_tm]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.6, 4.6), constrained_layout=True)
 
     print(f"\n=== Runtime Complexity Fits: T ≈ C * N^(p) ({SIMULATION_CONFIG}, {mesh_label}) ===")
 
-    # Spatial: fit main loop
-    p_loop, log_c_loop = np.polyfit(np.log(Nr_all), np.log(t_loop_sp), 1)
-    c_loop = np.exp(log_c_loop)
-    print(f"  Spatial main loop:   T ≈ {c_loop:.3e} * Nr^({p_loop:.3f})")
-    ax1.loglog(Nr_all, t_loop_sp, "o-", color="tab:blue", lw=2.0, alpha=0.85, label="Main loop")
-    ax1.loglog(Nr_all, c_loop * Nr_all ** p_loop, "k--", lw=1.8, dashes=(5, 2.5),
-               label=rf"Loop fit: $O(N_r^{{{p_loop:.2f}}})$")
+    # Spatial: main loop (early = first 4 points, late = last 4 points)
+    ax1.loglog(Nr_all, t_loop_sp, "o-", color="tab:blue", lw=2.0, alpha=0.85, label="Coupled Solver Loop")
+    if len(Nr_all) > 4:
+        Nr_e, t_e = Nr_all[:4], t_loop_sp[:4]
+        p_e, log_c_e = np.polyfit(np.log(Nr_e), np.log(t_e), 1)
+        c_e = np.exp(log_c_e)
+        print(f"  Spatial loop (early, {int(Nr_e[0])}-{int(Nr_e[-1])}):   T ≈ {c_e:.3e} * Nr^({p_e:.3f})")
+        ax1.loglog(Nr_e, c_e * Nr_e ** p_e, "k--", lw=1.8, dashes=(2.5, 2.5), zorder=5,
+                   label=rf"Solver Loop Fit ({int(Nr_e[0])}$\leq N_r \leq${int(Nr_e[-1])}): $O(N_r^{{{p_e:.2f}}})$")
+
+        Nr_l, t_l = Nr_all[-4:], t_loop_sp[-4:]
+        p_l, log_c_l = np.polyfit(np.log(Nr_l), np.log(t_l), 1)
+        c_l = np.exp(log_c_l)
+        print(f"  Spatial loop (late,  {int(Nr_l[0])}-{int(Nr_l[-1])}): T ≈ {c_l:.3e} * Nr^({p_l:.3f})")
+        ax1.loglog(Nr_l, c_l * Nr_l ** p_l, "k--", lw=1.8, dashes=(5, 2.5), zorder=5,
+                   label=rf"Solver Loop Fit ({int(Nr_l[0])}$\leq N_r \leq${int(Nr_l[-1])}): $O(N_r^{{{p_l:.2f}}})$")
+    else:
+        p_loop, log_c_loop = np.polyfit(np.log(Nr_all), np.log(t_loop_sp), 1)
+        c_loop = np.exp(log_c_loop)
+        print(f"  Spatial main loop:              T ≈ {c_loop:.3e} * Nr^({p_loop:.3f})")
+        ax1.loglog(Nr_all, c_loop * Nr_all ** p_loop, "k--", lw=1.8, dashes=(5, 2.5), zorder=5,
+                   label=rf"Solver Loop Fit: $O(N_r^{{{p_loop:.2f}}})$")
 
     # Spatial: fit kernel build (red)
     pos = t_kern_sp > 0
@@ -209,30 +261,39 @@ def plot_complexity(sp_runs, tm_runs, ref):
         Nr_k, tk = Nr_all[pos], t_kern_sp[pos]
         p_kern, log_c_kern = np.polyfit(np.log(Nr_k), np.log(tk), 1)
         c_kern = np.exp(log_c_kern)
-        print(f"  Spatial kernel:      T ≈ {c_kern:.3e} * Nr^({p_kern:.3f})")
-        ax1.loglog(Nr_k, tk, "s-", color="tab:red", lw=2.0, alpha=0.85, label="Kernel build")
-        ax1.loglog(Nr_k, c_kern * Nr_k ** p_kern, "k-.", lw=1.8,
-                   label=rf"Kernel fit: $O(N_r^{{{p_kern:.2f}}})$")
+        print(f"  Spatial kernel:                 T ≈ {c_kern:.3e} * Nr^({p_kern:.3f})")
+        ax1.loglog(Nr_k, tk, "s-", color="tab:red", lw=2.0, alpha=0.85, label="Kernel Precomputation")
+        ax1.loglog(Nr_k, c_kern * Nr_k ** p_kern, "k-.", lw=1.8, zorder=5,
+                   label=rf"Kernel Precomputation Fit: $O(N_r^{{{p_kern:.2f}}})$")
     elif np.any(pos):
-        ax1.loglog(Nr_all[pos], t_kern_sp[pos], "s", color="tab:red", label="Kernel build")
+        ax1.loglog(Nr_all[pos], t_kern_sp[pos], "s", color="tab:red", label="Kernel Precomputation")
 
     _set_clean_log_xticks(ax1, Nr_all)
-    ax1.set_xlabel(r"$N_r$"); ax1.set_ylabel("Wall-clock time (s)")
-    ax1.set_title(rf"Spatial Runtime Complexity (fixed $N_t={NT_REF}$)")
-    ax1.grid(True, which="both", alpha=0.25); ax1.legend(fontsize=9)
+    _set_clean_log_yticks(ax1)
+    ax1.set_xlabel(r"Spatial Resolution $(N_r)$"); ax1.set_ylabel("Runtime (s)")
+    ax1.set_title(rf"Simulation Space Complexity (Fixed $N_t={NT_REF}$)")
+    ax1.grid(True, which="both", alpha=0.25)
+    ax1.legend(fontsize=9.5, handlelength=2.4)
 
     # Temporal: fit main loop
     if len(np.unique(Nt_all)) > 1:
         p_tm, log_c_tm = np.polyfit(np.log(Nt_all), np.log(t_loop_tm), 1)
         c_tm = np.exp(log_c_tm)
-        print(f"  Temporal main loop:  T ≈ {c_tm:.3e} * Nt^({p_tm:.3f})")
-        ax2.loglog(Nt_all, t_loop_tm, "o-", color="tab:blue", lw=2.0, alpha=0.85, label="Main loop")
-        ax2.loglog(Nt_all, c_tm * Nt_all ** p_tm, "k--", lw=1.8, dashes=(5, 2.5),
-                   label=rf"Loop fit: $O(N_t^{{{p_tm:.2f}}})$")
-        _set_clean_log_xticks(ax2, Nt_all)
-    ax2.set_xlabel(r"Actual timesteps $N_{\mathrm{steps}}$"); ax2.set_ylabel("Wall-clock time (s)")
-    ax2.set_title(rf"Temporal Runtime Complexity (fixed $N_r={NR_REF}$)")
-    ax2.grid(True, which="both", alpha=0.25); ax2.legend(fontsize=9)
+        print(f"  Temporal main loop:             T ≈ {c_tm:.3e} * Nt^({p_tm:.3f})")
+        ax2.loglog(Nt_all, t_loop_tm, "o-", color="tab:blue", lw=2.0, alpha=0.85, label="Coupled Solver Loop")
+        ax2.loglog(Nt_all, c_tm * Nt_all ** p_tm, "k--", lw=1.8, dashes=(5, 2.5), zorder=5,
+                   label=rf"Solver Loop Fit: $O(N_t^{{{p_tm:.2f}}})$")
+
+        # Clean nominal ticks matching NT_SWEEP + [NT_REF] = [1000, 2000, 4000, 8000, 16000, 32000]
+        # Swap to [1024, 2048, 4096, 8192, 16384, 32000] (or 32768) if you specifically want powers of 2
+        tm_xticks = list(NT_SWEEP) + [NT_REF]
+        _set_clean_log_xticks(ax2, tm_xticks)
+        _set_clean_log_yticks(ax2)
+
+    ax2.set_xlabel(r"Temporal Resolution $N_t$"); ax2.set_ylabel("Runtime (s)")
+    ax2.set_title(rf"Simulation Time Complexity (Fixed $N_r={NR_REF}$)")
+    ax2.grid(True, which="both", alpha=0.25)
+    ax2.legend(fontsize=9, handlelength=2.4)
 
     for ax in (ax1, ax2):
         ax.tick_params(direction="in", top=True, right=True)

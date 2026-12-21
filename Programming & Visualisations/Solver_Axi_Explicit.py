@@ -113,7 +113,7 @@ def MeshWeighFunctionSmooth(r): # Smooth decaying function for when adding surfa
 # (Relative) file path to retieve data from. Set to '' for full simulation mode.
 SAVEFILE = '' #'SimulationResults18122026-004242,Nr=1000,Nt=100000,Config=JS-ST' #'SimulationResults17122026-205455,Nr=2000,Nt=4000,Config=Water'
 SAVESIMULATION = False
-SimulationConfig = "JS" # ["Water", "Water-ST", "JS", "JS-ST"]
+SimulationConfig = "JS-ST" # ["Water", "Water-ST", "JS", "JS-ST"]
 PlottingConfig = "Graphs" # ["Evolution", "Graphs", "All"]
 CustomGridMesh = True
 GlobalSpeedupMultiplier = 25 # Make sure to increase this for larger NtMin, especially when saving simulations! :O
@@ -178,14 +178,14 @@ TouchdownTime = h_0 / 1.0 # Non-dimensional, in R/W units.
 #! ~~~~~~~~~~~~~~~~~~~~ Discretisation Config ~~~~~~~~~~~~~~~~~~~~
 if SimulationConfig.endswith("-ST"):
     AddSurfaceTension = True
-    Nr = 1500
-    NtMin = 10000
+    Nr = 4096
+    NtMin = 32000
     tEnd = TouchdownTime + 6.1 * HPTimeScalingFactor # Must reach overturning area at t=0.49, in OUR coordinates. 40.5 or 181.5.
 else:
     AddSurfaceTension = False
-    Nr = 4096
-    NtMin = 32000
-    tEnd = TouchdownTime + 6.1 * HPTimeScalingFactor # Must reach HP comparison figure results. 6.1
+    Nr = 1024
+    NtMin = 8000
+    tEnd = TouchdownTime + 15.1 * HPTimeScalingFactor # Must reach HP comparison figure results. 6.1
 #! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     
 #* Batch Manager Script: Overwrites mesh settings for this specific entry in the bulk testing.
