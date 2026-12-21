@@ -62,6 +62,43 @@
 	\todo[inline]{Does this have something to do with the $1/r$ interaction distance from the summer reading?? Make notes on this!!}
 	
 	
+	\subsection{Previous Work}
+	
+	\subsubsection{St Scaling}
+	1.  Derive the balance \& scaling: State the viscous–inviscid balance between
+	lubrication pressure $P_g \sim \mu_g V L^2 / H^3$ and unsteady liquid inertia
+	$P_l \sim \rho_l V^2 L / H$ with parabolic geometry $L \sim \sqrt{RH}$, yielding
+	$H/R \sim \mathrm{St}^{-2/3}$ and the characteristic dimple horizontal extent
+$	L/R \sim \mathrm{St}^{-1/3}$ (Smith, Li \& Wu 2003; Mandre, Mani \&
+	Brenner 2009; Bouwhuis et al. 2012).
+	2.  State the 3D quantitative prefactor: Note that the axisymmetric 3D analysis
+	yields the exact same scaling exponents (Hicks \& Purvis 2010), predicting a
+	contact-ring/dimple radius $L_o \approx 6.03\,R\,\mathrm{St}^{-1/3}$ and
+	entrapped volume $V_b \approx 94.48\,R^3\,\mathrm{St}^{-4/3}$ (Hicks \&
+	Purvis 2010; Josserand \& Thoroddsen 2016), with experimental confirmation
+	via interferometry (Bouwhuis et al. 2012; Josserand \& Thoroddsen 2016).
+	3.  Connect drop–wall impacts to droplet–droplet collisions: Note that replacing
+	the rigid wall with a second deformable liquid interface preserves the exact
+	same $\mathrm{St}^{-1/3} and \mathrm{St}^{-2/3}$ scaling structure, modifying
+	only the numerical prefactors due to the symmetry condition / dual
+	interfacial compliance (Smith, Li \& Wu 2003, §2.2; Josserand \&
+	Thoroddsen 2016, §2.4, alongside Hicks \& Purvis 2011).
+	4.  Delimit the regime of validity: State the four boundaries around your
+	$\mathrm{St}^{-1/3}$ scaling:
+	- Inviscid liquid \& negligible gas inertia:
+	$\mu_l/\mu_g \ll \mathrm{St} \ll (\rho_l/\rho_g)^3$ (Smith, Li \& Wu 2003;
+	Hicks \& Purvis 2010).
+	- Low-speed capillary cutoff: $\mathrm{St} \gg Ca^{-3/4}$ so inertia
+	dominates surface tension (Bouwhuis et al. 2012).
+	- High-speed gas compressibility:
+	$\epsilon = P_0/(\rho_l V^2 \mathrm{St}^{1/3}) \gtrsim O(1)$ for H to stay
+	incompressible (Mandre, Mani \& Brenner 2009), while remarkably the
+	horizontal dimple radius $L_o \propto R\,\mathrm{St}^{-1/3}$ remains
+	insensitive to compressibility well into the compressible regime
+	(Josserand \& Thoroddsen 2016, §2.3).
+	
+	
+	
 	\subsection{Key Assumptions}
 	We don't really care about the droplet itself - it is high Reynolds number compared to the air film, much denser, and deforms not easily (surface tension acts perpendicular to the surface normal, and takes lots of energy to shape)\todo[inline,color=cyan]{"Events before droplet splashing on a solid surface" says: The major simplifications for a typical millimetre-sized droplet with impact velocity of order $1ms^{-1}$ are (i) slender geometry for the gas film, (ii) the neglect of viscous forces in the liquid, (iii) the neglect of surface tension forces at the liquid–gas interface and (iv) the neglect of nonlinear inertia in the liquid. With respect to viscous forces, the liquid Reynolds number is of order $\text{Re} = \rho R V / \mu \sim 1000$, where $\mu,\rho$ are the liquid viscosity and density respectively; hence inertial forces in the fluid initially overwhelm viscous forces, and we therefore neglect viscosity. Similarly, $\text{We} = \rho V^2/\sigma \sim 100$ shows surface tension is negligible}. Combined with the fact that we initially model the drop's surface as a weak parabola (no 1st order terms), this means that we approximate the water's surface as locally smooth, and thus we can approximate the height of the film, $h(x)$ via linear functions. Similarly, at the simulation's middle (drop is closest to surface - pressure is largest - most of the maths and scaling happens here), we can assume that the drop's surface is locally flat (Plane-Poiseuille).
 	Further assumptions on the liquid: inviscid and potential (Bernoulli, and $\nabla ^2p = 0$ - Laplace Equation, Green's function, etc).
@@ -144,6 +181,12 @@
 		\end{align}
 	\end{subequations}
 	
+	
+	Now we have non-dimensionalisd, we turn to the symmetries that allow for a simpler argument.
+	The whole problem is axisymmetric in the z axis, hence we can perform the maths on the 2D version of the problem, then convert to a 3D problem by integrating the solution over $\theta$. Hence, it is natural to use polar coordinates $(r,z)$ for this: if we used $(x,y)$, the geometry would represent a infinitely long cylinder, rather than a circular drop.
+	\todo[inline, color=cyan]{Papers on 2D problem, for comparison: Mandre, Mani \& Brenner, Precursors to splashing of liquid droplets on a solid surface}
+	
+	Again, we can consider normal impact as even oblique impacts are normal to leading order!
 	
 	
 	
@@ -404,163 +447,8 @@
 	
 	\section{Methodology}
 	
-	\subsection{Formation of the Problem}
-	Now we have non-dimensionalisd, we turn to the symmetries that allow for a simpler argument.
-	The whole problem is axisymmetric in the z axis, hence we can perform the maths on the 2D version of the problem, then convert to a 3D problem by integrating the solution over $\theta$. Hence, it is natural to use polar coordinates $(r,z)$ for this: if we used $(x,y)$, the geometry would represent a infinitely long cylinder, rather than a circular drop.
-	\todo[inline, color=cyan]{Papers on 2D problem, for comparison: Mandre, Mani \& Brenner, Precursors to splashing of liquid droplets on a solid surface}
-	
-	Again, we can consider normal impact as even oblique impacts are normal to leading order!
-	Also, assume that the initial pressure in the gas is $p = 0$.
-	
-	\subsection{Numerical Evaluation of the Boundary Integral \eqref{BoundaryIntegral}} \label{sec:AffineApprox}
-	In the derivation as outlined in \ref{sec:CauchyPV}, we use the Cauchy Principal Value to evaluate the elliptical integral singularities. This is an exact expression, but as FVM methods are of order $O(\Delta r^2)$, we can make a much cheaper approximation and still generate the same results to leading order, as long as all the integrand components are of order $O(\Delta r^2)$! Specifically, we will assume that the function $f(r) := r \frac{\partial p_l(r,0)}{\partial r}$ varies \underline{linearly} across a cell of size $\Delta r_j$ (see the verification below), where
-	\begin{subequations}
-		\label{fFVMDefinition}
-		\begin{align}
-			& \qquad f(r') = f(r_j) + f'(r_j)(r' - r_j), \label{fFVMDefinition:1} \\[6pt]
-			f(r_j) = &\frac{f_{j+1/2} + f_{j-1/2}}{2}, \qquad f'(r_j) = \frac{f_{j+1/2} - f_{j-1/2}}{\Delta r_j},  \label{fFVMDefinition:2}
-		\end{align}
-	\end{subequations}
-	(in order to define $p$ at the centre of each cell). Thus, continuing from the quadrature form of equation \eqref{BoundaryIntegralAntiderivative} by piece-wise integrating over each cell $(r_{j-1/2}, r_{j+1/2})$ and Taylor expanding in this small region, we get:
-	\begin{equation}
-		\label{BIAQuad}
-		\begin{aligned}
-			\frac{\partial^2 h(r_i,t)}{\partial t^2} &\approx \sum^N_{j = 1} \int^{r_{j+1/2}}_{r_{j-1/2}} f(r') \frac{\partial \mathcal{K}(r_i, r')}{\partial r'}\ dr'\quad \left( \mathcal{K}(r, r') := \frac{2K(m)}{\pi(r+r')},\ m(r,r') = \frac{4rr'}{(r+r')^2} \right) \\
-			&\approx \sum^N_{j = 1} f(r_j) \underbrace{\int^{r_{j+1/2}}_{r_{j-1/2}} \frac{\partial \mathcal{K}(r_i, r')}{\partial r'}\ dr'}_{\mathbf{K}^{(0)}_{ij}} + f'(r_j) \underbrace{\int^{r_{j+1/2}}_{r_{j-1/2}}  (r'-r_j)\frac{\partial \mathcal{K}(r_i, r')}{\partial r'}\ dr'}_{\mathbf{K}^{(1)}_{ij}}.
-		\end{aligned}
-	\end{equation}
-	where $r_{N+1/2} = R$ and, as mentioned in Section \ref{sec:CauchyPV}, $R \gg 1$ is the upper bound of our simulation, chosen large enough to approximate the far-field boundary condition $\lim_{r \to \infty }p_l(r,z) = 0$. As previously covered, the kernel $\mathcal{K}(r_i,r')$ contains an integrable logarithmic singularity at $r' = r_i$ (only in the summation term $i = j$), and thus we can cleanly apply the Fundamental Theorem of Calculus to the $\frac{\partial \mathcal{K}}{\partial r'}$ term.
-	
-	In the last step of \eqref{BIAQuad}, we have also performed Taylor expansion over $f(r)$, however it is important to verify that this is sufficiently smooth, such that neglecting higher-order derivatives still gives a solid approximation, thus ensuring that we don't introduce a significant bottleneck in the second-order accuracy of Finite Volume Method discretisation. In particular, we show that the linear approximation of $f$ is bounded by the quadratic Taylor remainder $\frac{1}{2}f''(r)\Delta r^2$ at $O(\Delta r^2)$.
-	
-	We take $\frac{\partial p_g(r,t)}{\partial r} r$ from the lubrication equation \eqref{LubricationND}, and use Bernoulli to equate this to $f(r)$. For the initial interface $h = y + r^2/2$, where $y = h_0(0,0) -Ut$ is the gap between the interface and the solid, we define the characteristic length $\ell = \sqrt{2y}$ (the radius for which $h = 2y$, or rather the characteristic pressure width).
-	Rearranging \eqref{LubricationND} gives $f(r)=-6r^2/(\text{St}\,h^3)$. Rescaling via the variable $\xi = r/\ell$ gives $f(\xi)=-\frac{12}{\text{St}\,y^2}\,\frac{\xi^2}{(1+\xi^2)^3}$, a smooth, single-humped function $\approx\xi^2$ near the axis, peaking at $\xi=1/\sqrt2$, and decaying like $\xi^{-4}$.
-	
-	The variation of $f$ across one cell can be written $\frac{|f(r+\Delta r)-f(r)|}{|f|_{\max}}$, whilst the remainder after linear approximation can be written $\frac{|f(r') - [f(r) + f'(r)(r'-r)]|}{|f|_{\max}}$.	Writing $\epsilon=\Delta r/\ell$, by the chain rule on $\xi$, we can therefore bound above the former of these by $\frac{|f'|_\text{max}}{|f|_\text{max}}\Delta r = c_1\epsilon$ (where, analytically, $c_1 \approx 2.36$), and the latter of these by $\frac{1}{2}\frac{|f''|_\text{max}}{|f|_\text{max}}\Delta r^2 = c_2\epsilon^2$ (where, analytically, $c_2 = 6.75$). Hence, provided $\epsilon \ll 1$, our linear approximation of $f$ matches the Finite Volume Method truncation error.	
+	\subsection{Outline of the Problem}
 
-	\todo[inline, color=green]{Note that this validation only works in the case of a rigid interface - naturally the film will shape as the droplet falls, preventing $\ell$ from reaching 0. Something something scaling, $\ell$ has a natural lower bound of $\mathcal{O}(\text{St}^{-1/3})$, or the neck length $\ell_\text{neck}$, whichever is smaller. Hence, as long as we enforce $\Delta r \ll \text{St}^{-1/3}$ (in our simulation, we use $\Delta r = 0.05 \min\{\text{ahh}\}$), we get the behaviour as above.}
-	
-	Despite this global $\mathcal{O}(\Delta r)$ behaviour, the above analysis reveals that locally in the inner-most cells (as $\xi \to 0$), though $f(\xi)$ is flat, $f''(\xi) \to 2$ (much like the standard 2nd-order polynomial)! Ie: to leading order $f(0)$ is approximated by a \underline{quadratic} piece-wise function. To avoid excessive calculations in this local region, however, all that is needed is to push this $f''(\xi)$ information into its gradient, which is captured by the locally affine representation of some function $g(r)$ (which has the same global behaviour of $f$). An easy way to handle this is to enforce $g(r)$ odd, for which a suitable form $f(r) = r g(r)$ emerges. Trivially, $g(r)$ must therefore be equal to $\frac{\partial p_l(r,0)}{\partial r}$, and this is the function we assume is locally affine:
-	\begin{equation}
-		\label{fExpansion}
-		\begin{aligned}
-			f(r') &\approx f(r_j) + \left[ g(r_j) +  g'(r_j)r_j \right](r'-r_j) \\
-			&= r'\left[ g(r_j) + g'(r_j) (r' - r_j) \right].
-		\end{aligned}
-	\end{equation}
-	Note that $g(r) \approx f(r)$ in the far-field approach, so we get the same $\mathcal{O}(\Delta r)$ behaviour globally - we do push lots of information to $g'''(r)$ as a result of this odd behaviour, however this is well-bounded, missed by our half-index $r_{i \pm 1/2}$, and of order $\mathcal{O}(\Delta r^2)$.
-	
-	Adding and subtracting the term $r_j$ to the preceding $r'$ term in \eqref{fExpansion} gives,
-	\begin{equation}
-		\label{fAddSubtract}
-		\begin{aligned}
-			f(r') &= \left[r_j + (r' - r_j)\right]\left[g(r_j) + g'(r_j)(r' - r_j)\right] \\
-			&= r_j g(r_j) + \left[g(r_j) + r_j g'(r_j)\right](r' - r_j) + g'(r_j)(r' - r_j)^2 \\
-			&= f(r_j) + f'(r_j) (r'-r_j) + g'(r_j)(r'-r_j)^2,
-		\end{aligned}
-	\end{equation}
-	where each coefficient $\{f(r_j), f'(r_j), g'(r_j)\}$ is constant across cell $j$. This allows us to both rewrite equations \eqref{fFVMDefinition:2} in the case of $g$ locally affine rather than $f$ locally affine, as
-	\begin{equation}
-		\label{gFVMDefinition}
-		f(r_j) = \frac{f_{j+1/2} + f_{j-1/2}}{2} - g'(r_j)\left(\frac{\Delta r_j}{2}\right)^2, \qquad f'(r_j) = \frac{f_{j+1/2} - f_{j-1/2}}{\Delta r_j},
-	\end{equation}
-	and replace each term of the summation in \eqref{BIAQuad} with the updated:
-	\begin{equation}
-		\label{BIAQuadg}
-		\int^{r_{j+1/2}}_{r_{j-1/2}} f(r') \frac{\partial \mathcal{K}(r_i, r')}{\partial r'}\ dr' = f(r_j)\mathbf{K}^{(0)}_{ij} + f'(r_j)\mathbf{K}^{(1)}_{ij} + g'(r_j)\underbrace{\int^{r_{j+1/2}}_{r_{j-1/2}} (r'-r_j)^2 \frac{\partial \mathcal{K}(r_i, r')}{\partial r'}\ dr'}_{\mathbf{K}^{(2)}_{ij}}.
-	\end{equation}
-	In other words, the problem reduces to the case of the locally affine $f(r)$ approximation, plus the extra term $g'(r_j)\mathbf{K}^{(2)}_{ij}$. Applying the Fundamental Theorem of Calculus and integration by parts to $\mathbf{K}^{\{0, 1, 2\}}_{ij}$ (using equations \eqref{BIAQuad} and \eqref{BIAQuadg},
-	\begin{subequations}
-		\label{KIntegralByParts}
-		\begin{align}	
-			\mathbf{K}^{(0)}_{ij} &= \mathcal{K}(r_i, r_{j+1/2}) - \mathcal{K}(r_i, r_{j-1/2}) \\[-10pt]
-			\mathbf{K}^{(1)}_{ij} &= \frac{\Delta r_j}{2}\left[\mathcal{K}(r_i,r_{j+1/2}) + \mathcal{K}(r_i,r_{j-1/2})\right] - \overbrace{\int^{r_{j+1/2}}_{r_{j-1/2}} \mathcal{K}(r_i,r')\ dr'}^{\mathbf{K}^P_{ij}}, \label{KIntegralByParts:1} \\
-			\mathbf{K}^{(2)}_{ij} &= \left(\frac{\Delta r_j}{2}\right)^2\left[\mathcal{K}(r_i, r_{j+1/2}) - \mathcal{K}(r_i, r_{j-1/2})\right] - 2 \underbrace{\int_{r_{j-1/2}}^{r_{j+1/2}} (r' - r_j)\mathcal{K}(r_i, r')\, dr'}_{\mathbf{K}^{S}_{ij}}. \label{KIntegralByParts:2}
-		\end{align}
-	\end{subequations}
-	First considering the simpler case of $f$ affine (thus neglecting the component $\mathbf{K}^{(2)}_{ij}$) to produce a leading-order solution to \eqref{BIAQuad}, applying formula \eqref{fFVMDefinition:2} gives:
-	\begin{equation}
-		\label{BIAQuad2}
-		\begin{aligned}
-			\frac{\partial^2 h(r_i,t)}{\partial t^2} &\approx \sum^N_{j = 1} f(r_{j+1/2})\mathcal{K}(r_i, r_{j+1/2}) - f(r_{j-1/2})\mathcal{K}(r_i, r_{j-1/2}) - f'(r_j)\mathbf{K}^P_{ij} \\
-			&= f(R)\mathcal{K}(r_i, R) - f(0)\mathcal{K}(r_i, 0) - \sum^N_{j = 1} f'(r_j)\mathbf{K}^P_{ij} \quad \text{(by telescoping)} \\
-			&\approx -\sum^N_{j = 1} f'(r_j) \mathbf{K}^P_{ij}\quad \text{(by boundary conditions)}.
-		\end{aligned}
-	\end{equation}
-	
-	Finally, by considering $g(r)$ locally affine rather than $f(r)$, and thus adding in the component $g'(r_j)\mathbf{K}^{(2)}_{ij}$ from \eqref{KIntegralByParts:2}, we substitute \eqref{KIntegralByParts} into \eqref{BIAQuadg}. Note that in this case, we use the approximation method \eqref{gFVMDefinition} rather than \eqref{fFVMDefinition:2}, to include this locally affine behaviour. By telescoping and applying boundary conditions as before, we generate the full numerical solution to the interface:
-	\begin{equation}
-		\label{BIAQuadFull}
-		\begin{aligned}
-			\frac{\partial^2 h(r_i,t)}{\partial t^2} &\approx \sum^N_{j = 1} f(r_j)\mathbf{K}^{(0)}_{ij} + f'(r_j)\mathbf{K}^{(1)}_{ij} + g'(r_j)\mathbf{K}^{(2)}_{ij} \\
-			&= \sum^N_{j = 1} \underbrace{\left[f(r_j) + f'(r_j)\frac{\Delta r_j}{2} + g'(r_j)\left(\frac{\Delta r_j}{2}\right)^2\right]}_{f(r_{j+1/2})}\mathcal{K}(r_i, r_{j+1/2}) \\
-			&\qquad\quad - \underbrace{\left[f(r_j) - f'(r_j)\frac{\Delta r_j}{2} + g'(r_j)\left(\frac{\Delta r_j}{2}\right)^2\right]}_{f(r_{j-1/2})}\mathcal{K}(r_i, r_{j-1/2}) - f'(r_j)\mathbf{K}^P_{ij} - 2g'(r_j)\mathbf{K}^S_{ij} \\
-			&\approx \underline{-\sum^N_{j = 1} f'(r_j)\mathbf{K}^P_{ij} + 2g'(r_j)\mathbf{K}^S_{ij}} \quad \text{(by telescoping and boundary conditions)} \\[6pt]
-			&\approx \sum_{j=1}^N \left[ \frac{r_{j-1/2}\ g(r_{j-1/2}) - r_{j+1/2}\ g(r_{j+1/2})}{\Delta r_j} \mathbf{K}^P_{ij} + 2\,\frac{g(r_{j-1/2}) - g(r_{j+1/2})}{\Delta r_j} \mathbf{K}^S_{ij} \right].
-		\end{aligned}
-	\end{equation}
-	
-	
-	The entire problem thus reduces to the computing elements of the matrices $\mathbf{K}^R_{ij}$ and $\mathbf{K}^{(1)}_{ij}$. To reduce floating point errors near the singularity (where $m \to 1$), we use the Landen Transform \todo[color=cyan]{CITE DLMF 19.8.12, Landen} $K1\left(m_1 := 1 - m = \frac{r - r'}{r + r'}\right) \mapsto$ \texttt{scipy.special.ellipkm1$(m_1)$}. For the off-diagonal terms, note that $\mathcal{K}(r_i, r')$ is completely smooth for $r'$ inside cell $j$, and thus integrating via a standard 20-point Gauss–Legendre quadrature \texttt{np.polynomial.legendre.leggauss(20)} suffices to balance accuracy with ease of computation. For the leading diagonal, we take advantage of the \texttt{QUADPACK} feature of \texttt{scipy.integrate.quad}, which uses Gauss-Kronrod rules with Wynn epsilon-extrapolation to handle the $K(m)$ logarithmic singularity. Our simulation uses the parameters \texttt{(points=[ri], epsabs=0, epsrel=1e-13)}.
-	
-	To increase floating-point accuracy for scipy quadrature integration (in the $i = j$ cases), we use the transform $s = |r' - r_i|$, which gives:
-	$$\mathbf{K}^P_{ii} = \int^{\Delta r_i / 2}_0 \mathcal{K}(r_i, r_i + s) + \mathcal{K}(r_i, r_i - s)\ ds \qquad \mathbf{K}^S_{ii} = \int^{\Delta r_i / 2}_0 s \left[\mathcal{K}(r_i, r_i + s) - \mathcal{K}(r_i, r_i - s)\right] ds.$$
-	Despite evaluating the kernel $\mathcal{K}$ at twice the number of points per quadrature integration step, moving the singularity to the edge $s = 0$ is more optimised for \texttt{QUADPACK}, allowing fewer integration steps overall and improving performance by approximately $17\%$ (for 2500 uniformly distributed points).
-	
-	\todo[inline, color=pink]{COMPARE THE TWO METHODS AND WRITE ABOUT IT HERE!!!!!}
-	
-	\todo[inline, color=green]{To do it all yourself: for the case of $i = j$ we split the integral at the singularity $r_i$, grade each side by cutting into panels of width half the previous, slowly converging towards the singularity, then use \texttt{np.polynomial.legendre.leggauss(20)} for each of these! Finally, we add in the analytic singularity $\mathcal{K} \approx \frac{1}{\pi r_i} \ln \frac{8r_i}{|\epsilon}$, which gives $\int_0^a\frac{1}{\pi r_i}\ln\frac{8r_i}{\epsilon}\,d\epsilon=\frac{a}{\pi r_i}\left(\ln\frac{8r_i}{a}+1\right)$, neglecting the term afterwards which is $\mathcal{O}(a^2/r_i^2) \sim 10^{-24}$.}
-	
-	\todo[inline]{Doesn't this assumption break down for the innermost cell(s)?? Do we not care just because we're in a very local region? However, the r in f(r) also scales the solution down - near r = 0 we are very close to quadratic and so f is $\mathcal{O}(1)$ in this small region, not $\mathcal{O}(r)$! Small note though that we lose 3.3\% accuracy in this method vs the full exact integral - is this bad?? Apparently we can calculate $\mathbf{K}^{(1),\text{exact}}_{11} = \left(\frac{2K(8/9)}{3\pi} + 1\right) - \frac{4G}{\pi} - \frac{2}{\pi}\int_{1/2}^1 \frac{K(v^2)}{v}\,dv$? But then why not just do this always?! Maybe begin with the standard method and then inject this in to see what happens? The fix here is to consider dp/dr as piecewise linear, and then multiply by r at the end! This decreases the error by like a 10th!} 
-	
-	\todo[inline, color=green]{Okay, so we've fixed the innermost cell break by considering g affine rather than f affine, as it is an odd function rather than even and so all the information is in the 1st derivative rather than 2nd. However, it all turns into a problem about $\ell$. At the outsides of the dimple, or as the interface begins to touch the solid, we get a large spike in pressure in the shape of a ring, which I presume behaves locally like a Gaussian when we increase the width, or rather a Dirac Delta as the interface touches the solid! I presume the best thing to do is to create a high resolution simulation, find the characteristic length of the dimple (or compare to Hicks and Purvis - $St^{-1/3}$??) and then dynamically reduce the cell width in this region. Is there anything better we can do here? Ie: changing the cell width dynamically as the interface evolves?}
-	
-	
-	
-	
-	
-	
-	\subsubsection{Failed Asymptotic Expansions} \label{sec:FailedAsymptotics}
-	
-	We return back to equation \eqref{BIAQuad}. Applying integration by parts for the case of $i \neq j$, recalling that $\frac{\partial \mathcal{K}}{\partial r'}$ is completely smooth in this case and thus we only need to be consider $\mathbf{K}^{(1)}_{ij}$ at constant order to match the asymptotic expansion of $f'(r_j)$ locally constant:
-	\begin{equation}
-		\label{BIANonSingular}
-		\begin{aligned}
-			\mathbf{K}^{(1)}_{ij} &= \left[(r' - r_j)\mathcal{K}(r_i,r')\right]^{r_{j+1/2}}_{r_{j-1/2}} - \overbrace{\int^{r_{j+1/2}}_{r_{j-1/2}} \mathcal{K}(r_i,r')\ dr'}^\star \\
-			&\approx \frac{\Delta r_j}{2}\left[\mathcal{K}(r_i,r_{j+1/2}) + \mathcal{K}(r_i,r_{j-1/2})\right] - \left[ \frac{\mathcal{K}(r_i,r_{j+1/2}) + \mathcal{K}(r_i,r_{j-1/2})}{2} \right]\Delta r_j \\
-			&= 0 \quad (\text{provided } i \neq j).
-		\end{aligned}
-	\end{equation}
-	\todo[inline]{Okay, so apparently this isn't the case - this is kinda the case for $i$ pretty far from $j$, but for direct neighbours we lose around 10\%! Basically, we can't chuck all information in the leading diagonal!}
-	However, we must take special care to integrate $\star$ in the case of $i = j$, as the singularity introduced places the integrand at order $\sim \mathcal{O}(1 / \Delta r)$, and thus $\mathbf{K}^{(1)}_{ii}$ has order $\mathcal{O}(\Delta r)$ - most of the integral information is near points of $m \to 1^-$ (when $r \approx r'$).
-	\todo[inline, color=pink]{Note that our solver actually doesn't `notice' the single pole at $r = r' = 0$ (where the kernel $\sim -\pi/r'$), as our `Finite Volume Method' solver takes pressure values at the centre of square cells, or rather $p(r + \frac{s}{2}, z + \frac{s}{2})$, where $s$ is some cell side length.}
-	In these cases, we use the asymptotic expansion for the elliptic integral \todo[color=cyan]{CITE BOUNDARY INTEGRAL METHODS APPLIED TO CAVITATION BUBBLE DVNAMICS, Abramowitz \& Stegun, DLMF}:
-	\begin{equation}
-		\begin{aligned}
-			K(m) &\approx \sum_{k=0}^4 a_k m_1^k - \ln(m_1)\sum_{k=0}^4 b_k m_1^k = \frac{1}{2}\ln\frac{16}{m_1} +  \frac{1}{8}\left(\ln\frac{16}{m_1} - 2\right)m_1 + \mathcal{O}(m_1),\\
-			&\quad \text{where } m_1 := 1 - m = \left(\frac{r_i-r'}{r_i+r'}\right)^2.
-		\end{aligned}
-	\end{equation}
-	Writing $r' = r_i + \epsilon$, where $\epsilon \ll r_i$,
-	\begin{equation}
-		\label{BIASingular}
-		\begin{aligned}
-			\mathbf{K}^{(1)}_{ii} &= \frac{\Delta r}{2}\left[\mathcal{K}(r_i,r_{i+1/2}) + \mathcal{K}(r_i,r_{i-1/2})\right] - \int^{\Delta r/2}_{-\Delta r/2} \mathcal{K}(r_i,r_i+\epsilon)\ d\epsilon \\
-			&= \frac{\Delta r}{\pi r_i}\ln\left(\frac{16r_i}{\Delta r}\right) - \frac{2}{\pi r_i}\int^{\Delta r/2}_0 \ln\left(\frac{8r_i}{\epsilon}\right)\ d\epsilon + \mathcal{O}\left(\frac{\Delta r^3}{r_i^3}\ln\frac{r_i}{\Delta r}\right) \\
-			&= \frac{\Delta r}{\pi r_i}\ln\left(\frac{16r_i}{\Delta r}\right) - \frac{\Delta r}{\pi r_i}\left[\ln\left(\frac{16r_i}{\Delta r}\right) + 1\right] + \mathcal{O}\left(\frac{\Delta r^3}{r_i^3}\ln\frac{r_i}{\Delta r}\right) \\
-			&= -\frac{\Delta r}{\pi r_i} + \mathcal{O}\left(\frac{\Delta r^3}{r_i^3}\ln\frac{r_i}{\Delta r}\right).
-		\end{aligned}
-	\end{equation}
-	
-
-	Thus, values of $\frac{\partial p_l}{\partial r}$ need to be stored on cell faces, rather than their centres. This matches the intuitive definition of the derivative on a grid mesh.
-	Combining this with our new expansions for equation \eqref{BIAQuad}, through expressions \eqref{BIANonSingular} and \eqref{BIASingular}, we produce the numerical method for solving \eqref{BoundaryIntegral}.
-	
-	Given this interface acceleration $\partial _{tt}h(r,t)$, we must finally integrate this in time to fit into the lubrication equation \eqref{LubricationND}... Actually no, form a 1st order ODE system for the state $y(t) = (h(t), w(t))$ with $dw/dt = d^2h/dt^2$ and let python do its thing! Just remember to use solve ivp with method="BDF" or "Radau"!
-	
-	
-	
-	\subsection{Numerical Methods}
 	Combining equations \eqref{LubricationND} and \eqref{BoundaryIntegral} forms a coupled system: given initial conditions for the droplet interface (a weak parabolic, as previously covered) we update the pressure via \eqref{LubricationND}, then use this to update the interface via \eqref{BoundaryIntegral}, continuing for an arbitrary temporal domain.
 	\todo[inline, color=pink]{Something about picking a predictor step?}
 	
@@ -713,21 +601,178 @@
 		\caption{A visualisation of the FVM scheme used to discretise a spacial domain into four cells, along with linearly approximating the half-cell values of some function $f$. The curvature of $f$ has been greatly exaggerated, to the extent that it is ill-suited for affine approximations.}
 	\end{figure}
 	
-	With this comes the boundary conditions $q(r=0) = q(r=N) = 0$, enforced naturally by inventing a `ghost' cell of index $N+1$, and write $p(r=N) = -p(r=-N)$.	Equation \eqref{LubricationND} can then be solved numerically simply by forming a tridiagonal matrix in $\{p_{i-1},p_i,p_{i+1}\}$, with components in $\{h_{i-1/2},h_{i+1/2}\}$, which can be solved via Scipy's \texttt{solve\_banded} function.
+	With this comes the boundary conditions $q(0,t) = q(N,t) = 0$, enforced naturally by inventing a `ghost' cell of index $N+1$, and write $p(N,t) = -p(N+1,t)$.	Equation \eqref{LubricationND} can then be solved numerically simply by forming a tridiagonal matrix in $\{p_{i-1},p_i,p_{i+1}\}$, with components in $\{h_{i-1/2},h_{i+1/2}\}$, which can be solved via Scipy's \texttt{solve\_banded} function.
 	
-	In the coupling to \eqref{BoundaryIntegral}, we form the dynamic boundary condition $\mathbf{T}_g\cdot \hat{\underline{n}} = \mathbf{T}_l\cdot \hat{\underline{n}}$, where $\mathbf{T}_{g/l}$ is the stress tensor of the gas and liquid respectively. As the fluids are inviscid, neglecting capillary pressure jumps across the interface at leading order gives the simple potential flow Bernoulli equation $p_\text{liquid} = p_\text{gas}$ at the interface. When considering capillary effects, we recover:
+	In the coupling to \eqref{BoundaryIntegral}, we form the dynamic boundary condition $\mathbf{T}_g\cdot \hat{\underline{n}} = \mathbf{T}_l\cdot \hat{\underline{n}}$, where $\mathbf{T}_{g/l}$ is the stress tensor of the gas and liquid respectively. As the fluids are inviscid, neglecting capillary pressure jumps across the interface at leading order gives the simple potential flow Bernoulli equation $p_\text{liquid} = p_\text{gas}$ at the interface. When considering capillary effects, we recover
 	\begin{equation}
+		\label{SurfaceTension}
 		\begin{aligned}
 			p_\text{liquid} &= p_\text{gas} + \frac{\kappa}{\text{We}},\\
-			\text{where } \kappa &= \frac{1}{r} \frac{\partial}{\partial r} \left(r \frac{\partial h(r,t)}{\partial r}\right).
+			\text{where } \kappa &= \frac{1}{r} \frac{\partial}{\partial r} \left(r \frac{\partial h(r,t)}{\partial r}\right),
 		\end{aligned}
 	\end{equation}
+	where $\text{We} := \frac{\rho R U^2}{\sigma}$ is the Weber number of the liquid.
 	\todo[inline, color=cyan]{find a cite for this pls :)}
 	
-	However, equation \eqref{BoundaryIntegral} is non-trivial to solve numerically via the singularities that naturally emerge from integrals over elliptical functions. To proceed with this, we follow the theory in \ref{sec:AffineApprox} \todo[color=orange]{EMBED WITH ABOVE SECTION!!}.
+	However, equation \eqref{BoundaryIntegral} is non-trivial to solve numerically via the singularities that naturally emerge from integrals over elliptical functions.
+	
+	\subsection{Numerical Evaluation of the Boundary Integral \eqref{BoundaryIntegral}} \label{sec:AffineApprox}
+	In the derivation as outlined in \ref{sec:CauchyPV}, we use the Cauchy Principal Value to evaluate the elliptical integral singularities. This is an exact expression, but as FVM methods are of order $O(\Delta r^2)$, we can make a much cheaper approximation and still generate the same results to leading order, as long as all the integrand components are of order $O(\Delta r^2)$! Specifically, we will assume that the function $f(r) := r \frac{\partial p_l(r,0)}{\partial r}$ varies \underline{linearly} across a cell of size $\Delta r_j$ (see the verification below), where
+	\begin{subequations}
+		\label{fFVMDefinition}
+		\begin{align}
+			& \qquad f(r') = f(r_j) + f'(r_j)(r' - r_j), \label{fFVMDefinition:1} \\[6pt]
+			f(r_j) = &\frac{f_{j+1/2} + f_{j-1/2}}{2}, \qquad f'(r_j) = \frac{f_{j+1/2} - f_{j-1/2}}{\Delta r_j},  \label{fFVMDefinition:2}
+		\end{align}
+	\end{subequations}
+	(in order to define $p$ at the centre of each cell). Thus, continuing from the quadrature form of equation \eqref{BoundaryIntegralAntiderivative} by piece-wise integrating over each cell $(r_{j-1/2}, r_{j+1/2})$ and Taylor expanding in this small region, we get:
+	\begin{equation}
+		\label{BIAQuad}
+		\begin{aligned}
+			\frac{\partial^2 h(r_i,t)}{\partial t^2} &\approx \sum^N_{j = 1} \int^{r_{j+1/2}}_{r_{j-1/2}} f(r') \frac{\partial \mathcal{K}(r_i, r')}{\partial r'}\ dr'\quad \left( \mathcal{K}(r, r') := \frac{2K(m)}{\pi(r+r')},\ m(r,r') = \frac{4rr'}{(r+r')^2} \right) \\
+			&\approx \sum^N_{j = 1} f(r_j) \underbrace{\int^{r_{j+1/2}}_{r_{j-1/2}} \frac{\partial \mathcal{K}(r_i, r')}{\partial r'}\ dr'}_{\mathbf{K}^{(0)}_{ij}} + f'(r_j) \underbrace{\int^{r_{j+1/2}}_{r_{j-1/2}}  (r'-r_j)\frac{\partial \mathcal{K}(r_i, r')}{\partial r'}\ dr'}_{\mathbf{K}^{(1)}_{ij}}.
+		\end{aligned}
+	\end{equation}
+	where $r_{N+1/2} = R$ and, as mentioned in Section \ref{sec:CauchyPV}, $R \gg 1$ is the upper bound of our simulation, chosen large enough to approximate the far-field boundary condition $\lim_{r \to \infty }p_l(r,z) = 0$. As previously covered, the kernel $\mathcal{K}(r_i,r')$ contains an integrable logarithmic singularity at $r' = r_i$ (only in the summation term $i = j$), and thus we can cleanly apply the Fundamental Theorem of Calculus to the $\frac{\partial \mathcal{K}}{\partial r'}$ term.
+	
+	In the last step of \eqref{BIAQuad}, we have also performed Taylor expansion over $f(r)$, however it is important to verify that this is sufficiently smooth, such that neglecting higher-order derivatives still gives a solid approximation, thus ensuring that we don't introduce a significant bottleneck in the second-order accuracy of Finite Volume Method discretisation. In particular, we show that the linear approximation of $f$ is bounded by the quadratic Taylor remainder $\frac{1}{2}f''(r)\Delta r^2$ at $O(\Delta r^2)$.
+	
+	We take $\frac{\partial p_g(r,t)}{\partial r} r$ from the lubrication equation \eqref{LubricationND}, and use Bernoulli to equate this to $f(r)$. For the initial interface $h = y + r^2/2$, where $y = h_0(0,0) -Ut$ is the gap between the interface and the solid, we define the characteristic length $\ell = \sqrt{2y}$ (the radius for which $h = 2y$, or rather the characteristic pressure width).
+	Rearranging \eqref{LubricationND} gives $f(r)=-6r^2/(\text{St}\,h^3)$. Rescaling via the variable $\xi = r/\ell$ gives $f(\xi)=-\frac{12}{\text{St}\,y^2}\,\frac{\xi^2}{(1+\xi^2)^3}$, a smooth, single-humped function $\approx\xi^2$ near the axis, peaking at $\xi=1/\sqrt2$, and decaying like $\xi^{-4}$.
+	
+	The variation of $f$ across one cell can be written $\frac{|f(r+\Delta r)-f(r)|}{|f|_{\max}}$, whilst the remainder after linear approximation can be written $\frac{|f(r') - [f(r) + f'(r)(r'-r)]|}{|f|_{\max}}$.	Writing $\epsilon=\Delta r/\ell$, by the chain rule on $\xi$, we can therefore bound above the former of these by $\frac{|f'|_\text{max}}{|f|_\text{max}}\Delta r = c_1\epsilon$ (where, analytically, $c_1 \approx 2.36$), and the latter of these by $\frac{1}{2}\frac{|f''|_\text{max}}{|f|_\text{max}}\Delta r^2 = c_2\epsilon^2$ (where, analytically, $c_2 = 6.75$). Hence, provided $\epsilon \ll 1$, our linear approximation of $f$ matches the Finite Volume Method truncation error.	
+	
+	\todo[inline, color=green]{Note that this validation only works in the case of a rigid interface - naturally the film will shape as the droplet falls, preventing $\ell$ from reaching 0. Something something scaling, $\ell$ has a natural lower bound of $\mathcal{O}(\text{St}^{-1/3})$, or the neck length $\ell_\text{neck}$, whichever is smaller. Hence, as long as we enforce $\Delta r \ll \text{St}^{-1/3}$ (in our simulation, we use $\Delta r = 0.05 \min\{\text{ahh}\}$), we get the behaviour as above.}
+	
+	Despite this global $\mathcal{O}(\Delta r)$ behaviour, the above analysis reveals that locally in the inner-most cells (as $\xi \to 0$), though $f(\xi)$ is flat, $f''(\xi) \to 2$ (much like the standard 2nd-order polynomial)! Ie: to leading order $f(0)$ is approximated by a \underline{quadratic} piece-wise function. To avoid excessive calculations in this local region, however, all that is needed is to push this $f''(\xi)$ information into its gradient, which is captured by the locally affine representation of some function $g(r)$ (which has the same global behaviour of $f$). An easy way to handle this is to enforce $g(r)$ odd, for which a suitable form $f(r) = r g(r)$ emerges. Trivially, $g(r)$ must therefore be equal to $\frac{\partial p_l(r,0)}{\partial r}$, and this is the function we assume is locally affine:
+	\begin{equation}
+		\label{fExpansion}
+		\begin{aligned}
+			f(r') &\approx f(r_j) + \left[ g(r_j) +  g'(r_j)r_j \right](r'-r_j) \\
+			&= r'\left[ g(r_j) + g'(r_j) (r' - r_j) \right].
+		\end{aligned}
+	\end{equation}
+	Note that $g(r) \approx f(r)$ in the far-field approach, so we get the same $\mathcal{O}(\Delta r)$ behaviour globally - we do push lots of information to $g'''(r)$ as a result of this odd behaviour, however this is well-bounded, missed by our half-index $r_{i \pm 1/2}$, and of order $\mathcal{O}(\Delta r^2)$.
+	
+	Adding and subtracting the term $r_j$ to the preceding $r'$ term in \eqref{fExpansion} gives,
+	\begin{equation}
+		\label{fAddSubtract}
+		\begin{aligned}
+			f(r') &= \left[r_j + (r' - r_j)\right]\left[g(r_j) + g'(r_j)(r' - r_j)\right] \\
+			&= r_j g(r_j) + \left[g(r_j) + r_j g'(r_j)\right](r' - r_j) + g'(r_j)(r' - r_j)^2 \\
+			&= f(r_j) + f'(r_j) (r'-r_j) + g'(r_j)(r'-r_j)^2,
+		\end{aligned}
+	\end{equation}
+	where each coefficient $\{f(r_j), f'(r_j), g'(r_j)\}$ is constant across cell $j$. This allows us to both rewrite equations \eqref{fFVMDefinition:2} in the case of $g$ locally affine rather than $f$ locally affine, as
+	\begin{equation}
+		\label{gFVMDefinition}
+		f(r_j) = \frac{f_{j+1/2} + f_{j-1/2}}{2} - g'(r_j)\left(\frac{\Delta r_j}{2}\right)^2, \qquad f'(r_j) = \frac{f_{j+1/2} - f_{j-1/2}}{\Delta r_j},
+	\end{equation}
+	and replace each term of the summation in \eqref{BIAQuad} with the updated:
+	\begin{equation}
+		\label{BIAQuadg}
+		\int^{r_{j+1/2}}_{r_{j-1/2}} f(r') \frac{\partial \mathcal{K}(r_i, r')}{\partial r'}\ dr' = f(r_j)\mathbf{K}^{(0)}_{ij} + f'(r_j)\mathbf{K}^{(1)}_{ij} + g'(r_j)\underbrace{\int^{r_{j+1/2}}_{r_{j-1/2}} (r'-r_j)^2 \frac{\partial \mathcal{K}(r_i, r')}{\partial r'}\ dr'}_{\mathbf{K}^{(2)}_{ij}}.
+	\end{equation}
+	In other words, the problem reduces to the case of the locally affine $f(r)$ approximation, plus the extra term $g'(r_j)\mathbf{K}^{(2)}_{ij}$. Applying the Fundamental Theorem of Calculus and integration by parts to $\mathbf{K}^{\{0, 1, 2\}}_{ij}$ (using equations \eqref{BIAQuad} and \eqref{BIAQuadg},
+	\begin{subequations}
+		\label{KIntegralByParts}
+		\begin{align}	
+			\mathbf{K}^{(0)}_{ij} &= \mathcal{K}(r_i, r_{j+1/2}) - \mathcal{K}(r_i, r_{j-1/2}) \\[-10pt]
+			\mathbf{K}^{(1)}_{ij} &= \frac{\Delta r_j}{2}\left[\mathcal{K}(r_i,r_{j+1/2}) + \mathcal{K}(r_i,r_{j-1/2})\right] - \overbrace{\int^{r_{j+1/2}}_{r_{j-1/2}} \mathcal{K}(r_i,r')\ dr'}^{\mathbf{K}^P_{ij}}, \label{KIntegralByParts:1} \\
+			\mathbf{K}^{(2)}_{ij} &= \left(\frac{\Delta r_j}{2}\right)^2\left[\mathcal{K}(r_i, r_{j+1/2}) - \mathcal{K}(r_i, r_{j-1/2})\right] - 2 \underbrace{\int_{r_{j-1/2}}^{r_{j+1/2}} (r' - r_j)\mathcal{K}(r_i, r')\, dr'}_{\mathbf{K}^{S}_{ij}}. \label{KIntegralByParts:2}
+		\end{align}
+	\end{subequations}
+	First considering the simpler case of $f$ affine (thus neglecting the component $\mathbf{K}^{(2)}_{ij}$) to produce a leading-order solution to \eqref{BIAQuad}, applying formula \eqref{fFVMDefinition:2} gives:
+	\begin{equation}
+		\label{BIAQuad2}
+		\begin{aligned}
+			\frac{\partial^2 h(r_i,t)}{\partial t^2} &\approx \sum^N_{j = 1} f(r_{j+1/2})\mathcal{K}(r_i, r_{j+1/2}) - f(r_{j-1/2})\mathcal{K}(r_i, r_{j-1/2}) - f'(r_j)\mathbf{K}^P_{ij} \\
+			&= f(R)\mathcal{K}(r_i, R) - f(0)\mathcal{K}(r_i, 0) - \sum^N_{j = 1} f'(r_j)\mathbf{K}^P_{ij} \quad \text{(by telescoping)} \\
+			&\approx -\sum^N_{j = 1} f'(r_j) \mathbf{K}^P_{ij}\quad \text{(by boundary conditions)}.
+		\end{aligned}
+	\end{equation}
+	
+	Finally, by considering $g(r)$ locally affine rather than $f(r)$, and thus adding in the component $g'(r_j)\mathbf{K}^{(2)}_{ij}$ from \eqref{KIntegralByParts:2}, we substitute \eqref{KIntegralByParts} into \eqref{BIAQuadg}. Note that in this case, we use the approximation method \eqref{gFVMDefinition} rather than \eqref{fFVMDefinition:2}, to include this locally affine behaviour. By telescoping and applying boundary conditions as before, we generate the full numerical solution to the interface:
+	\begin{equation}
+		\label{BIAQuadFull}
+		\begin{aligned}
+			\frac{\partial^2 h(r_i,t)}{\partial t^2} &\approx \sum^N_{j = 1} f(r_j)\mathbf{K}^{(0)}_{ij} + f'(r_j)\mathbf{K}^{(1)}_{ij} + g'(r_j)\mathbf{K}^{(2)}_{ij} \\
+			&= \sum^N_{j = 1} \underbrace{\left[f(r_j) + f'(r_j)\frac{\Delta r_j}{2} + g'(r_j)\left(\frac{\Delta r_j}{2}\right)^2\right]}_{f(r_{j+1/2})}\mathcal{K}(r_i, r_{j+1/2}) \\
+			&\qquad\quad - \underbrace{\left[f(r_j) - f'(r_j)\frac{\Delta r_j}{2} + g'(r_j)\left(\frac{\Delta r_j}{2}\right)^2\right]}_{f(r_{j-1/2})}\mathcal{K}(r_i, r_{j-1/2}) - f'(r_j)\mathbf{K}^P_{ij} - 2g'(r_j)\mathbf{K}^S_{ij} \\
+			&\approx \underline{-\sum^N_{j = 1} f'(r_j)\mathbf{K}^P_{ij} + 2g'(r_j)\mathbf{K}^S_{ij}} \quad \text{(by telescoping and boundary conditions)} \\[6pt]
+			&\approx \sum_{j=1}^N \left[ \frac{r_{j-1/2}\ g(r_{j-1/2}) - r_{j+1/2}\ g(r_{j+1/2})}{\Delta r_j} \mathbf{K}^P_{ij} + 2\,\frac{g(r_{j-1/2}) - g(r_{j+1/2})}{\Delta r_j} \mathbf{K}^S_{ij} \right].
+		\end{aligned}
+	\end{equation}
 	
 	
+	The entire problem thus reduces to the computing elements of the matrices $\mathbf{K}^R_{ij}$ and $\mathbf{K}^{(1)}_{ij}$. To reduce floating point errors near the singularity (where $m \to 1$), we use the Landen Transform \todo[color=cyan]{CITE DLMF 19.8.12, Landen} $K1\left(m_1 := 1 - m = \frac{r - r'}{r + r'}\right) \mapsto$ \texttt{scipy.special.ellipkm1$(m_1)$}. For the off-diagonal terms, note that $\mathcal{K}(r_i, r')$ is completely smooth for $r'$ inside cell $j$, and thus integrating via a standard 20-point Gauss–Legendre quadrature \texttt{np.polynomial.legendre.leggauss(20)} suffices to balance accuracy with ease of computation. For the leading diagonal, we take advantage of the \texttt{QUADPACK} feature of \texttt{scipy.integrate.quad}, which uses Gauss-Kronrod rules with Wynn epsilon-extrapolation to handle the $K(m)$ logarithmic singularity. Our simulation uses the parameters \texttt{(points=[ri], epsabs=0, epsrel=1e-13)}.
 	
+	To increase floating-point accuracy for scipy quadrature integration (in the $i = j$ cases), we use the transform $s = |r' - r_i|$, which gives:
+	$$\mathbf{K}^P_{ii} = \int^{\Delta r_i / 2}_0 \mathcal{K}(r_i, r_i + s) + \mathcal{K}(r_i, r_i - s)\ ds \qquad \mathbf{K}^S_{ii} = \int^{\Delta r_i / 2}_0 s \left[\mathcal{K}(r_i, r_i + s) - \mathcal{K}(r_i, r_i - s)\right] ds.$$
+	Despite evaluating the kernel $\mathcal{K}$ at twice the number of points per quadrature integration step, moving the singularity to the edge $s = 0$ is more optimised for \texttt{QUADPACK}, allowing fewer integration steps overall and improving performance by approximately $17\%$ (for 2500 uniformly distributed points).
+	
+	\todo[inline, color=pink]{COMPARE THE TWO METHODS AND WRITE ABOUT IT HERE!!!!!}
+	
+	\todo[inline, color=green]{To do it all yourself: for the case of $i = j$ we split the integral at the singularity $r_i$, grade each side by cutting into panels of width half the previous, slowly converging towards the singularity, then use \texttt{np.polynomial.legendre.leggauss(20)} for each of these! Finally, we add in the analytic singularity $\mathcal{K} \approx \frac{1}{\pi r_i} \ln \frac{8r_i}{|\epsilon}$, which gives $\int_0^a\frac{1}{\pi r_i}\ln\frac{8r_i}{\epsilon}\,d\epsilon=\frac{a}{\pi r_i}\left(\ln\frac{8r_i}{a}+1\right)$, neglecting the term afterwards which is $\mathcal{O}(a^2/r_i^2) \sim 10^{-24}$.}
+	
+	\todo[inline]{Doesn't this assumption break down for the innermost cell(s)?? Do we not care just because we're in a very local region? However, the r in f(r) also scales the solution down - near r = 0 we are very close to quadratic and so f is $\mathcal{O}(1)$ in this small region, not $\mathcal{O}(r)$! Small note though that we lose 3.3\% accuracy in this method vs the full exact integral - is this bad?? Apparently we can calculate $\mathbf{K}^{(1),\text{exact}}_{11} = \left(\frac{2K(8/9)}{3\pi} + 1\right) - \frac{4G}{\pi} - \frac{2}{\pi}\int_{1/2}^1 \frac{K(v^2)}{v}\,dv$? But then why not just do this always?! Maybe begin with the standard method and then inject this in to see what happens? The fix here is to consider dp/dr as piecewise linear, and then multiply by r at the end! This decreases the error by like a 10th!} 
+	
+	\todo[inline, color=green]{Okay, so we've fixed the innermost cell break by considering g affine rather than f affine, as it is an odd function rather than even and so all the information is in the 1st derivative rather than 2nd. However, it all turns into a problem about $\ell$. At the outsides of the dimple, or as the interface begins to touch the solid, we get a large spike in pressure in the shape of a ring, which I presume behaves locally like a Gaussian when we increase the width, or rather a Dirac Delta as the interface touches the solid! I presume the best thing to do is to create a high resolution simulation, find the characteristic length of the dimple (or compare to Hicks and Purvis - $St^{-1/3}$??) and then dynamically reduce the cell width in this region. Is there anything better we can do here? Ie: changing the cell width dynamically as the interface evolves?}
+	
+
+	
+	
+	\subsubsection{Numerical Methods: Failed Asymptotic Expansions} \label{sec:FailedAsymptotics}
+	
+	
+	We return back to equation \eqref{BIAQuad}. Applying integration by parts for the case of $i \neq j$, recalling that $\frac{\partial \mathcal{K}}{\partial r'}$ is completely smooth in this case and thus we only need to be consider $\mathbf{K}^{(1)}_{ij}$ at constant order to match the asymptotic expansion of $f'(r_j)$ locally constant:
+	\begin{equation}
+		\label{BIANonSingular}
+		\begin{aligned}
+			\mathbf{K}^{(1)}_{ij} &= \left[(r' - r_j)\mathcal{K}(r_i,r')\right]^{r_{j+1/2}}_{r_{j-1/2}} - \overbrace{\int^{r_{j+1/2}}_{r_{j-1/2}} \mathcal{K}(r_i,r')\ dr'}^\star \\
+			&\approx \frac{\Delta r_j}{2}\left[\mathcal{K}(r_i,r_{j+1/2}) + \mathcal{K}(r_i,r_{j-1/2})\right] - \left[ \frac{\mathcal{K}(r_i,r_{j+1/2}) + \mathcal{K}(r_i,r_{j-1/2})}{2} \right]\Delta r_j \\
+			&= 0 \quad (\text{provided } i \neq j).
+		\end{aligned}
+	\end{equation}
+	\todo[inline]{Okay, so apparently this isn't the case - this is kinda the case for $i$ pretty far from $j$, but for direct neighbours we lose around 10\%! Basically, we can't chuck all information in the leading diagonal!}
+	However, we must take special care to integrate $\star$ in the case of $i = j$, as the singularity introduced places the integrand at order $\sim \mathcal{O}(1 / \Delta r)$, and thus $\mathbf{K}^{(1)}_{ii}$ has order $\mathcal{O}(\Delta r)$ - most of the integral information is near points of $m \to 1^-$ (when $r \approx r'$).
+	\todo[inline, color=pink]{Note that our solver actually doesn't `notice' the single pole at $r = r' = 0$ (where the kernel $\sim -\pi/r'$), as our `Finite Volume Method' solver takes pressure values at the centre of square cells, or rather $p(r + \frac{s}{2}, z + \frac{s}{2})$, where $s$ is some cell side length.}
+	In these cases, we use the asymptotic expansion for the elliptic integral \todo[color=cyan]{CITE BOUNDARY INTEGRAL METHODS APPLIED TO CAVITATION BUBBLE DVNAMICS, Abramowitz \& Stegun, DLMF}:
+	\begin{equation}
+		\begin{aligned}
+			K(m) &\approx \sum_{k=0}^4 a_k m_1^k - \ln(m_1)\sum_{k=0}^4 b_k m_1^k = \frac{1}{2}\ln\frac{16}{m_1} +  \frac{1}{8}\left(\ln\frac{16}{m_1} - 2\right)m_1 + \mathcal{O}(m_1),\\
+			&\quad \text{where } m_1 := 1 - m = \left(\frac{r_i-r'}{r_i+r'}\right)^2.
+		\end{aligned}
+	\end{equation}
+	Writing $r' = r_i + \epsilon$, where $\epsilon \ll r_i$,
+	\begin{equation}
+		\label{BIASingular}
+		\begin{aligned}
+			\mathbf{K}^{(1)}_{ii} &= \frac{\Delta r}{2}\left[\mathcal{K}(r_i,r_{i+1/2}) + \mathcal{K}(r_i,r_{i-1/2})\right] - \int^{\Delta r/2}_{-\Delta r/2} \mathcal{K}(r_i,r_i+\epsilon)\ d\epsilon \\
+			&= \frac{\Delta r}{\pi r_i}\ln\left(\frac{16r_i}{\Delta r}\right) - \frac{2}{\pi r_i}\int^{\Delta r/2}_0 \ln\left(\frac{8r_i}{\epsilon}\right)\ d\epsilon + \mathcal{O}\left(\frac{\Delta r^3}{r_i^3}\ln\frac{r_i}{\Delta r}\right) \\
+			&= \frac{\Delta r}{\pi r_i}\ln\left(\frac{16r_i}{\Delta r}\right) - \frac{\Delta r}{\pi r_i}\left[\ln\left(\frac{16r_i}{\Delta r}\right) + 1\right] + \mathcal{O}\left(\frac{\Delta r^3}{r_i^3}\ln\frac{r_i}{\Delta r}\right) \\
+			&= -\frac{\Delta r}{\pi r_i} + \mathcal{O}\left(\frac{\Delta r^3}{r_i^3}\ln\frac{r_i}{\Delta r}\right).
+		\end{aligned}
+	\end{equation}
+	
+	
+	Thus, values of $\frac{\partial p_l}{\partial r}$ need to be stored on cell faces, rather than their centres. This matches the intuitive definition of the derivative on a grid mesh.
+	Combining this with our new expansions for equation \eqref{BIAQuad}, through expressions \eqref{BIANonSingular} and \eqref{BIASingular}, we produce the numerical method for solving \eqref{BoundaryIntegral}.
+	
+	Given this interface acceleration $\partial _{tt}h(r,t)$, we must finally integrate this in time to fit into the lubrication equation \eqref{LubricationND}... Actually no, form a 1st order ODE system for the state $y(t) = (h(t), w(t))$ with $dw/dt = d^2h/dt^2$ and let python do its thing! Just remember to use solve ivp with method="BDF" or "Radau"!
+	
+	
+	\subsection{Plotting \& Early Analysis}
+	
+	Forming this coupled system in an explicit time scheme, we configure a parabolic drop $h(r,t_0) = h_0(t_0) + \frac{1}{2}r^2$, where time is scaled such that $\bar{t} = 0$ (denoted $t^* := h_0$ in non-dimensional variables: the touchdown time) corresponds to the impact time of a rigid, immovable drop. Following earlier 2D work by Purvis \& Smith (2004), we rescale as:
+	\begin{equation}
+		\begin{aligned}
+			\{\bar{r},\bar{t},\bar{h},\bar{p}\} =& \left\{ \frac{r}{\delta\sqrt[3]{4} }, \frac{t - t^*}{\delta^2\sqrt[3]{2} }, \frac{h}{\delta^2\sqrt[3]{2} }, \frac{p \delta}{\sqrt[3]{2}} \right\},\\
+			\delta :=& \text{St}^{-1/3}
+		\end{aligned}
+	\end{equation}
+	where overbar coordinates represent scaled variables, and non-overbar coordinates are the regular non-dimensional quantities in the above theory.	$h_0$ is chosen in these rescaled parameters such that timing starts at $t_0 = -8$, and regular measurements are taken from $\bar{t} = -6$ to $\bar{t} = 6$. In this respect, we aim to recreate Hicks \& Purvis (2010, Figure 3).
+		
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.9\textwidth]{images/Initial_Plot_NoST.pdf}
@@ -737,13 +782,25 @@
 	
 	In the above tests, we achieve a $L^2$ RMS error of $0.19169$ and $0.04626$ (for $\bar{h}$ and $\bar{h}$ respectively) when comparing against Hicks \& Purvis (2010), and $0.14992$ and $0.03688$ when comparing against James Sprittles. A maximum $L_\infty$ error of $0.71086$ and $0.39380$ is achieved in the $\bar{t} = 6$ plot of Hicks \& Purvis, and $0.56049$ and $0.32377$ for the same plot in James Sprittles' results.
 	
+	Visually, the interface forms a dimple about $r = 0$, the boundary of which (a ring of maximal pressure, corresponding to points of minimum $\bar{h}$ in Figure \ref{fig:Figure3HPJS}) traps a pocket of air\todo[color=cyan]{CITE: HP}. Analytically, this ring radius $r_\text{ring}$ theoretically scales like $\text{St}^{-1/3}$, found by matching viscous lubrication pressure in the gas with the inviscid response in the droplet\todo[color=cyan]{CITE: HP, Smith Air cushioning with a lubrication/inviscid balance, Maximal air bubble entrainment at liquid drop impact}. Crucially, this scaling also holds for drop-drop collisions: we still recover much of the physics through this symmetric discussion\todo[color=cyan]{CITE Smith Air cushioning with a lubrication/inviscid balance}
+	
+	\todo[inline,color=green]{talk about more differences between drop-solid and drop-drop collisions???}
+	
+	We consider sufficiently large values of Stokes' number to neglect smoothing from capillary wave effects\todo[color=cyan]{CITE Maximal air bubble entrainment at liquid drop impact} (in other words, the `rippling' effect that attempts to smooth the droplet interface), and to therefore match with the lack of surface tension effects \todo[color=cyan]{CITE Precursors to Splashing of Liquid Droplets on a Solid Surface MM}.
+	
+	\todo[inline,color=green]{Touch on validity bounds for lubrication / inviscid regime! "In particular, air-lubrication cushioning holds for a global Reynolds number in the water below about $10^7$, an unsteady boundary-layer cushion for about $10^7$, and formally an inviscid cushioning effect above $10^7$. CITE Smith, Li \& Wu (2003), J. Fluid Mech. 482, 291–318. In my "water" config, we get Re = 1000?}
+	
+	\todo[inline,color=orange]{Subsequent analysis will discuss surface tension effects, so what about this? Do we need to consider capillary waves here? We said we neglect them in the high Stokes number limit, which is definitely the point of discussion in our analysis as the Stokes number for water is $2.8 \times 10^4$, for a droplet impact speed of $1ms^{-1}$ (clearly a lower bound in cloud formation or seeing if farm sprays stick to leaves), but when I run simulations with surface tension on I get capillary waves!! I think this is because I really don't understand capillary waves: where they come from, why they're there, and how they propagate. What is their characteristic wavelength? Why does this mean explicit schemes fail (eg: need to make spacial and temporal resolution within wavelength of capillary wave (?), and the whole simulation blowing up when the wave reaches the end of the simulation, or bounces back?? Is this because of parabolic effects?)}
+
+	
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.7\textwidth]{images/Stokes_Scaling.pdf}
-		\caption{Scaling Results for the Dimple Radius against $O(St^{-1/3})$, with no surface tension. 16 equidistant values of Stokes' Number are selected from the range $[3\times 10^3, 3 \times 10^5]$, and results for the dimple radius are scaled by the common factor $\approx 5.0763$ to fit with the theoretical $St^{-1/3}$ curve. Simulations are ran with fixed $N_r = 1500$, $N_t = 32000$.}
+		\caption{Scaling Results for the Dimple Radius against $O(St^{-1/3})$, with no surface tension. 16 equidistant values of Stokes' Number are selected from the range $[3\times 10^3, 3 \times 10^5]$, and results for the dimple radius are scaled by the common factor $\approx 5.0763$ to fit with the theoretical $St^{-1/3}$ curve. Simulations are ran with fixed $N_r = 1500$, $N_t = 32000$. The results give a maximum deviation of $\approx 0.0484\%$ from the theoretical $St^{-1/3}$ scaling.}
+		\label{fig:StokesScaling}
 	\end{figure}
 	
-	We achieve a maximum deviation of $\approx 0.0484\%$ from the theoretical $St^{-1/3}$.
+	Next, we study the convergence and complexity of the algorithm. Spatial and temporal sweeps are conducted to calculate $L_2$ and $L_\infty$ norm errors relative to a baseline simulation of parameters $N_r = 4096$, $N_t = 32000$, $\bar{t} \in [-8, 6]$, and results are taken at regular intervals starting with $\bar{t} = -6$
 	
 	\begin{figure}[H]
 		\centering
@@ -758,7 +815,7 @@
 		\caption{A plot of the space and time complexity of the simulation, for both the main solver (ie: solving the coupled system \eqref{LubricationND} and \eqref{BoundaryIntegral}) and the pre-computation of the kernel data in equation \eqref{BIAQuadFull}.}
 	\end{figure}
 	
-	By utilising Python vectorisation, we are able to compute elements of the kernel in $O(N_r^{1.2})$, whilst the coupled solver loop scales from $O(n)$ for small values of $N_r$ to $O(n^2)$ asymptotically. This is because AHHHHHH????????
+	By utilising Python vectorisation, we are able to compute elements of the kernel in $O(N_r^{1.2})$, whilst the coupled solver loop scales from $O(N)$ for small values of $N_r$ to $O(N^2)$ asymptotically. This is because AHHHHHH???????? Nonetheless, by pre-computing the kernel information in $O(N^2)$ before the coupled solver loop stats, we effectively improve the standard spatial $O(N^4)$ algorithm in Hicks \& Purvis (2010, 2011) to a $O(N^2)$ solution. Furthermore, one can modify the distribution of spatial grid nodes to achieve heightened performance, taking advantage of the far-field pressure boundary condition $p(N,t) = 0$ (in other words, most of the physics is contained close to the centre) and the affine suitability of the function $g(r)$ in Section \ref{sec:AffineApprox}. As previously covered, affine approximations for $f(r)$ break down at the origin, so it is intuitive to cluster points more densely in this region. Furthermore, Figure \ref{fig:Figure3HPJS} reveals that, as the interface edges towards touchdown, the sharp corner around $h_\text{min}$ forms a spike in the pressure function, which locally acts like a exponential of decreasing width, and thus breaks the assumption of $g(r)$ affine. This is confirmed in theory, where the high pressure in the dimple forces the incident water flow sideways, where pressure continuously builds\todo[color=cyan]{Smith Air cushioning with a lubrication/inviscid balance, HP} This is visualised in more detail in Figure \ref{fig:DropEvolutionNoST}.
 	
 	\begin{figure}[H]
 		\centering
@@ -767,12 +824,12 @@
 		\label{fig:DropEvolutionNoST}
 	\end{figure}
 	
-	Common to use the equidistribution principle using a mesh density function $\rho(r)$ with $\int^R_0 \rho(r) \ dr = N$, s.t $\Delta r_i = r_{i+1/2} - r_{i-1/2} \approx \frac{1}{\rho(r_i)}$. I propose
+	Though this pressure spike naturally emerges in schemes with no surface tension, we can improve accuracy by dynamically reducing the simulation time-step as $h_\text{min} \to 0$ in our explicit scheme (enforced by creating two distance guards in a 2nd-order Runge-Kutta-type structure: create two distance updates in the time-step, one from acceleration information and the other from velocity information, and enforce that the interface cannot move more than $1\%$ of $h_\text{min}$ in that time-step), and clustering more grid nodes around the dimple ring, in a smoothed exponential-like pattern. A typical approach of achieving the latter is the equidistribution principle, using a mesh density function $\rho(r)$ with $\int^R_0 \rho(r) \ dr = N$\todo[color=cyan]{CITE!!!}. This cleanly enforces  $\Delta r_i = r_{i+1/2} - r_{i-1/2} \approx \frac{1}{\rho(r_i)}$. Our simulation uses the density mesh function
 	\begin{equation}
 		\label{CustomGridMeshNoST}
-		\rho(r) = e^{-2r} + 2e^{-(15(r-r_0)^2},
+		\rho(r) = e^{-2r} + 2e^{-(20(r-r_\text{ring})^2},
 	\end{equation}
-	with $r_0$ as the position of the dimple radius (rather, the dimple half-length $\ell/2$)?? Origin bad, pressure asymptote even worse.
+	where $r_\text{ring}$ is determined via the scaling in Figure \ref{fig:StokesScaling}.
 	
 	\begin{figure}[H]
 		\centering
@@ -781,8 +838,6 @@
 	\end{figure}
 		
 	The data reveals that the addition of the custom mesh reduces $L^2$ error in $\bar{h}$ by $\approx 69\%$, and $\bar{p}$ $L^2$ error by $\approx 88\%$! Equivalently, we attain the same order of accuracy as a uniform grid, with $\approx 1.8 - 2.9\times$ fewer grid points respectively, corresponding to a simulation performance increase of $\approx 3-8\times$. Space and time complexity are unaffected.
-	
-	Talk about the new grid mesh??
 	
 	\begin{figure}[H]
 		\centering
@@ -795,7 +850,7 @@
 	Adding surface tension also smooths the ridges present in \ref{fig:DropEvolutionNoST}, meaning the custom mesh clustered around the pressure asymptote is no longer necessary, and we instead replace with the simpler formula:
 	\begin{equation}
 		\label{CustomGridMeshST}
-		\rho(r,t) = \text{something}.
+		\rho(r,t) = e^{0.6 r} + 0.1.
 	\end{equation}
 	Something something still good for the origin.
 	

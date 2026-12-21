@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.3.23)  21 DEC 2026 01:37
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.3.23)  21 DEC 2026 13:46
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1008,47 +1008,49 @@ e/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}]
 Package hyperref Info: bookmark level for unknown todo defaults to 0 on input l
 ine 62.
 
-[2] [3]
+[2]
 LaTeX Font Info:    Trying to load font information for TS1+bch on input line 8
-9.
-
-(C:\Users\Alfie\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1bch.fd
+4.
+ (C:\Users\Alfie\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1bch.fd
 File: ts1bch.fd 2004/10/18 font definitions for TS1/bch.
 )
-[4]
-Overfull \hbox (0.95636pt too wide) in paragraph at lines 137--137
+[3] [4]
+Overfull \hbox (0.95636pt too wide) in paragraph at lines 174--174
 [][][]\OT1/bch/m/n/10 (-20) Meseguer, 
  []
 
 
-Overfull \hbox (0.95636pt too wide) in paragraph at lines 137--137
+Overfull \hbox (0.95636pt too wide) in paragraph at lines 174--174
 [][][]\OT1/bch/m/n/10 (-20) Meseguer, 
  []
-
-
-Overfull \hbox (8.65042pt too wide) in paragraph at lines 157--157
-\OT1/bch/m/n/10 (-20) REYNOLDS 
- []
-
-
-Overfull \hbox (8.65042pt too wide) in paragraph at lines 157--157
-\OT1/bch/m/n/10 (-20) REYNOLDS 
- []
-
-
-LaTeX Warning: Marginpar on page 5 moved.
 
 [5]
+Overfull \hbox (8.65042pt too wide) in paragraph at lines 200--200
+\OT1/bch/m/n/10 (-20) REYNOLDS 
+ []
+
+
+Overfull \hbox (8.65042pt too wide) in paragraph at lines 200--200
+\OT1/bch/m/n/10 (-20) REYNOLDS 
+ []
+
+
+LaTeX Warning: Marginpar on page 6 moved.
+
 
 LaTeX Warning: Marginpar on page 6 moved.
 
 [6]
-Overfull \hbox (8.65042pt too wide) in paragraph at lines 202--202
+
+LaTeX Warning: Marginpar on page 7 moved.
+
+
+Overfull \hbox (8.65042pt too wide) in paragraph at lines 245--245
 \OT1/bch/m/n/10 (-20) REYNOLDS 
  []
 
 
-Overfull \hbox (8.65042pt too wide) in paragraph at lines 202--202
+Overfull \hbox (8.65042pt too wide) in paragraph at lines 245--245
 \OT1/bch/m/n/10 (-20) REYNOLDS 
  []
 
@@ -1057,56 +1059,40 @@ LaTeX Warning: Marginpar on page 7 moved.
 
 
 LaTeX Warning: Marginpar on page 7 moved.
-
-
-Overfull \hbox (13.49152pt too wide) in paragraph at lines 227--227
-\OT1/bch/m/n/10 (-20) tion/inviscid 
- []
-
-
-Overfull \hbox (13.49152pt too wide) in paragraph at lines 227--227
-\OT1/bch/m/n/10 (-20) tion/inviscid 
- []
-
-
-LaTeX Warning: Marginpar on page 7 moved.
-
-
-LaTeX Warning: Marginpar on page 7 moved.
-
-
-Overfull \hbox (13.49152pt too wide) in paragraph at lines 243--243
-\OT1/bch/m/n/10 (-20) tion/inviscid 
- []
-
-
-Overfull \hbox (13.49152pt too wide) in paragraph at lines 243--243
-\OT1/bch/m/n/10 (-20) tion/inviscid 
- []
-
-
-LaTeX Warning: Marginpar on page 7 moved.
-
-
-Overfull \hbox (2.10513pt too wide) in paragraph at lines 248--248
-\OT1/bch/m/n/10 (-20) Pozrikidis, 
- []
-
-
-Overfull \hbox (2.10513pt too wide) in paragraph at lines 248--248
-\OT1/bch/m/n/10 (-20) Pozrikidis, 
- []
 
 
 LaTeX Warning: Marginpar on page 7 moved.
 
 [7]
-Overfull \hbox (2.10513pt too wide) in paragraph at lines 270--270
+Overfull \hbox (13.49152pt too wide) in paragraph at lines 270--270
+\OT1/bch/m/n/10 (-20) tion/inviscid 
+ []
+
+
+Overfull \hbox (13.49152pt too wide) in paragraph at lines 270--270
+\OT1/bch/m/n/10 (-20) tion/inviscid 
+ []
+
+
+LaTeX Warning: Marginpar on page 8 moved.
+
+
+Overfull \hbox (13.49152pt too wide) in paragraph at lines 286--286
+\OT1/bch/m/n/10 (-20) tion/inviscid 
+ []
+
+
+Overfull \hbox (13.49152pt too wide) in paragraph at lines 286--286
+\OT1/bch/m/n/10 (-20) tion/inviscid 
+ []
+
+
+Overfull \hbox (2.10513pt too wide) in paragraph at lines 291--291
 \OT1/bch/m/n/10 (-20) Pozrikidis, 
  []
 
 
-Overfull \hbox (2.10513pt too wide) in paragraph at lines 270--270
+Overfull \hbox (2.10513pt too wide) in paragraph at lines 291--291
 \OT1/bch/m/n/10 (-20) Pozrikidis, 
  []
 
@@ -1115,74 +1101,8 @@ LaTeX Warning: Marginpar on page 8 moved.
 
 
 LaTeX Warning: Marginpar on page 8 moved.
-
-
-LaTeX Warning: Marginpar on page 8 moved.
-
-
-Overfull \hbox (9.23158pt too wide) in paragraph at lines 289--289
-\OT1/bch/m/n/10 (-20) PLEASE!!!!![]  
- []
-
-
-Overfull \hbox (9.23158pt too wide) in paragraph at lines 289--289
-\OT1/bch/m/n/10 (-20) PLEASE!!!!![]  
- []
-
-
-Overfull \hbox (2.10513pt too wide) in paragraph at lines 289--289
-\OT1/bch/m/n/10 (-20) Pozrikidis, 
- []
-
-
-Overfull \hbox (2.10513pt too wide) in paragraph at lines 289--289
-\OT1/bch/m/n/10 (-20) Pozrikidis, 
- []
 
 [8]
-
-LaTeX Warning: Marginpar on page 9 moved.
-
-
-Overfull \hbox (2.10513pt too wide) in paragraph at lines 295--295
-\OT1/bch/m/n/10 (-20) Pozrikidis, 
- []
-
-
-Overfull \hbox (12.41856pt too wide) in paragraph at lines 295--295
-\OT1/bch/m/n/10 (-20) Abramowitz, 
- []
-
-
-Overfull \hbox (2.10513pt too wide) in paragraph at lines 295--295
-\OT1/bch/m/n/10 (-20) Pozrikidis, 
- []
-
-
-Overfull \hbox (12.41856pt too wide) in paragraph at lines 295--295
-\OT1/bch/m/n/10 (-20) Abramowitz, 
- []
-
-
-LaTeX Warning: Marginpar on page 9 moved.
-
-
-LaTeX Warning: Marginpar on page 9 moved.
-
-
-Overfull \hbox (2.10513pt too wide) in paragraph at lines 311--311
-\OT1/bch/m/n/10 (-20) Pozrikidis, 
- []
-
-
-Overfull \hbox (2.10513pt too wide) in paragraph at lines 311--311
-\OT1/bch/m/n/10 (-20) Pozrikidis, 
- []
-
-
-LaTeX Warning: Marginpar on page 9 moved.
-
-
 Overfull \hbox (2.10513pt too wide) in paragraph at lines 313--313
 \OT1/bch/m/n/10 (-20) Pozrikidis, 
  []
@@ -1191,77 +1111,157 @@ Overfull \hbox (2.10513pt too wide) in paragraph at lines 313--313
 Overfull \hbox (2.10513pt too wide) in paragraph at lines 313--313
 \OT1/bch/m/n/10 (-20) Pozrikidis, 
  []
+
+
+LaTeX Warning: Marginpar on page 9 moved.
+
+
+LaTeX Warning: Marginpar on page 9 moved.
+
+
+LaTeX Warning: Marginpar on page 9 moved.
+
+
+Overfull \hbox (9.23158pt too wide) in paragraph at lines 332--332
+\OT1/bch/m/n/10 (-20) PLEASE!!!!![]  
+ []
+
+
+Overfull \hbox (9.23158pt too wide) in paragraph at lines 332--332
+\OT1/bch/m/n/10 (-20) PLEASE!!!!![]  
+ []
+
+
+Overfull \hbox (2.10513pt too wide) in paragraph at lines 332--332
+\OT1/bch/m/n/10 (-20) Pozrikidis, 
+ []
+
+
+Overfull \hbox (2.10513pt too wide) in paragraph at lines 332--332
+\OT1/bch/m/n/10 (-20) Pozrikidis, 
+ []
+
+
+LaTeX Warning: Marginpar on page 9 moved.
+
+
+LaTeX Warning: Marginpar on page 9 moved.
+
+
+Overfull \hbox (2.10513pt too wide) in paragraph at lines 338--338
+\OT1/bch/m/n/10 (-20) Pozrikidis, 
+ []
+
+
+Overfull \hbox (12.41856pt too wide) in paragraph at lines 338--338
+\OT1/bch/m/n/10 (-20) Abramowitz, 
+ []
+
+
+Overfull \hbox (2.10513pt too wide) in paragraph at lines 338--338
+\OT1/bch/m/n/10 (-20) Pozrikidis, 
+ []
+
+
+Overfull \hbox (12.41856pt too wide) in paragraph at lines 338--338
+\OT1/bch/m/n/10 (-20) Abramowitz, 
+ []
+
+
+LaTeX Warning: Marginpar on page 9 moved.
 
 
 LaTeX Warning: Marginpar on page 9 moved.
 
 [9]
-Overfull \hbox (12.41856pt too wide) in paragraph at lines 327--327
-\OT1/bch/m/n/10 (-20) Abramowitz, 
+Overfull \hbox (2.10513pt too wide) in paragraph at lines 354--354
+\OT1/bch/m/n/10 (-20) Pozrikidis, 
  []
 
 
-Overfull \hbox (12.41856pt too wide) in paragraph at lines 327--327
-\OT1/bch/m/n/10 (-20) Abramowitz, 
+Overfull \hbox (2.10513pt too wide) in paragraph at lines 354--354
+\OT1/bch/m/n/10 (-20) Pozrikidis, 
  []
 
 
-Overfull \hbox (12.41856pt too wide) in paragraph at lines 344--344
-\OT1/bch/m/n/10 (-20) Abramowitz, 
+Overfull \hbox (2.10513pt too wide) in paragraph at lines 356--356
+\OT1/bch/m/n/10 (-20) Pozrikidis, 
  []
 
 
-Overfull \hbox (12.41856pt too wide) in paragraph at lines 344--344
-\OT1/bch/m/n/10 (-20) Abramowitz, 
- []
-
-
-Overfull \hbox (8.09459pt too wide) in paragraph at lines 352--352
-[][][]\OT1/bch/m/n/10 (-20) Gradshteyn 
- []
-
-
-Overfull \hbox (8.09459pt too wide) in paragraph at lines 352--352
-[][][]\OT1/bch/m/n/10 (-20) Gradshteyn 
+Overfull \hbox (2.10513pt too wide) in paragraph at lines 356--356
+\OT1/bch/m/n/10 (-20) Pozrikidis, 
  []
 
 
 LaTeX Warning: Marginpar on page 10 moved.
 
 
-LaTeX Warning: Marginpar on page 10 moved.
-
-
-Overfull \hbox (2.10513pt too wide) in paragraph at lines 365--365
-\OT1/bch/m/n/10 (-20) Pozrikidis, 
+Overfull \hbox (12.41856pt too wide) in paragraph at lines 370--370
+\OT1/bch/m/n/10 (-20) Abramowitz, 
  []
 
 
-Overfull \hbox (2.10513pt too wide) in paragraph at lines 365--365
-\OT1/bch/m/n/10 (-20) Pozrikidis, 
- []
-
-
-Overfull \hbox (11.08417pt too wide) in paragraph at lines 365--365
-\OT1/bch/m/n/10 (-20) Abramowitz 
- []
-
-
-Overfull \hbox (11.08417pt too wide) in paragraph at lines 365--365
-\OT1/bch/m/n/10 (-20) Abramowitz 
+Overfull \hbox (12.41856pt too wide) in paragraph at lines 370--370
+\OT1/bch/m/n/10 (-20) Abramowitz, 
  []
 
 [10]
+Overfull \hbox (12.41856pt too wide) in paragraph at lines 387--387
+\OT1/bch/m/n/10 (-20) Abramowitz, 
+ []
+
+
+Overfull \hbox (12.41856pt too wide) in paragraph at lines 387--387
+\OT1/bch/m/n/10 (-20) Abramowitz, 
+ []
+
+
+Overfull \hbox (8.09459pt too wide) in paragraph at lines 395--395
+[][][]\OT1/bch/m/n/10 (-20) Gradshteyn 
+ []
+
+
+Overfull \hbox (8.09459pt too wide) in paragraph at lines 395--395
+[][][]\OT1/bch/m/n/10 (-20) Gradshteyn 
+ []
+
 
 LaTeX Warning: Marginpar on page 11 moved.
 
 
-Overfull \hbox (11.08417pt too wide) in paragraph at lines 372--372
+LaTeX Warning: Marginpar on page 11 moved.
+
+
+Overfull \hbox (2.10513pt too wide) in paragraph at lines 408--408
+\OT1/bch/m/n/10 (-20) Pozrikidis, 
+ []
+
+
+Overfull \hbox (2.10513pt too wide) in paragraph at lines 408--408
+\OT1/bch/m/n/10 (-20) Pozrikidis, 
+ []
+
+
+Overfull \hbox (11.08417pt too wide) in paragraph at lines 408--408
 \OT1/bch/m/n/10 (-20) Abramowitz 
  []
 
 
-Overfull \hbox (11.08417pt too wide) in paragraph at lines 372--372
+Overfull \hbox (11.08417pt too wide) in paragraph at lines 408--408
+\OT1/bch/m/n/10 (-20) Abramowitz 
+ []
+
+
+LaTeX Warning: Marginpar on page 11 moved.
+
+
+Overfull \hbox (11.08417pt too wide) in paragraph at lines 415--415
+\OT1/bch/m/n/10 (-20) Abramowitz 
+ []
+
+
+Overfull \hbox (11.08417pt too wide) in paragraph at lines 415--415
 \OT1/bch/m/n/10 (-20) Abramowitz 
  []
 
@@ -1274,212 +1274,242 @@ LaTeX Warning: Marginpar on page 11 moved.
 
 LaTeX Warning: Marginpar on page 11 moved.
 
-
-LaTeX Warning: Marginpar on page 11 moved.
-
-
-Overfull \hbox (19.64915pt too wide) detected at line 386
+[11]
+Overfull \hbox (19.64915pt too wide) detected at line 429
 [][] \OML/cmm/m/it/10.95 @[]p[]\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 r[]\OT1/
 cmr/m/n/10.95 )\OML/cmm/m/it/10.95 r[] [] \OMS/cmsy/m/n/10.95 j[]\OML/cmm/m/it/
 10.95 r \OMS/cmsy/m/n/10.95 ^^@ \OML/cmm/m/it/10.95 r[]\OMS/cmsy/m/n/10.95 j[] 
 \OML/cmm/m/it/10.95 dr[] \OT1/cmr/m/n/10.95 = [] []\OML/cmm/m/it/10.95 :
  []
 
-[11]
+[12] [13]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\hbox' on input line 415.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\mathsurround' on input line 415.
+(hyperref)                removing `\hbox' on input line 619.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\z@' on input line 415.
+(hyperref)                removing `\mathsurround' on input line 619.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\unskip' on input line 415.
+(hyperref)                removing `\z@' on input line 619.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@@italiccorr' on input line 415.
+(hyperref)                removing `\unskip' on input line 619.
 
-[12] [13] [14]
-Overfull \hbox (1.44353pt too wide) detected at line 501
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@@italiccorr' on input line 619.
+
+[14] [15]
+Overfull \hbox (1.44353pt too wide) detected at line 705
 [][][][][]
  []
 
-[15] [16]
-Overfull \hbox (11.08417pt too wide) in paragraph at lines 537--537
+[16] [17]
+Overfull \hbox (11.08417pt too wide) in paragraph at lines 740--740
 \OT1/bch/m/n/10 (-20) Abramowitz 
  []
 
 
-Overfull \hbox (11.08417pt too wide) in paragraph at lines 537--537
+Overfull \hbox (11.08417pt too wide) in paragraph at lines 740--740
 \OT1/bch/m/n/10 (-20) Abramowitz 
  []
 
-[17]
-<images/Initial_Plot_NoST.pdf, id=453, 567.45032pt x 471.3192pt>
+[18]
+<images/Initial_Plot_NoST.pdf, id=469, 567.45032pt x 471.3192pt>
 File: images/Initial_Plot_NoST.pdf Graphic file (type pdf)
 <use images/Initial_Plot_NoST.pdf>
-Package pdftex.def Info: images/Initial_Plot_NoST.pdf  used on input line 733.
+Package pdftex.def Info: images/Initial_Plot_NoST.pdf  used on input line 778.
 (pdftex.def)             Requested size: 407.66833pt x 338.60881pt.
- [18]
-<images/Stokes_Scaling.pdf, id=462, 499.867pt x 355.32385pt>
+ [19]
+Overfull \hbox (13.49152pt too wide) in paragraph at lines 785--785
+\OT1/bch/m/n/10 (-20) tion/inviscid 
+ []
+
+
+Overfull \hbox (13.49152pt too wide) in paragraph at lines 785--785
+\OT1/bch/m/n/10 (-20) tion/inviscid 
+ []
+
+
+Overfull \hbox (13.49152pt too wide) in paragraph at lines 785--785
+\OT1/bch/m/n/10 (-20) tion/inviscid 
+ []
+
+
+Overfull \hbox (13.49152pt too wide) in paragraph at lines 785--785
+\OT1/bch/m/n/10 (-20) tion/inviscid 
+ []
+
+
+LaTeX Warning: Marginpar on page 20 moved.
+
+
+LaTeX Warning: Marginpar on page 20 moved.
+
+
+LaTeX Warning: Marginpar on page 20 moved.
+
+<images/Stokes_Scaling.pdf, id=478, 499.867pt x 355.32385pt>
 File: images/Stokes_Scaling.pdf Graphic file (type pdf)
 <use images/Stokes_Scaling.pdf>
-Package pdftex.def Info: images/Stokes_Scaling.pdf  used on input line 742.
+Package pdftex.def Info: images/Stokes_Scaling.pdf  used on input line 798.
 (pdftex.def)             Requested size: 317.07614pt x 225.39499pt.
- [19 <./images/Initial_Plot_NoST.pdf>]
-<images/Convergence_JS_UniformMesh.pdf, id=538, 852.6455pt x 621.47784pt>
+[20 <./images/Initial_Plot_NoST.pdf>]
+<images/Convergence_JS_UniformMesh.pdf, id=561, 852.6455pt x 621.47784pt>
 File: images/Convergence_JS_UniformMesh.pdf Graphic file (type pdf)
 <use images/Convergence_JS_UniformMesh.pdf>
 Package pdftex.def Info: images/Convergence_JS_UniformMesh.pdf  used on input l
-ine 750.
+ine 807.
 (pdftex.def)             Requested size: 407.66833pt x 297.13956pt.
-<images/Runtime_Complexity_JS_UniformMesh.pdf, id=541, 846.76305pt x 340.87302p
+ [21 <./images/Stokes_Scaling.pdf>]
+<images/Runtime_Complexity_JS_UniformMesh.pdf, id=630, 846.76305pt x 340.87302p
 t>
 File: images/Runtime_Complexity_JS_UniformMesh.pdf Graphic file (type pdf)
 <use images/Runtime_Complexity_JS_UniformMesh.pdf>
 Package pdftex.def Info: images/Runtime_Complexity_JS_UniformMesh.pdf  used on 
-input line 757.
+input line 814.
 (pdftex.def)             Requested size: 407.66833pt x 164.1113pt.
- [20 <./images/Stokes_Scaling.pdf> <./images/Convergence_JS_UniformMesh.pdf>]
-<images/DropletEarlyEvolutionNoST.png, id=746, 551.05875pt x 615.0478pt>
+
+Overfull \hbox (13.49152pt too wide) in paragraph at lines 818--818
+\OT1/bch/m/n/10 (-20) tion/inviscid 
+ []
+
+
+Overfull \hbox (13.49152pt too wide) in paragraph at lines 818--818
+\OT1/bch/m/n/10 (-20) tion/inviscid 
+ []
+
+[22 <./images/Convergence_JS_UniformMesh.pdf> <./images/Runtime_Complexity_JS_U
+niformMesh.pdf>]
+<images/DropletEarlyEvolutionNoST.png, id=842, 551.05875pt x 615.0478pt>
 File: images/DropletEarlyEvolutionNoST.png Graphic file (type png)
 <use images/DropletEarlyEvolutionNoST.png>
 Package pdftex.def Info: images/DropletEarlyEvolutionNoST.png  used on input li
-ne 765.
+ne 822.
 (pdftex.def)             Requested size: 362.37569pt x 404.46877pt.
- [21 <./images/Runtime_Complexity_JS_UniformMesh.pdf>]
-Overfull \hbox (3.16904pt too wide) in paragraph at lines 770--771
-[]\OT1/bch/m/n/10.95 (-20) Common to use the equidis-tri-bu-tion prin-ci-ple us
--ing a mesh den-sity func-tion $\OML/cmm/m/it/10.95 ^^Z\OT1/cmr/m/n/10.95 (\OML
-/cmm/m/it/10.95 r\OT1/cmr/m/n/10.95 )$ \OT1/bch/m/n/10.95 (-20) with $[][] \OML
-/cmm/m/it/10.95 ^^Z\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 r\OT1/cmr/m/n/10.95 
-) \OML/cmm/m/it/10.95 dr \OT1/cmr/m/n/10.95 =
- []
-
-<images/Convergence_JS_CustomMesh.pdf, id=818, 852.6455pt x 621.47784pt>
+ [23 <./images/DropletEarlyEvolutionNoST.png>]
+<images/Convergence_JS_CustomMesh.pdf, id=852, 852.6455pt x 621.47784pt>
 File: images/Convergence_JS_CustomMesh.pdf Graphic file (type pdf)
 <use images/Convergence_JS_CustomMesh.pdf>
 Package pdftex.def Info: images/Convergence_JS_CustomMesh.pdf  used on input li
-ne 779.
+ne 836.
 (pdftex.def)             Requested size: 407.66833pt x 297.13956pt.
-[22 <./images/DropletEarlyEvolutionNoST.png>]
-<images/Initial_Plot_ST.pdf, id=830, 567.45032pt x 471.3192pt>
+<images/Initial_Plot_ST.pdf, id=857, 567.45032pt x 471.3192pt>
 File: images/Initial_Plot_ST.pdf Graphic file (type pdf)
 <use images/Initial_Plot_ST.pdf>
-Package pdftex.def Info: images/Initial_Plot_ST.pdf  used on input line 789.
+Package pdftex.def Info: images/Initial_Plot_ST.pdf  used on input line 844.
 (pdftex.def)             Requested size: 407.66833pt x 338.60881pt.
- [23 <./images/Convergence_JS_CustomMesh.pdf>]
-<images/Intermediate_Plot_Implicit_ST.pdf, id=971, 517.8243pt x 515.83751pt>
+ [24 <./images/Convergence_JS_CustomMesh.pdf>]
+<images/Intermediate_Plot_Implicit_ST.pdf, id=1000, 517.8243pt x 515.83751pt>
 File: images/Intermediate_Plot_Implicit_ST.pdf Graphic file (type pdf)
 <use images/Intermediate_Plot_Implicit_ST.pdf>
 Package pdftex.def Info: images/Intermediate_Plot_Implicit_ST.pdf  used on inpu
-t line 809.
+t line 864.
 (pdftex.def)             Requested size: 221.95676pt x 221.10527pt.
-<images/Extended_Plot_Implicit_ST.pdf, id=972, 511.86726pt x 651.08847pt>
+<images/Extended_Plot_Implicit_ST.pdf, id=1001, 511.86726pt x 651.08847pt>
 File: images/Extended_Plot_Implicit_ST.pdf Graphic file (type pdf)
 <use images/Extended_Plot_Implicit_ST.pdf>
 Package pdftex.def Info: images/Extended_Plot_Implicit_ST.pdf  used on input li
-ne 813.
+ne 868.
 (pdftex.def)             Requested size: 221.95676pt x 282.32707pt.
- [24 <./images/Initial_Plot_ST.pdf>] [25 <./images/Intermediate_Plot_Implicit_S
+ [25 <./images/Initial_Plot_ST.pdf>] [26 <./images/Intermediate_Plot_Implicit_S
 T.pdf> <./images/Extended_Plot_Implicit_ST.pdf>]
-<images/Notes_261014_112957.jpg, id=1189, 1084.05pt x 2896.06969pt>
+<images/Notes_261014_112957.jpg, id=1218, 1084.05pt x 2896.06969pt>
 File: images/Notes_261014_112957.jpg Graphic file (type jpg)
 <use images/Notes_261014_112957.jpg>
-Package pdftex.def Info: images/Notes_261014_112957.jpg  used on input line 855
+Package pdftex.def Info: images/Notes_261014_112957.jpg  used on input line 910
 .
 (pdftex.def)             Requested size: 1084.04736pt x 2896.06265pt.
-<images/Notes_261013_215824_1.jpg, id=1190, 1084.05pt x 4598.17876pt>
+<images/Notes_261013_215824_1.jpg, id=1219, 1084.05pt x 4598.17876pt>
 File: images/Notes_261013_215824_1.jpg Graphic file (type jpg)
 <use images/Notes_261013_215824_1.jpg>
-Package pdftex.def Info: images/Notes_261013_215824_1.jpg  used on input line 8
-60.
+Package pdftex.def Info: images/Notes_261013_215824_1.jpg  used on input line 9
+15.
 (pdftex.def)             Requested size: 1084.04736pt x 4598.1676pt.
-<images/Notes_261013_165541.jpg, id=1191, 1084.05pt x 3207.73407pt>
+<images/Notes_261013_165541.jpg, id=1220, 1084.05pt x 3207.73407pt>
 File: images/Notes_261013_165541.jpg Graphic file (type jpg)
 <use images/Notes_261013_165541.jpg>
-Package pdftex.def Info: images/Notes_261013_165541.jpg  used on input line 865
+Package pdftex.def Info: images/Notes_261013_165541.jpg  used on input line 920
 .
 (pdftex.def)             Requested size: 1084.04736pt x 3207.72629pt.
-<images/Notes_261013_121959.jpg, id=1192, 1084.05pt x 2652.91125pt>
+<images/Notes_261013_121959.jpg, id=1221, 1084.05pt x 2652.91125pt>
 File: images/Notes_261013_121959.jpg Graphic file (type jpg)
 <use images/Notes_261013_121959.jpg>
-Package pdftex.def Info: images/Notes_261013_121959.jpg  used on input line 870
+Package pdftex.def Info: images/Notes_261013_121959.jpg  used on input line 925
 .
 (pdftex.def)             Requested size: 1084.04736pt x 2652.90482pt.
- [26 <./images/Notes_261014_112957.jpg> <./images/Notes_261013_215824_1.jpg>]
-<images/20261116_143633.jpg, id=1200, 2284.535pt x 3252.15pt>
+
+[27 <./images/Notes_261014_112957.jpg> <./images/Notes_261013_215824_1.jpg>]
+<images/20261116_143633.jpg, id=1229, 2284.535pt x 3252.15pt>
 File: images/20261116_143633.jpg Graphic file (type jpg)
 <use images/20261116_143633.jpg>
-Package pdftex.def Info: images/20261116_143633.jpg  used on input line 881.
+Package pdftex.def Info: images/20261116_143633.jpg  used on input line 936.
 (pdftex.def)             Requested size: 203.83417pt x 290.15005pt.
-<images/20261116_143748.jpg, id=1207, 2497.33pt x 3573.35pt>
+<images/20261116_143748.jpg, id=1236, 2497.33pt x 3573.35pt>
 File: images/20261116_143748.jpg Graphic file (type jpg)
 <use images/20261116_143748.jpg>
-Package pdftex.def Info: images/20261116_143748.jpg  used on input line 886.
+Package pdftex.def Info: images/20261116_143748.jpg  used on input line 941.
 (pdftex.def)             Requested size: 203.83417pt x 291.65347pt.
- [27 <./images/Notes_261013_165541.jpg> <./images/Notes_261013_121959.jpg>]
-<images/20261116_143721.jpg, id=1222, 2348.775pt x 3348.51pt>
+
+[28 <./images/Notes_261013_165541.jpg> <./images/Notes_261013_121959.jpg>]
+<images/20261116_143721.jpg, id=1251, 2348.775pt x 3348.51pt>
 File: images/20261116_143721.jpg Graphic file (type jpg)
 <use images/20261116_143721.jpg>
-Package pdftex.def Info: images/20261116_143721.jpg  used on input line 893.
+Package pdftex.def Info: images/20261116_143721.jpg  used on input line 948.
 (pdftex.def)             Requested size: 203.83417pt x 290.57205pt.
-<images/20261116_143736.jpg, id=1223, 2421.045pt x 3416.765pt>
+<images/20261116_143736.jpg, id=1252, 2421.045pt x 3416.765pt>
 File: images/20261116_143736.jpg Graphic file (type jpg)
 <use images/20261116_143736.jpg>
-Package pdftex.def Info: images/20261116_143736.jpg  used on input line 894.
+Package pdftex.def Info: images/20261116_143736.jpg  used on input line 949.
 (pdftex.def)             Requested size: 203.83417pt x 287.63193pt.
 File: images/20261116_143748.jpg Graphic file (type jpg)
 <use images/20261116_143748.jpg>
-Package pdftex.def Info: images/20261116_143748.jpg  used on input line 900.
+Package pdftex.def Info: images/20261116_143748.jpg  used on input line 955.
 (pdftex.def)             Requested size: 144.95303pt x 207.35805pt.
-<images/20261116_143758.jpg, id=1226, 2549.525pt x 3605.47pt>
+<images/20261116_143758.jpg, id=1255, 2549.525pt x 3605.47pt>
 File: images/20261116_143758.jpg Graphic file (type jpg)
 <use images/20261116_143758.jpg>
-Package pdftex.def Info: images/20261116_143758.jpg  used on input line 901.
+Package pdftex.def Info: images/20261116_143758.jpg  used on input line 956.
 (pdftex.def)             Requested size: 144.95303pt x 204.98578pt.
-<images/20261116_143815.jpg, id=1227, 2429.075pt x 3440.855pt>
+<images/20261116_143815.jpg, id=1256, 2429.075pt x 3440.855pt>
 File: images/20261116_143815.jpg Graphic file (type jpg)
 <use images/20261116_143815.jpg>
-Package pdftex.def Info: images/20261116_143815.jpg  used on input line 902.
+Package pdftex.def Info: images/20261116_143815.jpg  used on input line 957.
 (pdftex.def)             Requested size: 144.95303pt x 205.28732pt.
-<images/20261116_143826.jpg, id=1228, 2457.18pt x 3513.125pt>
+<images/20261116_143826.jpg, id=1257, 2457.18pt x 3513.125pt>
 File: images/20261116_143826.jpg Graphic file (type jpg)
 <use images/20261116_143826.jpg>
-Package pdftex.def Info: images/20261116_143826.jpg  used on input line 903.
+Package pdftex.def Info: images/20261116_143826.jpg  used on input line 958.
 (pdftex.def)             Requested size: 144.95303pt x 207.24042pt.
-<images/20261116_143839.jpg, id=1229, 2549.525pt x 3593.425pt>
+<images/20261116_143839.jpg, id=1258, 2549.525pt x 3593.425pt>
 File: images/20261116_143839.jpg Graphic file (type jpg)
 <use images/20261116_143839.jpg>
-Package pdftex.def Info: images/20261116_143839.jpg  used on input line 904.
+Package pdftex.def Info: images/20261116_143839.jpg  used on input line 959.
 (pdftex.def)             Requested size: 144.95303pt x 204.30098pt.
- [28 <./images/20261116_143633.jpg> <./images/20261116_143748.jpg> <./images/20
-261116_143721.jpg> <./images/20261116_143736.jpg>] [29 <./images/20261116_14375
-8.jpg> <./images/20261116_143815.jpg> <./images/20261116_143826.jpg> <./images/
-20261116_143839.jpg>]
-(main.aux)
+
+[29 <./images/20261116_143633.jpg> <./images/20261116_143748.jpg> <./images/202
+61116_143721.jpg> <./images/20261116_143736.jpg>] [30 <./images/20261116_143758
+.jpg> <./images/20261116_143815.jpg> <./images/20261116_143826.jpg> <./images/2
+0261116_143839.jpg>] (main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 4F80DEA0508E815E39A710C6E6C0E33A;4440.
+(rerunfilecheck)             Checksum: 3B987946C8482DE651ACCCAD2ADBF5AC;4827.
  ) 
 Here is how much of TeX's memory you used:
- 28443 strings out of 467871
- 538011 string characters out of 5418376
- 1037038 words of memory out of 5000000
- 56335 multiletter control sequences out of 15000+600000
- 683312 words of font info for 297 fonts, out of 8000000 for 9000
+ 28518 strings out of 467871
+ 539595 string characters out of 5418376
+ 1043335 words of memory out of 5000000
+ 56396 multiletter control sequences out of 15000+600000
+ 683439 words of font info for 298 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 89i,23n,107p,1544b,1037s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 89i,23n,107p,1576b,1037s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Alfie\AppData\Local\MiKTeX\fonts/pk/ljfour/public/esint/dpi600\esi
 nt10.pk> <C:\Users\Alfie\AppData\Local\MiKTeX\fonts/pk/ljfour/public/esint/dpi6
 57\esint10.pk><C:/Users/Alfie/AppData/Local/Programs/MiKTeX/fonts/type1/bitstre
@@ -1507,10 +1537,11 @@ fb><C:/Users/Alfie/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm
 fonts/cm/cmsy6.pfb><C:/Users/Alfie/AppData/Local/Programs/MiKTeX/fonts/type1/pu
 blic/amsfonts/cm/cmsy7.pfb><C:/Users/Alfie/AppData/Local/Programs/MiKTeX/fonts/
 type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/Alfie/AppData/Local/Programs/MiKTe
-X/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on main.pdf (29 pages, 40160760 bytes).
+X/fonts/type1/public/amsfonts/cm/cmtt10.pfb><C:/Users/Alfie/AppData/Local/Progr
+ams/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb>
+Output written on main.pdf (30 pages, 40188666 bytes).
 PDF statistics:
- 1408 PDF objects out of 1440 (max. 8388607)
- 220 named destinations out of 1000 (max. 500000)
- 59214 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 1443 PDF objects out of 1728 (max. 8388607)
+ 233 named destinations out of 1000 (max. 500000)
+ 59230 words of extra memory for PDF output out of 61914 (max. 10000000)
 
