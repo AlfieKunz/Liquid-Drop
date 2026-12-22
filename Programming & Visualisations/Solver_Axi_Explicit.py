@@ -105,7 +105,7 @@ def FluxCoefficientMinusHalf(i):
 def MeshWeighFunctionAsymptote(r, r_kink): #r_0 is the location of the pressure asymptote (where the droplet touches the surface).
     return np.exp(-2.0 * r) + 2.0 * np.exp(-(20.0 * (r - r_kink))**2) #TODO: Replace 2.0 with 10.0 - 20.0 when we find out exactly where the asymptote is!!
 def MeshWeighFunctionSmooth(r): # Smooth decaying function for when adding surface tension (but doesn't decay quite as much: capillary wave effects are everywhere!)
-    return np.exp(-0.6 * r) + 0.1 # Good balance of far-field pressure effects, whilst not clustering too tightly (capillary effects make dt tiny)
+    return np.exp(-1.5 * r) + 0.3 # Good balance of far-field pressure effects, whilst not clustering too tightly (capillary effects make dt tiny)
 
 
 
@@ -113,7 +113,7 @@ def MeshWeighFunctionSmooth(r): # Smooth decaying function for when adding surfa
 # (Relative) file path to retieve data from. Set to '' for full simulation mode.
 SAVEFILE = '' #'SimulationResults18122026-004242,Nr=1000,Nt=100000,Config=JS-ST' #'SimulationResults17122026-205455,Nr=2000,Nt=4000,Config=Water'
 SAVESIMULATION = False
-SimulationConfig = "JS-ST" # ["Water", "Water-ST", "JS", "JS-ST"]
+SimulationConfig = "Water-ST" # ["Water", "Water-ST", "JS", "JS-ST"]
 PlottingConfig = "Graphs" # ["Evolution", "Graphs", "All"]
 CustomGridMesh = True
 GlobalSpeedupMultiplier = 25 # Make sure to increase this for larger NtMin, especially when saving simulations! :O
@@ -449,5 +449,6 @@ if PlottingConfig in ["Graphs", "All"]:
     if AddSurfaceTension:
         Plot.PlotIntermediate()
         Plot.PlotOverturning()
+        Plot.PlotOverturning(True)
 
 if PlottingConfig not in ["Evolution", "Graphs", "All"]: raise SystemExit("Invalid Plotting Configuration.")

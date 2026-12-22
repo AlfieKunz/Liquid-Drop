@@ -163,7 +163,7 @@ h_0 = abs(tBar0) * HPTimeScalingFactor
 TouchdownTime = h_0                       # Outer time (R/W) when undeformed drop touches wall
 
 if AddSurfaceTension:
-    Nr = 2048                              # 350–450 is sweet spot for implicit O(Nr^3) speed + accuracy
+    Nr = 3000                               # 350–450 is sweet spot for implicit O(Nr^3) speed + accuracy
     rMax = 3.5 if tBarEnd_ST > 50 else 1.8  # Keeps capillary waves from reflecting back into r < 1.5!
     tEnd = TouchdownTime + tBarEnd_ST * HPTimeScalingFactor
 else:
@@ -181,7 +181,7 @@ print(
 rFine = np.linspace(0.0, 1.0, (Nr * 100) + 1)
 if AddSurfaceTension:
     # Smooth gentle stretch: fine resolution across film & drop [0, 1.5], coarser out to rMax
-    weights = np.exp(-0.6 * (rFine * rMax)) + 0.15
+    weights = np.exp(-1.5 * (rFine * rMax)) + 0.3
 else:
     # Cluster near the sharpening kink r_0 ~ 2.9 * 2^(2/3) * delta
     r_0_kink = 2.9 * (c2 ** 2) * delta
@@ -230,14 +230,7 @@ if SAVEFILE == "":
         while t < tEnd:
             # Pure accuracy timestep (NO dt_cap, NO dt_lub!)
             tBar_now = (t - TouchdownTime) / HPTimeScalingFactor
-            if not AddSurfaceTension:
-                dt_acc = 0.05 * HPTimeScalingFactor       # 20 steps per t_bar unit
-            elif tBar_now < 10.0:
-                dt_acc = 0.10 * HPTimeScalingFactor       # 10 steps per t_bar near touchdown/kink
-            elif tBar_now < 45.0:
-                dt_acc = 0.25 * HPTimeScalingFactor       # 4 steps per t_bar in intermediate regime
-            else:
-                dt_acc = 0.35 * HPTimeScalingFactor       # ~3 steps per t_bar out to t = 0.49 R/W
+            dt_acc = 0.05 * HPTimeScalingFactor
 
             dt_h = 0.05 * np.min(np.where(dhdt < 0.0, h / np.maximum(-dhdt, 1e-300), np.inf))
             dt = min(dt_acc, dt_h, tEnd - t)
@@ -337,6 +330,7 @@ if PlottingConfig in ["Graphs", "All"]:
     if AddSurfaceTension:
         Plot.PlotIntermediate()
         Plot.PlotOverturning()
+        Plot.PlotOverturning(True)
 
 if PlottingConfig not in ["Evolution", "Graphs", "All"]:
     raise SystemExit("Invalid Plotting Configuration.")

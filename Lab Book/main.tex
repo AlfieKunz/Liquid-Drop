@@ -97,6 +97,11 @@ $	L/R \sim \mathrm{St}^{-1/3}$ (Smith, Li \& Wu 2003; Mandre, Mani \&
 	insensitive to compressibility well into the compressible regime
 	(Josserand \& Thoroddsen 2016, §2.3).
 	
+	Smith et al.'s (2003) and Hicks \& Purvis's (2010) demonstrated a critical Reynolds number upper bound of $\text{Re} \approx 10^7$ for air-lubrication cushioning (where the gas is assumed to be sufficiently rigid and inviscid). Considering a water droplet of radius $0.5mm$ and impact speed $1ms^{-1}$ with an air-like cushion, this corresponds to a Reynolds number of $\approx 1,000$ and Stokes number of $\approx 28,000$: well below the theoretical limit, and well-keeping with $\rho_g / \rho_l \ll \text{St}^{-1/3}$\todo[color=cyan]{CITE Smith, Li \& Wu (2003), J. Fluid Mech. 482, 291–318, HP}.
+	
+	\subsubsection{drop-drop collisions vs drop-solid collisions}
+	Some paper I talk about in the figures says that the $\text{St}^{-1/3}$ scaling is a drop-drop collision: we preserve much of the physics. The only difference here is replacing the no-slip condition at $z = 0$ with a symmetry plane, where $\frac{\partial u_g}{\partial z} = 0$ - same physics and effects, but with viscous resistance in the half-gap (coefficient to $\text{St}$ in equation \eqref{LubricationND}) reducing by a factor of 4.
+	
 	
 	
 	\subsection{Key Assumptions}
@@ -780,18 +785,11 @@ $	L/R \sim \mathrm{St}^{-1/3}$ (Smith, Li \& Wu 2003; Mandre, Mani \&
 		\label{fig:Figure3HPJS}
 	\end{figure}
 	
-	In the above tests, we achieve a $L^2$ RMS error of $0.19169$ and $0.04626$ (for $\bar{h}$ and $\bar{h}$ respectively) when comparing against Hicks \& Purvis (2010), and $0.14992$ and $0.03688$ when comparing against James Sprittles. A maximum $L_\infty$ error of $0.71086$ and $0.39380$ is achieved in the $\bar{t} = 6$ plot of Hicks \& Purvis, and $0.56049$ and $0.32377$ for the same plot in James Sprittles' results.
+	In the above tests, we achieve a $L_2$ RMS error of $0.19169$ and $0.04626$ (for $\bar{h}$ and $\bar{p}$ respectively) when comparing against Hicks \& Purvis (2010), and $0.14992$ and $0.03688$ when comparing against James Sprittles. A maximum $L_\infty$ error of $0.71086$ and $0.39380$ is achieved in the $\bar{t} = 6$ plot of Hicks \& Purvis, and $0.56049$ and $0.32377$ for the same plot in James Sprittles' results.
 	
-	Visually, the interface forms a dimple about $r = 0$, the boundary of which (a ring of maximal pressure, corresponding to points of minimum $\bar{h}$ in Figure \ref{fig:Figure3HPJS}) traps a pocket of air\todo[color=cyan]{CITE: HP}. Analytically, this ring radius $r_\text{ring}$ theoretically scales like $\text{St}^{-1/3}$, found by matching viscous lubrication pressure in the gas with the inviscid response in the droplet\todo[color=cyan]{CITE: HP, Smith Air cushioning with a lubrication/inviscid balance, Maximal air bubble entrainment at liquid drop impact}. Crucially, this scaling also holds for drop-drop collisions: we still recover much of the physics through this symmetric discussion\todo[color=cyan]{CITE Smith Air cushioning with a lubrication/inviscid balance}
+	Visually, the interface forms a dimple about $r = 0$, the boundary of which (a ring of maximal pressure, corresponding to points of minimum $\bar{h}$ in Figure \ref{fig:Figure3HPJS}) traps a pocket of air\todo[color=cyan]{CITE: HP}. Analytically, this ring radius $r_\text{ring}$ theoretically scales like $\text{St}^{-1/3}$, found by matching viscous lubrication pressure in the gas with the inviscid response in the droplet\todo[color=cyan]{CITE: HP, Smith Air cushioning with a lubrication/inviscid balance, Maximal air bubble entrainment at liquid drop impact}. Crucially, this scaling also holds for drop-drop collisions: we still recover much of the physics through this symmetric discussion\todo[color=cyan]{CITE Smith Air cushioning with a lubrication/inviscid balance}.
 	
-	\todo[inline,color=green]{talk about more differences between drop-solid and drop-drop collisions???}
-	
-	We consider sufficiently large values of Stokes' number to neglect smoothing from capillary wave effects\todo[color=cyan]{CITE Maximal air bubble entrainment at liquid drop impact} (in other words, the `rippling' effect that attempts to smooth the droplet interface), and to therefore match with the lack of surface tension effects \todo[color=cyan]{CITE Precursors to Splashing of Liquid Droplets on a Solid Surface MM}.
-	
-	\todo[inline,color=green]{Touch on validity bounds for lubrication / inviscid regime! "In particular, air-lubrication cushioning holds for a global Reynolds number in the water below about $10^7$, an unsteady boundary-layer cushion for about $10^7$, and formally an inviscid cushioning effect above $10^7$. CITE Smith, Li \& Wu (2003), J. Fluid Mech. 482, 291–318. In my "water" config, we get Re = 1000?}
-	
-	\todo[inline,color=orange]{Subsequent analysis will discuss surface tension effects, so what about this? Do we need to consider capillary waves here? We said we neglect them in the high Stokes number limit, which is definitely the point of discussion in our analysis as the Stokes number for water is $2.8 \times 10^4$, for a droplet impact speed of $1ms^{-1}$ (clearly a lower bound in cloud formation or seeing if farm sprays stick to leaves), but when I run simulations with surface tension on I get capillary waves!! I think this is because I really don't understand capillary waves: where they come from, why they're there, and how they propagate. What is their characteristic wavelength? Why does this mean explicit schemes fail (eg: need to make spacial and temporal resolution within wavelength of capillary wave (?), and the whole simulation blowing up when the wave reaches the end of the simulation, or bounces back?? Is this because of parabolic effects?)}
-
+	We consider sufficiently large values of Stokes' number to neglect smoothing from the bulk capillary smoothing that emerge at low Stokes number values effects \todo[color=cyan]{CITE Maximal air bubble entrainment at liquid drop impact}.
 	
 	\begin{figure}[H]
 		\centering
@@ -837,7 +835,9 @@ $	L/R \sim \mathrm{St}^{-1/3}$ (Smith, Li \& Wu 2003; Mandre, Mani \&
 		\caption{A copy of Figure \ref{fig:ConvergenceUniform}, but using the custom grid as described by equation \eqref{CustomGridMeshNoST}.}
 	\end{figure}
 		
-	The data reveals that the addition of the custom mesh reduces $L^2$ error in $\bar{h}$ by $\approx 69\%$, and $\bar{p}$ $L^2$ error by $\approx 88\%$! Equivalently, we attain the same order of accuracy as a uniform grid, with $\approx 1.8 - 2.9\times$ fewer grid points respectively, corresponding to a simulation performance increase of $\approx 3-8\times$. Space and time complexity are unaffected.
+	The data reveals that the addition of the custom mesh reduces $L_2$ error in $\bar{h}$ by $\approx 69\%$, and $\bar{p}$ $L_2$ error by $\approx 88\%$! Equivalently, we attain the same order of accuracy as a uniform grid, with $\approx 1.8 - 2.9\times$ fewer grid points respectively, corresponding to a simulation performance increase of $\approx 3-8\times$. Space and time complexity are unaffected.
+	
+	Mandre, Mani \& Brenner (2009) showed that surface tension effects are negligible for initial dimple formation, where the local curvature is inherently small\todo[color=cyan]{CITE Precursors to Splashing of Liquid Droplets on a Solid Surface MM}. However, as the dimple develops into the sharp ridge as seen in Figure \ref{fig:Figure3HPJSSurfaceTension}, surface tension effects rapidly attempt to smooth the interface, leading to capillary waves being released outwards at the rim (different to the bulk capillary smoothing mentioned above) - a `rippling' effect\todo[color=cyan]{CITE Precursors to Splashing of Liquid Droplets on a Solid Surface MM}, that occur as the smoothing of the interface corner near $h_\text{min}$ (see Figure \ref{fig:DropEvolutionNoST}) causes liquid to escape quickly through the slit created and overshoot, creating a diffraction pattern that launches ripples along the interface.
 	
 	\begin{figure}[H]
 		\centering
@@ -846,32 +846,39 @@ $	L/R \sim \mathrm{St}^{-1/3}$ (Smith, Li \& Wu 2003; Mandre, Mani \&
 		\label{fig:Figure3HPJSSurfaceTension}
 	\end{figure}
 	
-	In the above tests, we achieve a $L^2$ RMS error of $0.13517$ and $0.01579$ (for $\bar{h}$ and $\bar{h}$ respectively) when comparing against James Sprittles. A maximum $L_\infty$ error of $0.48839$ and $0.06467$ is achieved in the $\bar{t} = 6$ plot of James Sprittles' results. This is a huge improvement over the results obtained in Figure \ref{fig:Figure3HPJS}, demonstrating the ill-fit nature of Hicks \& Purvis (2010), and the effortless handling of new physics with the simplified 1D BIM, compared to James Sprittles' full droplet solver.
-	Adding surface tension also smooths the ridges present in \ref{fig:DropEvolutionNoST}, meaning the custom mesh clustered around the pressure asymptote is no longer necessary, and we instead replace with the simpler formula:
-	\begin{equation}
-		\label{CustomGridMeshST}
-		\rho(r,t) = e^{0.6 r} + 0.1.
-	\end{equation}
-	Something something still good for the origin.
+	In the above tests, we achieve a $L_2$ RMS error of $0.13517$ and $0.01579$ (for $\bar{h}$ and $\bar{p}$ respectively) when comparing against James Sprittles. A maximum $L_\infty$ error of $0.48839$ and $0.06467$ is achieved in the $\bar{t} = 6$ plot of James Sprittles' results. This is a huge improvement over the results obtained in Figure \ref{fig:Figure3HPJS}, demonstrating that surface tension effects after $\bar{t} = 0$ are significant at $\text{We} = 3$, and that adding it to the 1D solves captures much of the physics of a full Navier-Stokes solver (such as James Sprittles), whilst completing in mere seconds.
 	
-	We started with a fully explicit scheme, however this requires hurdling many stiffness arguments and restoring forces. Possible ones of this are the simple "droplet cannot, in a single step, move across the interface" (requires separate checks for velocity and distance), "capillary waves do something and we are therefore restricted by the frequency of these capillary waves", "something to do with lubrication and stiffness involved with making a dimple??" TALK ABOUT ALL THESE!!!!!
-	Hence, due to the inherent stiffness of the program, encouraged by papers which are on the Teams chat we migrate to an implicit scheme, specifically ???
+	Adding surface tension also smooths the ridges present in Figure \ref{fig:DropEvolutionNoST}, meaning the custom mesh clustered around the pressure asymptote is no longer necessary, however clustering around the centre is still useful for preserving	the affine behaviour of $g(r)$.
+	
+	Fourier analysis on the coupled system\todo[color=cyan]{CITE Air-water interactions near droplet impact Purvis \& Smith} gives the dispersion relation $\omega = |k|^{3/2} / \sqrt{\text{We}}$\todo[color=cyan]{CITE Landau L.D. \& Lifschitz E.M.- Vol. 6 - Fluid Mechanics, Events before droplet splashing on a solid surface MM}: as typical with capillary waves, thin waves travel faster in the medium\todo[color=cyan]{CITE Lighthill, J. (1978). Waves in Fluids}, and our assumptions of negligible far-field pressure break down as the capillary waves propagate undamped to the edges of the simulation\todo[color=cyan]{CITE Air-water interactions near droplet impact Purvis \& Smith}. As the interface is approximated as a weak parabola, rather than a full spherical surface in reality, the wave hits the $r = N$ boundary and creates severe boundary curvature that cannot be accurately resolved. The simulation grid resolution is thus limited by the characteristic wavelength $\text{St}^{-1/3}/\text{We}$\todo[color=cyan]{CITE Mandre et al. 2009} (giving a time-step upper limit of $2\left[\text{We}^{1/3} \frac{\min_i \Delta r_i}{\pi}\right]^{3/2}$ \todo[color=cyan]{CITE Events before droplet splashing on a solid surface MM}), roughly $\bar{\lambda} = 0.0048$ for typical water-based parameters. Transforming to non-dimensional variables in the critical Nyquist limit (two grid points per wavelength, as an absolute minimum), we therefore require $\approx 7981$ uniform grid cells to accurately resolve the details - a number which is difficult to achieve with the $O(N_r^2)$ scaling.
+		
+	Hence, we search for a density mesh function which preserves capillary physics near the origin, but damps capillary wave motion in the far-field, before it hits the wall $r = N$.
+		
+	Vichnevetsky (1981)\todo[color=cyan]{CITE Propagation through numerical mesh refinement for hyperbolic equations Vichnevetsky, Robert} shows that, as the FVM scheme is non-dissipative, a 1D wave travelling between a small cell to a large cell loses speed, with frequency conserved\todo[color=cyan]{CITE Propagation through numerical mesh refinement for hyperbolic equations Vichnevetsky, Robert}. Hence, if we widen the grid in the far-field, even the fastest-moving capillary waves take increasingly long to reach the boundary. However, this widening creates a reflectance $\rho = \frac{c_L - c_R}{c_L + c_R}$, where $\{c_L,c_R\}$ is the wave group velocity in the left and right cells respectively\todo[color=cyan]{CITE Propagation through numerical mesh refinement for hyperbolic equations Vichnevetsky, Robert}. If this widening of cells is sharp, the significant reflection that occurs creates more curvature errors (as those discussed in the above paragraph) that cannot be resolved. Moreover, the critical value $\Delta r_i = \lambda/2$ (called the coarse-grid stop band) cannot be exceeded, as this causes total reflectance from the inability of the grid to accurately resolve the wave\todo[color=cyan]{CITE Propagation through numerical mesh refinement for hyperbolic equations Vichnevetsky, Robert}. The system is non-dissipative, so the energy is forced to reflect internally and interfere with other waves.
+	
+	Hence, a gradual widening of the cell width as $r \to N$ is key. This also aids the FVM solver, whose 1st-order discrete gradient operator errors become large over significant jumps in cell width. Exponential decay is a proposed way to handle this, scaled slightly so that the coarse-grid stop band is reached. We propose the density mesh function $\rho(r) = e^{-1.5r} + 0.3$, which ensures that any capillary wave with wavelength $\lambda \gtrsim 5$ are physically resolved in the Nyquist limit.
+	
+	Another viable alternative is increasing the maximum grid length $N$ (or rather, stretching all grid nodes), which increases the time for capillary waves to reach the boundary, at the cost of decreased spatial accuracy. The exact value of such a suitable value of $N$ depends on the time duration of the simulation.
+	
+	To damp outgoing capillary waves before they reflect or reach $r = N$, we must migrate to a mildly dissipative, implicit time-integration scheme. Unlike explicit schemes, which require relevant time-step guards to handle the inherent stiffness of the coupled system (of order $h^3_\text{min}$ for lubrication stability\todo[color=cyan]{CITE Oron et al. 1997; Diez \& Kondic 2002}, and order $\Delta r^{3/2}$ for capillary wave stability\todo[color=cyan]{CITE Brackbill, J. U., Kothe, D. B., \& Zemach, C. (1992). A continuum method for modeling surface tension}), implicit schemes remain stable beyond these limits, meaning we have free rein of the choice of the time-step, depending on the requires simulation accuracy\todo[color=cyan]{CITE Hou et al. 1994}. At the cost of solving a non-linear equation at each time-step (evaluating the coupled system at the next time-step to iteratively solve for the next value of $h$), in most cases the increased stability at larger time-steps actually increases performance significantly rather than harms it \todo[color=cyan]{CITE Hou et al. 1994, Events before droplet splashing on a solid surface MM}.
+	
+	Hou, Lowengrub \& Shelley (1994)\todo[color=cyan]{CITE Hou et al. 1994} demonstrated that implicit Crank--Nicolson (coupled to interface BIMs) provides no numerical damping of the fastest capillary waves, requiring us to suppress them directly. Instead, we adopt the L-stable, second-order implicit scheme, 2nd-order Backward Differential Formula (BDF2).
 	
 	\begin{figure}[H]
 		\centering
-		\begin{subfigure}[t]{0.49\textwidth}
-			\centering
-			\includegraphics[width=\linewidth]{images/Intermediate_Plot_Implicit_ST.pdf}
-		\end{subfigure}\hfill
-		\begin{subfigure}[t]{0.49\textwidth}
-			\centering
-			\includegraphics[width=\linewidth]{images/Extended_Plot_Implicit_ST.pdf}
-		\end{subfigure}
-		\caption{A full evolution of the droplet for times succeeding those measured in Figures \ref{fig:Figure3HPJS} and \ref{fig:Figure3HPJSSurfaceTension}, compared with internal benchmarks by James Sprittles (BIM, $\text{We} = 3$). The first figure contains data for non-dimensional times $\bar{t} \in [6, 40]$, whilst the second figure plots $\bar{t} \in [40, 181]$ To generate these results, the solver was upgraded to an implicit scheme, and simulation parameters $N_r = 2048$, were chosen.}
+		\includegraphics[width=0.7\textwidth]{images/Extended_Plot_Implicit_ST.pdf}
+		\caption{A full evolution of the droplet for times succeeding those measured in Figures \ref{fig:Figure3HPJS} and \ref{fig:Figure3HPJSSurfaceTension}, compared with internal benchmarks by James Sprittles (BIM, $\text{We} = 3$). The figure contains data for non-dimensional times $\bar{t} \in [40, 181]$ To generate these results, the solver was upgraded to an implicit scheme, and simulation parameters $N_r = 2048$, were chosen. TODO: RUN AGAIN WITH EXACT SOLVER!!}
 		\label{fig:JSFullEvolution}
 	\end{figure}
 	
-	Yap about capillary stuff yay.
+	Though the extended region above pushes the limits of the assumed parabolic interface shape, we do take comfort in the fact that capillary waves are present and appear in roughly the same radius region. In fact, one can contort the $t = 0 \ R/W$ curve to map onto the unit circle, for comparison with James Sprittles' full BIM solver. Applying the same transformation to the other curves (whilst tracking the mean descent via rigid descent), we obtain the results of Figure \ref{fig:JSFullEvolutionCircleMap}. The strong matching of these results with internal benchmarks confirm that weak parabolic assumptions capture much of the physics until roughly $\bar{t} = 80$, after which capillary deviations significantly undershoot the expected results. All curves eventually converge to the expected results in the far-field limit, as the interface becomes increasingly well-approximated by the unit circle.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.7\textwidth]{images/Extended_Plot_Implicit_ST_CircleMap.pdf}
+		\caption{A transformation of Figure \ref{fig:JSFullEvolution}, with parabolic interface mapped onto a descending rigid unit circle. TODO: RUN AGAIN WITH EXACT SOLVER!!}
+		\label{fig:JSFullEvolutionCircleMap}
+	\end{figure}
 
 
 

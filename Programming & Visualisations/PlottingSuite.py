@@ -390,7 +390,7 @@ def PlotIntermediate():
 
 
 
-def PlotOverturning():
+def PlotOverturning(MapOntoCircle = False):
     # Plots overturning capillary-wave model in outer drop coordinates (r/R, z/R, t after touchdown)
     # Note that this ONLY happens when we have surface tension effects!!
     print("Plotting Overturning Capillary Wave Motion...")
@@ -410,8 +410,16 @@ def PlotOverturning():
 
         # Finds closest datapoint in simulation and attempts to draw it.
         SimTimeIndex = np.abs(tSim - t).argmin()
-        ax1.plot(rPlot, hResults[SimTimeIndex], "-", color=col, lw=1.9, zorder=3) # Plots full results: symmetric plot.
-        ax2.plot(rSim, hSim[SimTimeIndex], "-", color=col, lw=1.9, zorder=3)
+        if MapOntoCircle:
+            # Map parabolic perturbation onto descending unit circle (theta = r)
+            m = (rSim >= 0.0) & (rSim <= np.pi)
+            eta = hSim[SimTimeIndex][m] - (0.5 * rSim[m]**2 - tSim[SimTimeIndex])
+            xPlot = (1.0 - eta) * np.sin(rSim[m])
+            yPlot = np.maximum((1.0 - tSim[SimTimeIndex]) - (1.0 - eta) * np.cos(rSim[m]), 0.0)
+        else:
+            xPlot = rSim; yPlot = hSim[SimTimeIndex]
+        ax1.plot(np.concatenate((-xPlot[::-1], xPlot)), np.concatenate((yPlot[::-1], yPlot)), "-", color=col, lw=1.9, zorder=3) # Plots full results: symmetric plot.
+        ax2.plot(xPlot, yPlot, "-", color=col, lw=1.9, zorder=3)
 
         L2z, Linfz = ComputeCurveErrors(rSim, hSim[SimTimeIndex], JSResults["r"], JSResults["z"], xMax=1.2, OnlyCalculateLowerBranch=True)
         js_norms.append((t, L2z, Linfz))
@@ -435,8 +443,11 @@ def PlotOverturning():
         handles=time_elements, title="t (R/W after touchdown)", loc="upper center",
         ncol=len(tPlotValues), frameon=False, handlelength=1.4, columnspacing=1.0, bbox_to_anchor=(0.5, 0.99),
     )
-    legend_elements = [Line2D([0], [0], color="black", lw=1.6, ls="-", label="Simulation"), Line2D([0], [0], color="black", lw=1.35, ls="--", label="James Sprittles")]
+    legend_elements = [
+        Line2D([0], [0], color="black", lw=1.6, ls="-", label=("Simulation (Mapped onto Rigid Circle)" if MapOntoCircle else "Simulation")),
+        Line2D([0], [0], color="black", lw=1.35, ls="--", label="James Sprittles"),
+    ]
     ax2.legend(handles=legend_elements, loc="upper left", frameon=True, fontsize=9)
     plt.rcParams["path.snap"] = False
-    fig.savefig(SavedPlots + "Extended_Plot.pdf", bbox_inches="tight")
+    fig.savefig(SavedPlots + "Extended_Plot" + ("_Circle.pdf" if MapOntoCircle else ".pdf"), bbox_inches="tight")
     plt.show()
