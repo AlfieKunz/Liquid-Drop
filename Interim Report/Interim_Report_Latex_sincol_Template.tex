@@ -13,7 +13,41 @@
 \titleformat{\section}{\bfseries\large\scshape\filcenter}{\thesection}{1em}{}
 \titleformat{\subsection}{\bfseries\normalsize\scshape\filcenter}{\thesubsection}{1em}{}
 
-% Following change makes the caption size footnotesize From: http://rorasa.wordpress.com/2010/01/13/instant-latex-command-for-small-figure-and-table-caption/  
+% Additional packages required for existing equations, tables, and TikZ figure
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, decorations.pathreplacing, calc}
+
+% --- TEMPORARY EDITORIAL/PROFESSOR NOTES (REMOVE BEFORE FINAL SUBMISSION) ---
+\usepackage{xcolor}
+\newif\ifshownotes
+\shownotestrue % Change to \shownotesfalse to preview clean text (authorfill remains visible)
+
+\newcommand{\spagnote}[1]{%
+	\ifshownotes\textsuperscript{\textcolor{gray}{\scriptsize\,[#1]}}\fi
+}
+\newcommand{\flownote}[1]{%
+	\ifshownotes\textcolor{violet}{\footnotesize\,[FLOW: #1]}\fi
+}
+\newcommand{\profnote}[1]{%
+	\ifshownotes
+	\par\medskip\noindent
+	\begingroup\setstretch{1.15}\footnotesize\color{blue!75!black}%
+	\textbf{[PROFESSOR NOTE]:} #1%
+	\endgroup\par\medskip
+	\fi
+}
+\newcommand{\authorfill}[2]{%
+	\par\medskip\noindent
+	\begingroup\setstretch{1.15}\small\color{orange!65!black}%
+	\hrule height 0.8pt \vspace{3pt}
+	\textbf{[TO COMPLETE BY AUTHOR --- #1]:} #2
+	\vspace{3pt}\hrule height 0.8pt
+	\endgroup\par\medskip
+}
+% -----------------------------------------------------------------------------
 
 \renewcommand{\abstractname}{}    % clear the title
 \newcommand{\captionfonts}{\footnotesize}
@@ -22,140 +56,897 @@
 
 \makeatletter
 \long\def\@makecaption#1#2{
-  \vskip\abovecaptionskip
-  \sbox\@tempboxa{{\captionfonts #1: #2}}%
-  \ifdim \wd\@tempboxa >\hsize
-    {\captionfonts #1: #2\par}
-  \else
-    \hbox to\hsize{\hfil\box\@tempboxa\hfil}%
-  \fi
-  \vskip\belowcaptionskip}
+	\vskip\abovecaptionskip
+	\sbox\@tempboxa{{\captionfonts #1: #2}}%
+	\ifdim \wd\@tempboxa >\hsize
+	{\captionfonts #1: #2\par}
+	\else
+	\hbox to\hsize{\hfil\box\@tempboxa\hfil}%
+	\fi
+	\vskip\belowcaptionskip}
 
 \renewcommand\p@subsection{\thesection}
-    
+
 \makeatother
 
 
 \begin{document}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\title{Your Project Title – Interim Report}
-
-\author{Your Name Here \\
-        \small
-        Department of Physics, University of Warwick,
-        Coventry CV4 7AL, United Kingdom}
-\date{}
-
-
-\maketitle
-
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{About this Document}
-This file provides the basic  \LaTeX\ template for the final year physics project interim report required for PX402 and PX319 at the University of Warwick. Please feel free to extend the functionality of this template by adding additional packages and settings. However, any definitions regarding the size, font size, margin sizes, etc. should not be changed. A single column format version is available on the Moodle. The overall length limit is 10 pages, but the reference list can spill over.  It is recommended that you aim for 9 pages plus references. Everything you want to write should appear either in the main text or figure captions and footnotes as shown at the bottom of this page are not permitted \footnote{Footnotes are not permitted}.
-
-In the following sections I will try give some of the basics of \LaTeX\ that you are likely to use during writing your report. Whenever I refer to something or you find something you want to use, simply refer to that place in the .tex file. However, there is also a wealth of good resources on the web that can also be used so please feel free to refer to them instead.
-
-This .tex file expects to import the sample graphics file pngexample.png (three times). You will have a few errors when compiling it unless you put a picture with this filename in the same directory as this .tex file. 
-
-There are thousands of \LaTeX\ help pages online, and simply typing your query into a search engine will 99\% of the time give you the answer you are looking for. 
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Introduction}
-The introduction is where you will discuss the overall aims and objectives of your investigation as well giving a general picture of why it is important. You will most likely have to link it back to previously published literature. For example to a single reference~\cite{Paper_1} or multiple to multiple papers like~\cite{Paper_1, Paper_2, Paper_3}. Please note you will have to compile the document twice before the citations appear. The references should be to literature journals or published books. References from websites should only be used sparingly and if possible the information from websites should be traced back to the original source. The reference section and the Statement on the use of AI tools are the only sections which can spill over the 10 page limit\cite{Paper_4}.
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Theory}
-The theory section is where you discuss the underlying physics of your project. If you are doing an experimental project, this might include the theory of the experimental technique or data analysis methods you are using, while for a theoretical technique it could be the theoretical approach you are using and developing. For computational, it will ideally be the underlying theory relating to the physics problem for which your program is being written. Regardless of type of project, there is a good chance your theory section will contain equations. For short equation you can include them in the actual text $\mathbf{F} = m\mathbf{a}$ or if they are larger or more important you might want to give the more space:
-
-\begin{equation}
-F(T) = U(T) - T \int\limits_0^\infty d \bar{T} \, \frac{U(\bar{T}) - U(0)}{\bar{T}^2}
-\label{equation1}
-\end{equation}
-
-There could be instances that require you to have multiple equations:
-
-\begin{eqnarray}
-x_1 &=& A y_1 + B y_2 + C y_3    \,, \\
-x_2 &=& D y_1 + E y_2 + G y_3    \,, \\ 
-x_2 &=& H y_1 + I y_2 + J y_3    \nonumber\\
-    &~& + K y_4 + L y_5 + M y_6  \,. 
-\label{eq: eq_2}
-\end{eqnarray}
-
-You might also have to refer to equations like so Eq. \eqref{eq: eq_2}. Please note that while symbols for variables and constants should appear italicized in the main text, units should not be in italics (i.e. not between the inline-math environment for \LaTeX\ \$...\$). For instance the surface temperature of the sun is $T = 5700$~K
-
-\begin{figure}[t!]
-\centering
-\includegraphics[width=77mm]{pngexample.png}
-\vspace{-2mm}
-\caption{Above is an example figure.  This text here is known as the figure caption: If you are reproducing a figure from the literature do not just copy the caption text. You need to write your own caption and correctly reference the source of the original figure.}
-\label{fig: fig_1}
-\end{figure}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Work Done in Term 1}
-The results section is where you'll make a summary of your work done during Term 1. \textbf{It should occupy no more than two pages.}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\begin{figure*}[h!]
-\centering
-\includegraphics[width=77mm]{pngexample.png} \hspace{3mm}
-\includegraphics[width=77mm]{pngexample.png}
-\vspace{-2mm}
-\caption{\small This is just an example for a wide figure. If you want to use *.jpg or *.pdf files for your figures, you need to compile with ``pdflatex''.}
-\label{fig: fig_2}
-\end{figure*}
-
-\subsection{Figures}
-Figures should preferably occur at the top or the bottom of the page (although this is not mandatory). Such position can be achieved by using the commands \textbackslash begin\{figure\}[t or b] (See the code for an example).  
-
-\LaTeX\ can sometimes create spaces between the figure and the caption. This can be compensated for by using \textbackslash vspace\{\} command. You might also have to refer to the figures i.e Fig. \ref{fig: fig_1}.
-
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{More on Figures}
-You may at some point have to have a large figure that spans both columns. This can be achieved by using the same environment as before but with an added asterisk (\textbackslash begin\{figure*\}). You may also use this environment to combine two related figures (see code for example).
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Final Note on Figures}
-This template uses the twocolumn environment, you can also use the multicol environment. If you opt for this please be aware that placing figures into a single column becomes a pain. This is because floats are incompatible with the multicols environment. There are a few ways around this, but I would personally suggest sticking with the twocolumn environment.
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Tables}
-\label{table}
-It may be necessary to put your results in a table, this is easily done using \LaTeX\ . An example of which is seen in Table \ref{tab: tab_1}.
-
-\begin{table}[h]
-\centering
-\begin{tabular}{ c c c }
-\hline 
- & $\mathbf{H} \parallel c$ & $\mathbf{H} \perp c$ \\ 
-\hline 
-$T_{\mathrm{N1}}$ (K) & 5.70(5) &  6.00(5) \\ 
-$T_{\mathrm{N2}}$ (K) & 7.0(2) & 7.20(1) \\  
-$\theta_{\mathrm{CW}}$ (K) & -13.7(4) & -24.5(1) \\  
-$\mu_{\mathrm{eff}}$ ($\mu_{\mathrm{B}}$/Nd ion) & 10.60(2) & 10.32(4)  \\ 
-\hline 
-\end{tabular}
-\caption{An example table}
-\label{tab: tab_1}
-\end{table} 
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Plan for Term 2}
-The plan of work to be done in Term 2 \textbf{should occupy no more than one page.} You should provide realistic estimated time scales for what you will do. 
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Statement on use of AI tools}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\bibliographystyle{plain}
-\bibliography{LaTex_References}
-
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\title{Why do liquid drops bounce? Modelling the hidden physics of droplet collisions -- Interim Report}
+	
+	\author{Alfie Kunz \\
+		\small
+		Department of Physics, University of Warwick,
+		Coventry CV4 7AL, United Kingdom}
+	\date{}
+	
+	\maketitle
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\section{Introduction}
+	
+	\authorfill{General Context (``Bigger Picture'') and Project Aims \& Objectives}{
+		Your lab book dives straight into the modelling assumptions, so this opening is currently missing. For a Warwick interim report pitched at a \emph{general physicist}:
+		\begin{itemize}
+			\item Open with 1--2 paragraphs explaining \emph{why} droplet impact, bouncing, splashing, and coalescence matter in nature and technology (e.g., cloud droplet collisions---which you briefly mentioned in your notes---raindrop impact, inkjet printing, sprays, and coating).
+			\item Clearly state the \textbf{overall aims and objectives} of your project: developing a fast, validated reduced-order axisymmetric numerical model coupling thin-film air lubrication to an inviscid droplet boundary integral method; recreating and verifying against Hicks \& Purvis (2010) and Prof.\ James Sprittles' full-droplet BIM benchmark; verifying the $\mathrm{St}^{-1/3}$ air-cushion scaling; and extending the model to surface tension, capillary waves, and eventually microscale film rupture (van der Waals attraction and Knudsen gas-kinetic slip).
+			\item End with a brief 2-sentence roadmap of the report.
+		\end{itemize}
+	}
+	
+	\subsection{Problem Overview}
+	
+	Bounces are modelled specifically via the thin air film that coats the drop -- lubrication theory. The drop bounces on its\spagnote{SPAG: it's $\to$ its} \textit{own air cushion}. Collisions with solids don't happen unless the solid is nano-smooth -- small ridges puncture the\spagnote{SPAG: added missing `the'} air film and reach\spagnote{SPAG: reaches $\to$ reach} the liquid, sticking to it. Hence, drop-drop collisions (or symmetric to halve computation?).
+	
+	\profnote{Polish the informal contraction (`don't` $\to$ `do not`) and replace the note-to-self parenthetical `(or symmetric to halve computation?)` with a clear statement of why drop--drop collisions avoid surface-roughness rupture and why symmetry reduces a head-on identical-drop collision to a half-gap problem.}
+	
+	The closer the drop gets to the barrier (and the thinner the air film gets), the more pressure forms. With no attractive forces, this pressure builds up until it repels the drop. At this initial phase, we are attempting to recreate figure 3a from Hicks and Purvis\spagnote{SPAG: Pervis $\to$ Purvis}~\cite{HicksPurvis2010}.
+	
+	The drop is able to reach the barrier for two reasons: at small scales, they\spagnote{SPAG: the $\to$ they} attract each other through van der Waals forces, and if the film height drops below the mean free path of gas molecules, pressure decreases, causing the gas molecules to slip along the boundary (Knudsen Gas-Kinetic Slip). If this happens, the\spagnote{SPAG: removed duplicate `the'} film ruptures and the drops merge.
+	
+	\profnote{Follow-up on your own lab-book reminder (`1/r` interaction distance from your summer reading): for two parallel planar interfaces separated by $h$, the attractive van der Waals disjoining pressure scales as $p_{\mathrm{vdW}} = -A/(6\pi h^3)$ (where $A$ is the Hamaker constant), derived by integrating pairwise $r^{-6}$ molecular interactions across two half-spaces.}
+	
+	\subsection{Previous Work and Stokes-Number Scaling}
+	
+	\authorfill{Stokes-Number Scaling Literature Review (Convert Your Checklist into Your Own Prose)}{
+		In your lab book, Section 2.1.1 is currently written as an imperative outline rather than report prose. Rewrite these four points in your own words (and check how much of the scaling derivation you vs.\ Jiya Dhoot plan to cover in the Final Report). Your exact lab-book outline is preserved below for reference:
+		\begin{enumerate}
+			\item Derive the balance \& scaling: State the viscous--inviscid balance between lubrication pressure $P_g \sim \mu_g V L^2 / H^3$ and unsteady liquid inertia $P_l \sim \rho_l V^2 L / H$ with parabolic geometry $L \sim \sqrt{RH}$, yielding $H/R \sim \mathrm{St}^{-2/3}$ and the characteristic dimple horizontal extent $L/R \sim \mathrm{St}^{-1/3}$~\cite{SmithLiWu2003, MandreManiBrenner2009, BouwhuisEtAl2012}. (Note: change $V \to U$ for consistency with the rest of your report.)
+			\item State the 3D quantitative prefactor: Note that the axisymmetric 3D analysis yields the exact same scaling exponents~\cite{HicksPurvis2010}, predicting a contact-ring/dimple radius $L_o \approx 6.03\,R\,\mathrm{St}^{-1/3}$ and entrapped volume $V_b \approx 94.48\,R^3\,\mathrm{St}^{-4/3}$~\cite{HicksPurvis2010, JosserandThoroddsen2016}, with experimental confirmation via interferometry~\cite{BouwhuisEtAl2012, JosserandThoroddsen2016}.
+			\item Connect drop--wall impacts to droplet--droplet collisions: Note that replacing the rigid wall with a second deformable liquid interface preserves the exact same $\mathrm{St}^{-1/3}$ and $\mathrm{St}^{-2/3}$ scaling structure, modifying only the numerical prefactors due to the symmetry condition / dual interfacial compliance~\cite{SmithLiWu2003, JosserandThoroddsen2016, HicksPurvis2011}.
+			\item Delimit the regime of validity: State the four boundaries around your $\mathrm{St}^{-1/3}$ scaling:
+			\begin{itemize}
+				\item Inviscid liquid \& negligible gas inertia: $\mu_l/\mu_g \ll \mathrm{St} \ll (\rho_l/\rho_g)^3$~\cite{SmithLiWu2003, HicksPurvis2010}.
+				\item Low-speed capillary cutoff: $\mathrm{St} \gg \mathrm{Ca}^{-3/4}$ so inertia dominates surface tension~\cite{BouwhuisEtAl2012}. (Define the capillary number $\mathrm{Ca}$ for a general physicist!)
+				\item High-speed gas compressibility: $\epsilon = P_0/(\rho_l U^2 \mathrm{St}^{1/3}) \gtrsim O(1)$ for $H$ to stay incompressible~\cite{MandreManiBrenner2009}, while remarkably the horizontal dimple radius $L_o \propto R\,\mathrm{St}^{-1/3}$ remains insensitive to compressibility well into the compressible regime~\cite{JosserandThoroddsen2016}.
+			\end{itemize}
+		\end{enumerate}
+	}
+	
+	Smith et al.'s (2003) and Hicks \& Purvis's (2010)~\cite{SmithLiWu2003, HicksPurvis2010} demonstrated a critical Reynolds number upper bound of $\text{Re} \approx 10^7$ for air-lubrication cushioning (where the gas is assumed to be sufficiently rigid and inviscid). Considering a water droplet of radius $0.5\text{ mm}$\spagnote{SPAG: roman units per template} and impact speed $1\text{ m s}^{-1}$\spagnote{SPAG: roman units per template} with an air-like cushion, this corresponds to a Reynolds number of $\approx 1,000$ and Stokes number of $\approx 28,000$: well below the theoretical limit, and well-keeping with $\rho_g / \rho_l \ll \text{St}^{-1/3}$~\cite{SmithLiWu2003, HicksPurvis2010}.
+	
+	\profnote{Three quick fixes for you to edit here: (1) grammar---`Smith et al.\ (2003) and Hicks \& Purvis (2010) demonstrated` (drop the `'s`) and `in keeping with`; (2) \textbf{physics check}---inside the brackets you wrote `(where the gas is assumed to be sufficiently rigid and inviscid)`, whereas in this lubrication regime the \emph{liquid} is inviscid and the \emph{gas} is \emph{viscous} (and incompressible); (3) define $\mathrm{Re} = \rho_l U R / \mu_l$ and $\mathrm{St} = \rho_l R U / \mu_g$ on first appearance for a general physicist.}
+	
+	Some paper I talk about in the figures says that the $\text{St}^{-1/3}$ scaling is a drop-drop collision: we preserve much of the physics. The only difference here is replacing the no-slip condition at $z = 0$ with a symmetry plane, where $\frac{\partial u_g}{\partial z} = 0$ -- same physics and effects, but with viscous resistance in the half-gap (coefficient to $\text{St}$ in equation~\eqref{LubricationND}) reducing by a factor of 4.
+	
+	\profnote{Replace `Some paper I talk about in the figures` with the exact citations (`Smith, Li \& Wu (2003), \S 2.2`~\cite{SmithLiWu2003} and `Hicks \& Purvis (2011)`~\cite{HicksPurvis2011}). Your factor-of-4 remark is physically spot-on (a symmetry plane $\partial_z u_g|_{z=0}=0$ replaces the Poiseuille factor $1/12$ with $1/3$).}
+	
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\section{Theory}
+	
+	\subsection{Physical Picture, Key Assumptions and Thin-Film Lubrication}
+	
+	Weber number $\text{We} = \frac{\rho R U^2}{\gamma}$, ratio of inertia (wants to deform) to surface tension (wants no deform) determines behaviour -- middle ground only for bouncing.
+	
+	We are modelling the shape of the drop's surface (from an initially parabolic shape). As the pressure increases as the drop descends, the drop is forced to flatten out over the surface (entropy -- wants the pressure everywhere to be equal, but the surface is smooth). At the middle, where we have a large pressure spike, this `pushing' forms a dimple! (imagine punching a balloon -- the vast amount of the force is at the centre where the fist is, so this forces everything into a flat shape but pushes the inside more and deforms it! The difference here is that the pressure acts on the entire surface, but more so at the centre). The droplet's fate is determined by this film: whether it bounces cleanly or ruptures the film.
+	
+	\profnote{Important physics and style edits for you here: (1) \textbf{Remove `entropy`}---droplet flattening and dimple formation are purely mechanical/hydrodynamic (inviscid liquid decelerating down pressure gradients via $\partial_t \underline{u} = -\nabla p$, which is reversible and isentropic), not entropic; (2) harmonise the surface-tension symbol ($\gamma$ here vs.\ $\sigma$ in Section II.F) and define $\rho$, $R$, $U$; (3) tone down the informal lab-book phrasing (`wants to deform`, exclamation marks, balloon parenthetical) for formal report prose; (4) regarding your lab-book question on $h_{\mathrm{neck}}$, the `neck` simply refers to the thin circular rim bounding the central dimple where the film thickness reaches its minimum $h_{\min}$.}
+	
+	We don't really care about the droplet itself -- it is high Reynolds number compared to the air film, much denser, and deforms not easily (surface tension acts perpendicular to the surface normal, and takes lots of energy to shape). Combined with the fact that we initially model the drop's surface as a weak parabola (no 1st order terms), this means that we approximate the water's surface as locally smooth, and thus we can approximate the height of the film, $h(x)$ via linear functions. Similarly, at the simulation's middle (drop is closest to surface -- pressure is largest -- most of the maths and scaling happens here), we can assume that the drop's surface is locally flat (Plane-Poiseuille). Further assumptions on the liquid: inviscid and potential (Bernoulli, and $\nabla ^2p = 0$ -- Laplace Equation, Green's function, etc.).
+	
+	\profnote{Three items to tighten here: (1) Surface tension acts \emph{tangentially} along an interface, generating a \emph{normal} Laplace pressure jump proportional to curvature; (2) weave in your own lab-book note citing Mani, Mandre \& Brenner~\cite{ManiMandreBrenner2010} justifying the four key simplifications for a millimetre water drop at $U \sim 1\text{ m s}^{-1}$: slender gas film, negligible liquid viscosity ($\mathrm{Re} = \rho_l R U / \mu_l \sim 1000$), negligible surface tension initially ($\mathrm{We} = \rho_l R U^2 / \sigma \sim 100$---note the $R$ missing in your original todo), and negligible nonlinear liquid inertia; (3) harmonise $h(x)$ to $h(r,t)$ for consistency with cylindrical coordinates below.}
+	
+	On the other side, the gas is viscous-dominated rather than inertia dominated, and the height is much smaller than the $x$ extent. Hence, we assume that the pressure does not change in $y$ (Plane-Poiseuille), and that we can use the Lubrication equations. Assume the gas is a continuous fluid.
+	
+	I think we're using the fact that, above a critical Reynolds Number (Smith et al.\ (2003)~\cite{SmithLiWu2003} showed this is $\sim 10^7$), the interaction between air and liquid is purely inviscid. I think this means that the air cushion doesn't form? But it could also mean that the cushioning effect does not occur until the air layer is sufficiently thin? Ahhh, assume we are slow enough such that the pressure build-up isn't felt until late?
+	
+	Hicks \& Purvis\spagnote{SPAG: HP $\to$ Hicks \& Purvis}~\cite{HicksPurvis2010} show\spagnote{SPAG: shows $\to$ show} that the Froude number is large, and therefore we neglect gravity. Heat transfer in the gas, mass diffusion from the gas into the liquid (we assume in our calculations that the gas layer cannot be absorbed into the liquid)~\cite{ManiMandreBrenner2010}. Also, assume the gas is incompressible?? This seems a bit weird... see equation 2.3 in Hicks \& Purvis\spagnote{SPAG: HP $\to$ Hicks \& Purvis}~\cite{HicksPurvis2010}.
+	
+	\profnote{Replace the questioning lab-book paragraphs above with a crisp explanation for a general physicist using these two physical facts:
+		\begin{itemize}
+			\item \textbf{Why air acts viscously here:} Because the film is extraordinarily slender ($H \ll L$), vertical shear $\mu_g \partial_{zz} u_r \sim \mu_g u_{g,r}/H^2$ dominates gas inertia $\rho_g u_{g,r} \partial_r u_{g,r} \sim \rho_g u_{g,r}^2/L$ whenever the \emph{reduced} gas Reynolds number $\mathrm{Re}_g^* = (\rho_g u_{g,r} H / \mu_g)(H/L) \sim (\rho_g/\rho_l)\mathrm{St}^{1/3} \ll 1$. Gas inertia only becomes comparable when $\mathrm{St} \sim (\rho_l/\rho_g)^3$ ($\mathrm{Re}_l \sim 10^7$), resolving your uncertainty above!
+			\item \textbf{Incompressibility \& Froude number:} Fold in your own lab-book notes here: gravity is negligible because the Froude number $\mathrm{Fr} = U^2/(gR) \gg 1$ (note spelling: `Froude`, not `Freud`), and gas compressibility is negligible when $\epsilon = \frac{P_a}{\rho_l U^2}\sqrt[3]{\frac{\mu_g}{\rho_l U R}} \gg 1$~\cite{MandreManiBrenner2009} (noting the $\rho_l U^2$ denominator missing from your original pink note). You can also include your own observation citing Thoroddsen et al.~\cite{ThoroddsenEtAl2005} and van Dam \& Le Clerc~\cite{vanDamLeClerc2004} that impact speeds above $\sim 1\text{ m s}^{-1}$ can approach compressibility, whereas cloud-droplet collisions are slower, and compressibility could be added via a barotropic continuity equation.
+		\end{itemize}
+	}
+	
+	\flownote{Moved your Plane-Poiseuille recap and high-level `Techniques' overview here so a general physicist has the physical intuition before the cylindrical derivation.}
+	
+	The Plane-Poiseuille flow is the flow between two stationary plates of separation $h \sim \hat{\underline{z}}$.
+	\begin{itemize}
+		\item By the profile, we write $\underline{u} = u(y)\underline{\hat{x}}$. Via 1D nature, conservation of momentum\spagnote{SPAG: stripped lab-book neon text colours in this list} gives \underline{no inertial terms}, and:
+		\begin{itemize}
+			\item $x$: $0 = -\frac{\partial p}{\partial x} + \mu \frac{\partial ^2u}{\partial y^2}$ \textit{(friction moves from boundary into the fluid)}, \quad $y$: $0 = -\frac{\partial p}{\partial y}$.
+		\end{itemize}
+		\item As $p(x)$, $u(y)$, we just integrate to get $u(y) = \left( \frac{1}{2\mu} \frac{d p}{d x} \right) y^2 + Ay + B$.
+		\item Using $u(y = \pm h/2) = 0$ (\underline{no-slip}, viscous), we get the \textbf{parabola} $\underline{u(y) = \frac{1}{2\mu} \frac{d p}{d x}\left( y^2 - \frac{h^2}{4} \right)}$.
+	\end{itemize}
+	
+	\textbf{Lubrication Theory}: used as film radius $r \gg h$ height -- very weak parabola. Hence, a fine assumption in this simple case is that the Poiseuille profile holds: $x,x^2 \to 0$ in the gas film, and we get a strip.
+	
+	\profnote{In the recap above, notice that coordinates switch between $z$ (in $h \sim \hat{z}$) and $y$ (in $u(y)$), before becoming $(r, z)$ in the next subsection. When trimming to 10 pages, this recap is a strong candidate to tighten into 3--4 sentences directly in $(r,z)$ coordinates.}
+	
+	The problem is basically trying to figure out the complex boundary conditions, given by the height of the drop's surface $h(x,t)$. We need the pressure at these points, as well as enforcing no-slip on the film. Matching these for both fluids gives a coupled 1D system. In the drop, we are wanting to solve $\nabla ^2p = 0$, which means that the problem is determined purely by boundary conditions (i.e.\spagnote{SPAG: ie $\to$ i.e.} underbelly shape). We call these functions ($p$) \textbf{harmonic} -- gradients blend smoothly towards the centre. In the film, we are wanting to\spagnote{SPAG: so $\to$ to} solve the lubrication equation, also known as Reynolds Equation. Via the smoothness\spagnote{SPAG: smooth-ness $\to$ smoothness} of the drop's surface, and the fact that $h \ll R$, we can approximate $h$ via linear functions at each point.
+	
+	
+	\subsection{Non-Dimensionalisation and Boundary Conditions}
+	
+	\flownote{Copied your dimensional Navier--Stokes equations verbatim from your Reference Sheet so that \eqref{NavierStokes} below is defined and a general physicist sees the starting point.}
+	\begin{subequations}
+		\label{NavierStokes}
+		\begin{align}
+			\nabla \cdot \underline{u} &= 0,\\
+			\rho\left( \frac{\partial \underline{u}}{\partial t} + (\underline{u}\cdot \nabla) \underline{u} \right) &= \mu\nabla ^2 \underline{u} - \nabla p + \rho \underline{g}.
+		\end{align}
+	\end{subequations}
+	
+	Using the scalings $p = \tilde{p} \times \rho_\text{liquid} U^2$ and $t = \tilde{t} \times R/U$, where $R$ is the radius of the drop and $U$ is the initial downward speed, we non-dimensionalise~\eqref{NavierStokes} and migrate to cylindrical coordinates to get~\cite{MeseguerTrefethen2003}:
+	\begin{subequations}\label{NavierStokesND}
+		\begin{align}
+			\frac{1}{r} \frac{\partial (r u_r)}{\partial r} + \frac{1}{r} \frac{\partial u_\theta}{\partial \theta} + \frac{\partial u_z}{\partial z} &= 0, \label{NavierStokesND:continuity} \\
+			\frac{\partial u_r}{\partial t} + (\underline{u} \cdot \nabla) u_r - \frac{u_\theta^2}{r} &= -\frac{\partial p}{\partial r} + \frac{1}{\text{Re}} \left( \nabla^2 u_r - \frac{u_r}{r^2} - \frac{2}{r^2} \frac{\partial u_\theta}{\partial \theta} \right), \label{NavierStokesND:r} \\
+			\frac{\partial u_\theta}{\partial t} + (\underline{u} \cdot \nabla) u_\theta + \frac{u_r u_\theta}{r} &= -\frac{1}{r} \frac{\partial p}{\partial \theta} + \frac{1}{\text{Re}} \left( \nabla^2 u_\theta - \frac{u_\theta}{r^2} + \frac{2}{r^2} \frac{\partial u_r}{\partial \theta} \right), \label{NavierStokesND:theta} \\
+			\frac{\partial u_z}{\partial t} + (\underline{u} \cdot \nabla) u_z &= -\frac{\partial p}{\partial z} + \frac{1}{\text{Re}} \nabla^2 u_z. \label{NavierStokesND:z}
+		\end{align}
+	\end{subequations}
+	
+	\profnote{Two checks on~\eqref{NavierStokesND}: (1) State explicitly that lengths are scaled by $R$, velocities by $U$, gravity is dropped (high Froude number), tildes are dropped for readability, and $\mathrm{Re} = \rho U R / \mu$; (2) `\cite{MeseguerTrefethen2003}` is a paper on linearized pipe flow---replace it with a standard fluid mechanics textbook such as Batchelor~\cite{Batchelor1967} or Landau \& Lifshitz~\cite{LandauLifshitz1987} (both are included in your `.bib` file).}
+	
+	Now we have non-dimensionalised\spagnote{SPAG: non-dimensionalisd $\to$ non-dimensionalised}, we turn to the symmetries that allow for a simpler argument. The whole problem is axisymmetric in the $z$ axis, hence we can perform the maths on the 2D version of the problem, then convert to a 3D problem by integrating the solution over $\theta$. Hence, it is natural to use polar coordinates $(r,z)$ for this: if we used $(x,y)$, the geometry would represent an\spagnote{SPAG: a $\to$ an} infinitely long cylinder, rather than a circular drop~\cite{MandreManiBrenner2009}. Again, we can consider normal impact as even oblique impacts are normal to leading order!
+	
+	As for boundary conditions, impermeability and no-slip at the solid says
+	\begin{equation}
+		\label{BCNoSlip}
+		\underline{u}_g(r,0) = (0,0).
+	\end{equation}	
+	
+	Applying this for the moving boundary at the interface gives the kinematic equation for impermeability: fluid particles on the boundary remain on the boundary~\cite{Lamb1932, BreslinAndersen1994}. Defining the level set of the boundary $F(r,z,t) := z - h(r,t) = 0$, enforcing that the material derivative $\frac{DF}{Dt} = \left( \frac{\partial} {\partial t} + \underline{u}\cdot \nabla  \right)F = 0$ evaluates directly to~\cite{OronDavisBankoff1997}
+	\begin{equation}
+		\label{BCKinetic}
+		u_z(r,h) = \frac{\partial h}{\partial t} + u_r(r,h) \frac{\partial h}{\partial r}.
+	\end{equation}
+	This holds for both $u_\text{gas}$ and $u_\text{liquid}$,\spagnote{SPAG: period $\to$ comma to join following clause} and similarly no slip at the boundary. Also, from the lack of surface tension we get the normal stress condition $p_\text{gas} = p_\text{liquid}$ at the interface~\cite{HicksPurvis2010}, using Bernoulli (potential flow, so we use~\eqref{Bernoulli2}).
+	
+	\flownote{Included your unsteady potential Bernoulli equation verbatim from your Reference Sheet so \eqref{Bernoulli2} compiles cleanly.}
+	\begin{equation}
+		\label{Bernoulli2}
+		\hat{B}(t) = \rho \frac{\partial \phi}{\partial t} + \frac{\rho}{2} |u(x,t)|^2 + p + \rho gz.
+	\end{equation}
+	
+	Crucially, as the liquid is in the high Reynolds number regime (i.e.\spagnote{SPAG: ie $\to$ i.e.} the velocity $\underline{u} = \nabla \phi$, for some potential $\phi$), we cannot enforce no slip for the liquid at the interface... BUT WHAT ABOUT THE GAS!?!? We have the kinematic equation, but doesn't this mean that the tangential velocity of the gas moves the same as the tangential velocity of the gas? And therefore, no slip? But the boundary is controlled by the gas, so no?? Maybe we do get slip? Talk about boundary layer effect in the report? (as it is a liquid-liquid interface vs a liquid-solid interface? Is it just the difference in viscosity, or the absolute magnitude of the liquid viscosity).
+	
+	And the boundary conditions $\underline{u}(r,0) = (0,0)$, $u_z(r,h) = \frac{dh}{dt} + u_r \frac{dh}{dr}$, $\underline{u}(r,z) = \underline{u}_\text{liquid}$, $p = p_\text{liquid}$ at the interface.
+	
+	\profnote{\textbf{CRITICAL PHYSICS RESOLUTION (Tangential BC Contradiction):} Replace the exploratory paragraphs above carefully! In Section II.C below you enforce $u_{g,r}(r,h) = 0$ to obtain the Plane-Poiseuille factor $1/12$, which contradicts claiming no-slip does not apply. Here is why $u_{g,r}(r,h) = 0$ \emph{does} hold to leading order: by continuity in the thin gap ($H \sim \delta^2 R$, $L \sim \delta R$), the radially squeezing gas travels at $u_{g,r} \sim (L/H)U \sim U/\delta$, whereas liquid momentum ($\rho_l \partial_t u_{l,r} = -\partial_r p_l$) drives a liquid radial velocity of only $u_{l,r} \sim U$. Thus $u_{l,r}/u_{g,r} \sim \delta = \mathrm{St}^{-1/3} \ll 1$: relative to the fast-escaping air, the liquid interface is radially immobile to leading order! Also note that $p_g = p_l$ comes directly from the normal-stress balance $\mathbf{T}_g \cdot \hat{\underline{n}} = \mathbf{T}_l \cdot \hat{\underline{n}}$ (as you state in Section II.E), not from Bernoulli~\eqref{Bernoulli2}. Finally, clean up the redundant final summary line (and note $d/dt \to \partial/\partial t$).}
+	
+	
+	\subsection{Lubrication Equation Derivation}
+	
+	By the axisymmetric conditions, $\partial / \partial \theta = 0$ and $u_\theta = 0$~\cite{NowakowskiZajaczkowski2022}, and thus we get $\underline{u}(r,z)$. Hence, in the absence of external forces (including gravity), we get:
+	\begin{subequations}\label{NavierStokesAXI}
+		\begin{align}
+			\frac{1}{r} \frac{\partial (r u_r)}{\partial r} + \frac{\partial u_z}{\partial z} &= 0, \label{NavierStokesAXI:continuity} \\
+			\rho_g \left( \frac{\partial u_r}{\partial t} + u_r \frac{\partial u_r}{\partial r} + u_z \frac{\partial u_r}{\partial z} \right) &= -\frac{\partial p_g}{\partial r} + \mu_g \left[ \frac{\partial}{\partial r}\left( \frac{1}{r} \frac{\partial (r u_r)}{\partial r} \right) + \frac{\partial^2 u_r}{\partial z^2} \right], \label{NavierStokesAXI:r} \\
+			\rho_g \left( \frac{\partial u_z}{\partial t} + u_r \frac{\partial u_z}{\partial r} + u_z \frac{\partial u_z}{\partial z} \right) &= -\frac{\partial p_g}{\partial z} + \mu_g \left[ \frac{1}{r}\frac{\partial}{\partial r}\left( r \frac{\partial u_z}{\partial r} \right) + \frac{\partial^2 u_z}{\partial z^2} \right]. \label{NavierStokesAXI:z}
+		\end{align}
+	\end{subequations}
+	
+	Rescaling the momentum equations under the regime of $h / R \ll 1$ (i.e.\spagnote{SPAG: ie $\to$ i.e.} locally flat), we conclude that, to leading order~\cite{Schlichting1968, OronDavisBankoff1997}:
+	\begin{subequations}\label{BoundaryLayerScaling}
+		\begin{align}
+			\frac{\partial p_g}{\partial r} &= \mu_g \frac{\partial^2 u_r}{\partial z^2},\label{BLScaling} \\
+			\frac{\partial p_g}{\partial z} &= 0.
+		\end{align}
+	\end{subequations}
+	This directly concludes that $p_g$ is a function of $r$ and $t$ only! Using the boundary conditions of $\underline{u}(r,0) = \underline{u}(r,h(r,t)) = 0$, we can integrate~\eqref{BLScaling} to get the Plane Poiseuille velocity profile~\cite{OronDavisBankoff1997}:
+	\begin{equation}
+		u_r(r,z,t) = \frac{z(z-h(r,t))}{2\mu_g} \frac{\partial p_g(r,t)}{\partial r},
+	\end{equation}
+	with velocity flux,
+	\begin{equation}
+		\label{Flux}
+		Q(r,t) = \int^{h(r,t)}_0 u_r\, dz = -\frac{h^3}{12\mu_g} \frac{\partial p_g(r,t)}{\partial r}.
+	\end{equation}
+	To determine the evolution of the film thickness $h(r,t)$, we integrate the continuity equation~\eqref{NavierStokesAXI:continuity} inside the entire $z$ domain~\cite{OronDavisBankoff1997, Hamrock1994} to get,
+	\begin{equation}
+		\label{ContInt}
+		\int_0^{h(r,t)} \frac{1}{r} \frac{\partial (r u_r)}{\partial r}\, dz + \int_0^{h(r,t)} \frac{\partial u_z}{\partial z} \, dz = 0.
+	\end{equation}
+	Recalling Leibniz Integration Rule, and applying~\eqref{BCKinetic}~\cite{Hamrock1994}, the first term in~\eqref{ContInt} evaluates to
+	\begin{equation}
+		\label{ContInt1}
+		\frac{1}{r} \frac{\partial}{\partial r}\left( r \int_0^h u_r\, dz \right) - u_r(r,h)\frac{\partial h}{\partial r} \ =\ \frac{1}{r} \frac{\partial (r Q)}{\partial r} - \left( u_z(r,h) - \frac{\partial h}{\partial t} \right),
+	\end{equation}
+	whilst the Fundamental Theorem of Calculus and boundary condition~\eqref{BCNoSlip} can be used to evaluate the second term in~\eqref{ContInt} as merely $u_z(r,h)$. Combining this with~\eqref{ContInt1} in continuity equation~\eqref{ContInt}, whilst subbing in~\eqref{Flux} for $Q$, we retrieve the axisymmetric Reynolds lubrication equation~\cite{IlssarBucherFlashner2017, GabaiEtAl2017}:
+	\begin{equation}
+		\frac{\partial h(r,t)}{\partial t} = \frac{1}{r}\frac{\partial }{\partial r}\left( \frac{rh^3}{12\mu_g} \frac{\partial p_g(r,t)}{\partial r} \right).
+	\end{equation}
+	Scaling radial lengths by the drop radius $R$, film thickness by $H$, time by $R/U$, and pressures by the liquid inertial scale $\rho_l U^2$, this can be expressed in non-dimensional form as:
+	\begin{equation}\label{LubricationND}
+		\frac{\partial h(r,t)}{\partial t} = \frac{\text{St}}{12} \frac{1}{r}\frac{\partial q(r,t)}{\partial r} := \frac{\text{St}}{12} \frac{1}{r}\frac{\partial }{\partial r}\left(  rh^3 \frac{\partial p_g(r,t)}{\partial r} \right),
+	\end{equation}
+	where $\text{St} = \frac{\rho_l R U}{\mu_g}$ is the Stokes number, and $q$ is the effective radial flux through the gas.
+	
+	\profnote{Three checks for you on Section II.C: (1) \textbf{Non-dimensionalisation slip}---above~\eqref{LubricationND}, scaling film thickness by $H \neq R$ would leave a factor of $(H/R)^2$ on the right-hand side; to obtain~\eqref{LubricationND} (the outer non-dimensional form prior to $\delta$ rescaling), film thickness $h$ must also be scaled by $R$! (2) Watch the informal phrasing (`subbing in`, exclamation mark after `only!`). (3) Citation quality---Warwick requires published books/journals (so I mapped your lecture-note reminder onto Oron et al.~\cite{OronDavisBankoff1997} and Hamrock~\cite{Hamrock1994}); consider also swapping the specialised acoustic-levitation citations~\cite{IlssarBucherFlashner2017, GabaiEtAl2017} and nonswirl PDE paper~\cite{NowakowskiZajaczkowski2022} for standard fluid-mechanics references such as Batchelor~\cite{Batchelor1967}, Hamrock~\cite{Hamrock1994}, or Hicks \& Purvis~\cite{HicksPurvis2010}.}
+	
+	
+	\subsection{Droplet Equations and Boundary Integral Formulation}
+	
+	We must reset our assumptions of a thin film, and model $p_l(r,z)$ specifically as the liquid pressure evaluated at time $t$. We introduce the characteristic pressure length $\ell$ (the horizontal length that pressure makes a leading order contribution to the deformation of the drop), or rather the ratio $\delta := \ell/R$. Rescaling with this ($L \to \delta L$, $t \to \delta^2t$, $h \to \delta^2h$, $U \to U$ (and thus other components of drop velocity! Don't really care about oblique impacts unless they are VERY oblique -- solutions match to leading order), $p \to p/\delta$), to leading-order as $z \to 0$ we lose the advective terms of\spagnote{SPAG: fo $\to$ of} the material derivative $\frac{D}{Dt}$~\cite{HicksPurvis2010, SmithLiWu2003}. This has the following consequences on our formulation:
+	\begin{itemize}
+		\item \eqref{BCKinetic} becomes~\cite{HicksPurvis2010}
+		\begin{equation}
+			\label{KineticApprox}
+			\frac{\partial h}{\partial t} = u_z(r, h).
+		\end{equation}
+		In other words, the interface $f(r,z)$ flattens entirely onto the $z=0$ plane.
+		\item Recalling that we are in a high Reynolds Number approximation, the axisymmetric version of~\eqref{NavierStokesND} becomes:
+		\begin{equation}
+			\label{NSHarmonic}
+			\frac{\partial \underline{u}_l}{\partial t} = -\left( \frac{\partial p_l}{\partial r}, \frac{\partial p_l}{\partial z} \right).
+		\end{equation}
+	\end{itemize}
+	(Again, good to stress that this is in the leading order approximation of $z \to 0$.)
+	
+	\profnote{Two technical clarifications for you to edit above: (1) The advective terms drop out and the droplet surface flattens onto $z = 0^+$ in the asymptotic small-aspect-ratio limit \textbf{$\delta \to 0$} (not `$z \to 0$`); (2) polish the informal parenthetical about oblique impacts and remove the exclamation mark.}
+	
+	Considering initially the second of these points, taking the cylindrical divergence of~\eqref{NSHarmonic}, and equating to~\eqref{NavierStokesAXI:continuity} gives~\cite{HicksPurvis2010, SmithLiWu2003},
+	\begin{equation}
+		\label{PressureLaplace}
+		\nabla ^2 p_l = \frac{1}{r}\frac{\partial}{\partial r}\left(r \frac{\partial p_l}{\partial r}\right) + \frac{\partial^2 p_l}{\partial z^2} = 0.
+	\end{equation}
+	In other words, the pressure field is harmonic within the liquid~\cite{Pozrikidis1992}. By the weak maximum principle for the Laplace Equation, we can therefore determine $p$ uniquely from the boundary conditions (for example, using the Dirichlet Principle)~\cite{Evans2010}.
+	
+	Considering now the first of these points, we are able to relate the downward acceleration of the interface to the pressure at the boundary by differentiating~\eqref{KineticApprox} and using~\eqref{NSHarmonic} to get:
+	\begin{equation}
+		\label{KineticODE}
+		-\frac{\partial^2 h(r,t)}{\partial t^2} = \left.\frac{\partial p_l(r,z)}{\partial z}\right|_{z \to 0^+},
+	\end{equation}		
+	providing an ODE for the interface, which can be solved by the following recipe:
+	\begin{itemize}
+		\item Solve the Lubrication Equation for the thin film, given the previously produced value (or initial condition) for $\partial_t h(r,t)$, giving us an equation for $p_g(r,t)$.
+		\item Use Bernoulli's equations to solve for the pressure boundary conditions of the liquid, via $p_l(r, h) = p_g(r, t)$ (exploiting the fact that $\partial _zp_g = 0$).
+		\item Exploit the linearity of the harmonic liquid pressure to find an equation for the full liquid pressure.
+		\item Use this pressure equation to thus solve the ODE~\eqref{KineticODE}, giving us a new value for $h(r,t)$.
+		\item Repeat!
+	\end{itemize}
+	
+	\profnote{In bullet 2 of your recipe, $p_l(r,h) = p_g(r,t)$ comes from the dynamic normal-stress boundary condition (in the absence of surface tension), rather than Bernoulli's equation. Also note that in the discrete scheme you actually feed $\partial_r p_g$ directly into the boundary integral.}
+	
+	We are left with the 3rd step of this list, which requires the introduction of Green's functions. Intuitively, these are the responses to Dirac Delta functions $\delta([r,z] - [r', z'])$, which in our axisymmetric coordinates can be thought of as an impulsive action in a ring in the $r$--$\theta$ plane, of radius $r'$ and height $z'$, felt at a response $(r,z)$. This response function, the \textbf{Green's Function} $G(r,z;\ r',z')$, allows us to build an entire solution for
+	\begin{equation}
+		\label{PressureDelta}
+		p_l(r,z) = \iint \delta(r-r')\delta(z-z')p_l(r',z') \, dr'dz',
+	\end{equation}
+	by replacing the Dirac Deltas with the Poisson equation for the standard free-space Green's function. In axisymmetric cylindrical coordinates, this is given by the standard form~\cite{Jackson1999, Pozrikidis1992}
+	\begin{equation}
+		\label{GreenFreeSpace}
+		-\nabla ^2G(r,z;\ r',z') = \delta([r,z] - [r', z']) := \frac{\delta(r-r')\delta(z-z')}{2\pi r'},
+	\end{equation}
+	where the factor $2\pi r'$ comes from symmetry of $\theta$ in cylindrical coordinates, and the axisymmetric differential operator~\cite{Jackson1999},
+	\begin{subequations}
+		\label{NablaCyl}
+		\begin{align}
+			\nabla &:= \left( \frac{\partial }{\partial r'}\ ,\ \frac{\partial }{\partial z'} \right), \label{NablaCyl:1} \\
+			\nabla^2 &:= \frac{1}{r'} \frac{\partial }{\partial r'} \left( r' \frac{\partial }{\partial r'} \right) + \frac{\partial ^2}{\partial z'^2}. \label{NablaCyl:2}
+		\end{align}
+	\end{subequations}
+	
+	Recalling that the eigenfunctions of the radial components of~\eqref{NablaCyl:2} are the zeroth-order Bessel Functions $J_0(kr')$~\cite{Jackson1999} (where $k$ are eigenvector wavenumbers), which satisfy $\frac{1}{r'}\frac{d}{dr'}\big(r'\frac{d}{dr'}J_0(k r')\big) = -k^2 J_0(k r')$, we can write~\eqref{GreenFreeSpace} in pure $(r,z)$ components by expressing it as a Hankel integral~\cite{Jackson1999, Watson1944}:
+	\begin{equation}
+		\label{GreenHankel}
+		G(r, z; r', z') = \frac{1}{4\pi} \int_0^\infty J_0(k r) J_0(k r') e^{-k|z-z'|} \, dk.
+	\end{equation}
+	Lipschitz--Hankel~\cite{Jackson1999, Watson1944} proved that this has a family of exact closed-form solutions~\cite{Pozrikidis1992, GradshteynRyzhik2014}:
+	\begin{equation}
+		\label{GreenElliptic}
+		G(r,z; r',z') = \frac{K(m)}{2\pi^2\sqrt{(r+r')^2+(z-z')^2}}, \qquad
+		\text{where } m = \frac{4rr'}{(r+r')^2 + (z-z')^2}.
+	\end{equation}
+	In the above equation, $K(m)$ is the complete elliptic\spagnote{SPAG: elliptical $\to$ elliptic} integral of the first kind, a function of the elliptic parameter $m$. The analysis to come will also make use of the second kind of said functions, $E(m)$. Both are defined as such~\cite{Pozrikidis1992, ReboucasLoewenberg2022, HicksEtAl2012, DLMF, AbramowitzStegun1964}:
+	\begin{subequations}
+		\label{EllipticalIntegrals}
+		\begin{align}
+			K(m) &= \int^{\pi/2}_0 \frac{d\theta}{\sqrt{1-m\sin^2(\theta)}} = \int_0^1 \frac{dt}{\sqrt{(1-t^2)(1-mt^2)}}\, , \label{EllipticalIntegrals:K} \\
+			E(m) &= \int^{\pi/2}_0 {\sqrt{1-m\sin^2(\theta)}}\, d\theta = \int_0^1 \sqrt{\frac{1-mt^2}{1-t^2}} \, dt, \label{EllipticalIntegrals:E} \\
+			K'(m) &= \frac{E(m)}{2m(1-m)} - \frac{K(m)}{2m}. \label{EllipticalIntegrals:Derivative}
+		\end{align}
+	\end{subequations}
+	Pozrikidis~\cite{Pozrikidis1992} provides a fantastic derivation of these functions.\spagnote{SPAG: converted inline book title to citation}
+	
+	At this point, we can intuitively convert the 2D problem into one defined on the droplet's boundary: a \textbf{boundary integral method} (BIM). This involves the use of Green's Second Identity~\cite{Strauss2008}, which in our coordinates states,
+	\begin{equation}
+		\label{Green2}
+		-p_l(r,z) = \iint_\Omega \left(p_l \nabla^2 G - G \nabla^2 p_l\right) 2\pi r' dr' dz' = \oint_{\partial\Omega} \left(p_l \frac{\partial G}{\partial n'} - G \frac{\partial p_l}{\partial n'}\right) 2\pi r' ds,
+	\end{equation}
+	where $\Omega$ is the drop's volume, $\partial \Omega$ is the interface's parametrisation, and $n'$ is the outward unit normal to $\partial \Omega$. Note that we have used~\eqref{PressureDelta}, \eqref{GreenFreeSpace}, and~\eqref{PressureLaplace} to equate the left-hand side to the liquid pressure. We can reduce $n' = -z'$, recalling that our leading order approximations of $z \to 0$ flattened the droplet interface onto the $z=0$ plane, and thus the outer `spherical' volume can be asymptotically reduced by taking the limit of $R = \sqrt{r'^2 + z'^2} \to \infty $~\cite{Pozrikidis1992}. Thus, the integral parameter $ds = dr'$ (noting that we are implicitly integrating over $\theta$ to form a closed `surface') with $z'=0 \in \partial \Omega$.
+	
+	\profnote{Watch the symbol clash: $R = \sqrt{r'^2 + z'^2}$ here re-uses the droplet radius symbol $R$ (suggest using e.g.\ $\rho_\infty$ or $R_\infty$). Also, `fantastic derivation` above is slightly conversational for a formal report.}
+	
+	However, note that one of the terms that remains stuck in the integral, $\frac{\partial p_l}{\partial z'}$, is redundant, as it is\spagnote{SPAG: added missing `is'} the exact quantity we are wishing to solve for via~\eqref{KineticODE}. However, we are able to add a term to both sides of the equation to subtract this variable~\cite{Pozrikidis1992}! This process is called the \textbf{Method of Images}, and operates by subtracting a second Green's Function at $z = -z'$, effectively cancelling out the $z' = 0$ contributions. We get the new function:
+	\[
+	G(r,z; r',z') \to G_M(r,z;r',z') := G(r,z; r',z') - G(r,z; r',-z') = G(r,z; r',z') - G(r,-z; r',z'),
+	\]
+	where the final equality holds from the symmetry of Green's Functions (we are integrating over the primed, so this makes sense). By the linearity of Green's functions, we get $G_M = 0$ for $z=0$, and thus the $\frac{\partial p_l}{\partial z'}$ contribution in~\eqref{Green2} (when replacing $G \to G_M$) drops out. Crucially, this substitution does \textbf{not} impact the left-hand side of the equation, as this second Green's Function does not exist inside of the drop's volume, $\Omega$!
+	
+	Note that in~\eqref{Green2}, $n' = +z'$ for the first Green's function and $n' = z'$ for the second Green's function, as the flux felt from each Green's function heads in opposite directions. Hence, we get double the contribution for $\frac{\partial G}{\partial n'}$, and thus can modify the right-hand side of~\eqref{Green2} to generate the full solution:
+	\begin{equation}
+		\label{PressureGreen}
+		\begin{aligned}
+			p_l(r, z) &= -\int_0^\infty p_l(r', 0) \left.\frac{\partial G_M}{\partial n'}\right|_{z'=0}\, 2\pi r' \, dr' \\
+			&= -4\pi \int_0^\infty p_l(r', 0) \frac{\partial G(r,z;r',0)}{\partial z} \, r'\, dr' \\
+			&= \int_0^\infty p_l(r', 0) \left[\int_0^\infty k J_0(k r) J_0(k r') e^{-k z} \, dk\right] r' \, dr'.
+		\end{aligned}
+	\end{equation}
+	
+	\profnote{Two small mathematical fixes in the two paragraphs above: (1) For the Method of Images, $G_M = 0$ on the boundary $z' = 0$ (as well as $z = 0$), and the image source sits at $-z'$ (outside $\Omega$); (2) In the sentence right above~\eqref{PressureGreen}, `$n' = +z'$ ... and $n' = z'$` has a sign typo---more cleanly, $\partial_{n'} = -\partial_{z'}$, and since $G$ depends on $|z-z'|$, we have $\left.\partial_{z'} G_M\right|_{z'=0} = 2\left.\partial_{z'} G\right|_{z'=0} = -2\left.\partial_z G\right|_{z'=0}$, which yields the exact $-4\pi$ factor in~\eqref{PressureGreen}!}
+	
+	We now move to the penultimate step of our recipe: using~\eqref{KineticODE} to form an ODE for $h(r,t)$ from~\eqref{PressureGreen}. First however, we manipulate the form of~\eqref{PressureGreen} slightly to better fit it numerically to~\eqref{LubricationND}: as this equation directly produces $\frac{\partial p_g}{\partial r}$, and Bernoulli gives $p_g = p_l$ at the interface, it is much easier numerically to write $p_l(r, z)$ above as an $dr'$ integral of $\frac{\partial p_l}{\partial r'}$. Recalling the zeroth and first order Bessel function derivatives~\cite{AbramowitzStegun1964}:
+	\begin{subequations}
+		\label{BesselDerivatives}
+		\begin{align}
+			\frac{\partial }{\partial r} J_0(kr) &= -kJ_1(kr), \label{BesselDerivatives:1} \\
+			krJ_0(kr) &= \frac{\partial }{\partial r} (rJ_1(kr)), \label{BesselDerivatives:2}
+		\end{align}
+	\end{subequations}
+	we can apply integration by parts to the $dr'$ integral of~\eqref{PressureGreen} to get
+	\begin{equation}
+		\label{PressureGreenIBP}
+		\begin{aligned}
+			p_l(r, z) &= \int^\infty _0 \left( \int^\infty _0 p_l(r',0) kr'J_0(kr') dr' \right) J_0(kr) e^{-kz} \, dk \\
+			&= \int^\infty _0 \left( \left[ p_l(r',0)\, r'J_1(kr') \right]^\infty _0 - \int^\infty _0 \frac{\partial p_l(r',0)}{\partial r'} r'J_1(kr') dr' \right) J_0(kr) e^{-kz} \, dk \\
+			&= -\int^\infty _0 \frac{\partial p_l(r',0)}{\partial r'} r' \int^\infty _0 J_0(kr)J_1(kr')e^{-kz}\, dk\, dr',
+		\end{aligned}
+	\end{equation}
+	noting the far-field boundary condition $\lim_{r \to \infty }p_l(r ,0) = 0$ and Bessel function property $\lim_{r \to 0}rJ_1(kr) = 0$\spagnote{SPAG: fixed LaTeX subscript `$\lim_{r \to 0}$`}~\cite{Jackson1999, AbramowitzStegun1964} to cancel the evaluated integral. Equating the Lipschitz--Hankel integral~\eqref{PressureGreenIBP} with~\eqref{KineticODE} in the limit of $z \to 0$, and recalling the derivative rule~\eqref{BesselDerivatives:1}, 
+	\begin{equation}
+		\label{BoundaryIntegralAntiderivative}
+		\begin{aligned}
+			\frac{\partial^2 h(r, t)}{\partial t^2} = -\lim_{z \to 0} \frac{\partial p_l(r,z)}{\partial z} &= \lim_{z \to 0} \int^\infty _0 \frac{\partial p_l(r',0)}{\partial r'} r' \int^\infty _0 J_0(kr)\left[ \frac{\partial }{\partial r'}J_0(kr') \right]e^{-kz}\, dk\, dr' \\
+			&= \int^\infty _0 \frac{\partial p_l(r',0)}{\partial r'} r' \left[ \frac{\partial }{\partial r'} \left( \frac{2K(m)}{\pi\sqrt{(r+r')^2 + z^2}} \right) \right]_{z=0}\, dr',
+		\end{aligned}
+	\end{equation}
+	where the final step follows from the parametric form of Gradshteyn \& Ryzhik (2014), Equation 6.612.3~\cite{GradshteynRyzhik2014}. Recalling the derivative rule of elliptic\spagnote{SPAG: elliptical $\to$ elliptic} integrals~\eqref{EllipticalIntegrals:Derivative}, with $\left. \frac{\partial m}{\partial r'} \right|_{z=z'=0} = \frac{4r(r-r')}{(r+r')^3}$, we finally produce the analytic ODE for the interface $h(r,t)$:
+	\begin{equation}
+		\label{BoundaryIntegral}
+		\begin{aligned}
+			\frac{\partial^2 h(r, t)}{\partial t^2}	&= \int^\infty _0 \frac{\partial p_l(r',0)}{\partial r'} r' \left[ \frac{1}{\pi r'} \left( \frac{E(m)}{r-r'} - \frac{K(m)}{r+r'} \right) \right]\, dr' \\
+			&= \frac{1}{\pi} \, \text{PV} \int_0^\infty \frac{\partial p_l(r',0)}{\partial r'} \, \left[\frac{E(m)}{r - r'} - \frac{K(m)}{r + r'}\right] dr', \quad \text{where } m = \frac{4rr'}{(r+r')^2}.
+		\end{aligned}
+	\end{equation}
+	
+	Note also that the equation for the elliptic parameter $m$ differs slightly compared with~\eqref{GreenElliptic} -- this is because our integral interface is performed over the $z'=0$ plane, in the limit of $z \to 0$. Further, as $m$ is the square of the geometric mean to the arithmetic mean of $r$ and $r'$, $\sqrt{m} \le 1$, and so the elliptic\spagnote{SPAG: elliptical $\to$ elliptic} functions are well-defined~\cite{HicksEtAl2012}.
+	
+	\label{sec:CauchyPV}
+	\flownote{Condensed your Cauchy PV / Stroud--Secrest desingularisation section into a single brief paragraph per your instructions.}
+	We have introduced the notation $\text{PV}$ in~\eqref{BoundaryIntegral} above to mean the `Cauchy Principal Value', which applies only to the simple pole produced by the $E(m)$ integral, and intuitively means to exclude two small intervals on either side of the singularity $r = r'$ (for which $E(m) = 1$, producing a simple pole), and taking the limit as the size of these intervals tends to zero in a simultaneous manner~\cite{Pozrikidis1992}. As $K(m) \sim \ln \left( \frac{4(r+r')}{|r-r'|} \right)$ as $m \to 1^-$~\cite{AbramowitzStegun1964}, $r=r'$ is also a singularity for $K(m)$, but is an integrable logarithmic singularity, rather than a pole (i.e.\spagnote{SPAG: ie $\to$ i.e.} it has finite area, but still diverges when evaluated point-wise). \flownote{Brief summary sentence bridging to Section II.E:} Direct desingularisation of~\eqref{BoundaryIntegral} via singularity subtraction~\cite{HicksPurvis2010, GelfandShilov1964, BeatyLister2023} and Stroud \& Secrest log-Gaussian quadrature~\cite{StroudSecrest1966, Taib1985} was investigated, before adopting the computationally simpler second-order antiderivative formulation derived below.
+	
+	\profnote{Rewrite the short purple `[FLOW]` sentence above in your own words if you keep it, and trim the full derivation of Section II.D down to the key milestones when cutting the final draft to 9--10 pages.}
+	
+	
+	\subsection{Numerical Methodology: FVM Discretisation and Piecewise-Affine Quadrature}
+	\label{sec:AffineApprox}
+	
+	Combining equations~\eqref{LubricationND} and~\eqref{BoundaryIntegral} forms a coupled system: given initial conditions for the droplet interface (a weak parabola\spagnote{SPAG: parabolic $\to$ parabola}, as previously covered) we update the pressure via~\eqref{LubricationND}, then use this to update the interface via~\eqref{BoundaryIntegral}, continuing for an arbitrary temporal domain.
+	
+	We first discretise the arbitrary spatial\spagnote{SPAG: spacial $\to$ spatial} domain $r \in [0, R]$ using the Finite Volume Method (FVM), by enforcing divergence-free flow within each cell $i$, centred at $r_i$ with length $s_i$ (we don't need to define a notion of cell `width', as the problem is 1D). Relevant differential operators in equations~\eqref{LubricationND} and~\eqref{BoundaryIntegral} require the notion of half-cell indices, which for operations defined on affine functions can simply be expressed as the weighted average of the function evaluated at the left and right faces respectively. Hence, we use our discretisation to form a `half-grid' notation, at points $r_{i\pm 1/2}$ enclosing a central-point distance of $\Delta r_i$.
+	
+	\begin{figure}[htbp]
+		\centering
+		\begin{tikzpicture}[
+			>=Latex,
+			font=\normalsize,
+			cellwall/.style={draw=gridgray, line width=1.1pt},
+			guideline/.style={draw=gridgray!45, densely dotted, line width=0.7pt},
+			yellowdot/.style={circle, fill=amberdot, draw=amberdark, line width=0.8pt, inner sep=2.4pt},
+			greendot/.style={circle, fill=greendot, draw=greendark, line width=0.8pt, inner sep=2.4pt},
+			reddot/.style={circle, fill=reddot, draw=reddark, line width=0.8pt, inner sep=2.6pt},
+			topbrace/.style={draw=greenmain, line width=1.1pt, line cap=round,
+				decorate, decoration={brace, amplitude=6pt, raise=0pt}},
+			botbrace/.style={draw=amberline, line width=1.1pt, line cap=round,
+				decorate, decoration={brace, amplitude=6pt, mirror, raise=0pt}},
+			]
+			
+			\definecolor{gridgray}{HTML}{334155}
+			\definecolor{amberline}{HTML}{C27803}
+			\definecolor{amberdot}{HTML}{FBBF24}
+			\definecolor{amberdark}{HTML}{B45309}
+			\definecolor{greenmain}{HTML}{15803D}
+			\definecolor{greendot}{HTML}{22C55E}
+			\definecolor{greendark}{HTML}{166534}
+			\definecolor{bluecurve}{HTML}{2563EB}
+			\definecolor{redline}{HTML}{DC2626}
+			\definecolor{reddot}{HTML}{EF4444}
+			\definecolor{reddark}{HTML}{991B1B}
+			
+			% --- Geometry parameters ---
+			\pgfmathsetmacro{\xA}{0.0}
+			\pgfmathsetmacro{\xB}{2.5}
+			\pgfmathsetmacro{\xC}{7.3}
+			\pgfmathsetmacro{\xD}{9.9}
+			\pgfmathsetmacro{\xE}{11.2}
+			
+			% Cell center x-coordinates: r_0, r_1, r_2, r_3
+			\pgfmathsetmacro{\rZero}{0.5*(\xA+\xB)}
+			\pgfmathsetmacro{\rOne}{0.5*(\xB+\xC)}
+			\pgfmathsetmacro{\rTwo}{0.5*(\xC+\xD)}
+			\pgfmathsetmacro{\rThree}{0.5*(\xD+\xE)}
+			
+			% Vertical coordinates
+			\pgfmathsetmacro{\cellH}{2.70}
+			\pgfmathsetmacro{\ymid}{0.5*\cellH}
+			\pgfmathsetmacro{\yTopBrace}{3.70}
+			\pgfmathsetmacro{\yBotBrace}{-0.46}
+			
+			% Analytic blue curve f(r) = c0 + c1 * exp(k * r)
+			\pgfmathsetmacro{\kVal}{0.52}
+			\pgfmathsetmacro{\yOne}{0.50}
+			\pgfmathsetmacro{\yTwo}{4.85}
+			\pgfmathsetmacro{\cOne}{(\yTwo - \yOne) / (exp(\kVal*\rTwo) - exp(\kVal*\rOne))}
+			\pgfmathsetmacro{\cZero}{\yOne - \cOne * exp(\kVal*\rOne)}
+			
+			% Exact blue curve value and linearly interpolated red value at r_{3/2} = \xC
+			\pgfmathsetmacro{\yBlueMid}{\cZero + \cOne * exp(\kVal*\xC)}
+			\pgfmathsetmacro{\yRedMid}{\yOne + (\yTwo - \yOne) * (\xC - \rOne) / (\rTwo - \rOne)}
+			
+			% --- 1. Grid cells ---
+			\draw[cellwall] (\xA, 0) rectangle (\xE, \cellH);
+			\draw[cellwall] (\xB, 0) -- (\xB, \cellH);
+			\draw[cellwall] (\xC, 0) -- (\xC, \cellH);
+			\draw[cellwall] (\xD, 0) -- (\xD, \cellH);
+			
+			% --- 2. Subtle vertical alignment guide lines ---
+			\draw[guideline] (\rZero, \cellH) -- (\rZero, \yTopBrace - 0.06);
+			\draw[guideline] (\rOne, \cellH) -- (\rOne, \yTopBrace - 0.06);
+			\draw[guideline] (\rTwo, \cellH) -- (\rTwo, \yTwo);
+			\draw[guideline] (\rThree, \cellH) -- (\rThree, \yTopBrace - 0.06);
+			\draw[guideline] (\rOne, \ymid) -- (\rOne, \yOne);
+			\draw[guideline] (\xC, \cellH) -- (\xC, \yRedMid);
+			
+			% --- 3. Bottom braces (cell widths s_i) ---
+			\draw[botbrace] (\xA + 0.06, \yBotBrace) -- (\xB - 0.06, \yBotBrace)
+			node[midway, below=8pt, text=amberline] {$s_0$};
+			\draw[botbrace] (\xB + 0.06, \yBotBrace) -- (\xC - 0.06, \yBotBrace)
+			node[midway, below=8pt, text=amberline] {$s_1$};
+			\draw[botbrace] (\xC + 0.06, \yBotBrace) -- (\xD - 0.06, \yBotBrace)
+			node[midway, below=8pt, text=amberline] {$s_2$};
+			\draw[botbrace] (\xD + 0.06, \yBotBrace) -- (\xE - 0.06, \yBotBrace)
+			node[midway, below=8pt, text=amberline] {$s_3$};
+			
+			% --- 4. Top braces (center-to-center spacings \Delta r_i) ---
+			\draw[topbrace] (\rZero + 0.04, \yTopBrace) -- (\rOne - 0.04, \yTopBrace)
+			node[midway, above=8pt, text=greenmain] {$\Delta r_0$};
+			\draw[topbrace] (\rOne + 0.04, \yTopBrace) -- (\rTwo - 0.04, \yTopBrace)
+			node[midway, above=8pt, text=greenmain] {$\Delta r_1$};
+			\draw[topbrace] (\rTwo + 0.04, \yTopBrace) -- (\rThree - 0.04, \yTopBrace)
+			node[midway, above=8pt, text=greenmain] {$\Delta r_2$};
+			
+			% --- 5. Domain boundary labels r = 0 and r = N ---
+			\node[text=amberline, anchor=base] at (\xA, \yTopBrace + 0.25) {$r = 0$};
+			\node[text=amberline, anchor=base] at (\xE, \yTopBrace + 0.25) {$r = N$};
+			\draw[guideline, draw=amberline!60] (\xA, \cellH + 0.06) -- (\xA, \yTopBrace + 0.08);
+			\draw[guideline, draw=amberline!60] (\xE, \cellH + 0.06) -- (\xE, \yTopBrace + 0.08);
+			
+			% --- 6. Blue function curve f(r) and red linear interpolation ---
+			\draw[bluecurve, line width=1.6pt, line cap=round, smooth, samples=100, domain=1.15:9.05]
+			plot (\x, {\cZero + \cOne * exp(\kVal * \x)});
+			
+			\draw[redline, line width=1.4pt] (\rOne, \yOne) -- (\rTwo, \yTwo);
+			
+			% --- 7. Cell center dots and labels (green) ---
+			\node[greendot] (c0) at (\rZero, \ymid) {};
+			\node[greendot] (c1) at (\rOne, \ymid) {};
+			\node[greendot] (c2) at (\rTwo, \ymid) {};
+			\node[greendot] (c3) at (\rThree, \ymid) {};
+			
+			\node[text=greenmain, above=5pt] at (c0) {$r_0$};
+			\node[text=greenmain, above=5pt] at (c1) {$r_1$};
+			\node[text=greenmain, above=5pt] at (c2) {$r_2$};
+			\node[text=greenmain, above=5pt] at (c3) {$r_3$};
+			
+			% --- 8. Cell interface dots and labels (amber/yellow) ---
+			\node[yellowdot] (w0) at (\xA, \ymid) {};
+			\node[yellowdot] (w1) at (\xB, \ymid) {};
+			\node[yellowdot] (w2) at (\xC, \ymid) {};
+			\node[yellowdot] (w3) at (\xD, \ymid) {};
+			\node[yellowdot] (w4) at (\xE, \ymid) {};
+			
+			\node[text=amberline, fill=white, inner sep=1.5pt, below=7pt] at (w0) {$r_{-1/2}$};
+			\node[text=amberline, fill=white, inner sep=1.5pt, below=7pt] at (w1) {$r_{1/2}$};
+			\node[text=amberline, fill=white, inner sep=1.5pt, below=7pt] at (w2) {$r_{3/2}$};
+			\node[text=amberline, fill=white, inner sep=1.5pt, below=7pt] at (w3) {$r_{5/2}$};
+			\node[text=amberline, fill=white, inner sep=1.5pt, below=7pt] at (w4) {$r_{7/2}$};
+			
+			% Red points: f(r_1), linearly interpolated f(r_{3/2}), f(r_2)
+			\node[reddot] (f1) at (\rOne, \yOne) {};
+			\node[reddot] (fMid) at (\xC, \yRedMid) {};
+			\node[reddot] (f2) at (\rTwo, \yTwo) {};
+			
+			\node[text=redline, anchor=west] at ($(f1) + (0.34, -0.10)$) {$f(r_1)$};
+			\node[text=redline, anchor=east] at ($(fMid) + (-0.22, 0.06)$) {$f(r_{3/2})$};
+			\node[text=redline, anchor=south east] at ($(f2) + (-0.08, 0.16)$) {$f(r_2)$};
+			
+			% --- 10. Right-side "arbitrary width" annotation ---
+			\pgfmathsetmacro{\xArr}{\xE + 1.05}
+			\draw[guideline] (\xE + 0.12, 0) -- (\xArr + 0.16, 0);
+			\draw[guideline] (\xE + 0.12, \cellH) -- (\xArr + 0.16, \cellH);
+			\draw[gridgray, <->, line width=1.1pt] (\xArr, 0) -- (\xArr, \cellH)
+			node[midway, right=7pt, align=left, text=gridgray] {arbitrary\\width};
+			
+		\end{tikzpicture}
+		\caption{A visualisation of the FVM scheme used to discretise a spatial\spagnote{SPAG: spacial $\to$ spatial} domain into four cells, along with linearly approximating the half-cell values of some function $f$. The curvature of $f$ has been greatly exaggerated, to the extent that it is ill-suited for affine approximations.}
+		\label{fig:FVMGrid}
+	\end{figure}
+	
+	With this comes the boundary conditions $q(0,t) = q(N,t) = 0$, enforced naturally by inventing a `ghost' cell of index $N+1$, and write $p(N,t) = -p(N+1,t)$. Equation~\eqref{LubricationND} can then be solved numerically simply by forming a tridiagonal matrix in $\{p_{i-1},p_i,p_{i+1}\}$, with components in $\{h_{i-1/2},h_{i+1/2}\}$, which can be solved via Scipy's \texttt{solve\_banded} function.
+	
+	\profnote{Three important numerical/notational corrections for you to make above:
+		\begin{enumerate}
+			\item \textbf{Ghost-cell BC error:} Setting $p_{N+1} = -p_N$ enforces the \textbf{far-field Dirichlet pressure condition $p(R_{\max}, t) = 0$} at the outer boundary face $r_{N+1/2}$, \emph{not} zero flux $q(R_{\max}, t) = 0$! Zero flux $q(0,t) = 0$ holds at the axis $r=0$ by symmetry.
+			\item \textbf{Notational clash ($N$ vs.\ $R$):} You currently use $N$ for both the number of cells and the outer domain boundary ($r = N$ in Fig.~\ref{fig:FVMGrid}), while also using $R$ for both the droplet radius and the outer cutoff in~\eqref{BIAQuad}. I strongly recommend using $N_r$ for the cell count and $R_{\max}$ (or $L_{\max}$) for the outer boundary radius throughout.
+			\item \textbf{Cell width clash ($s_i$ vs.\ $\Delta r_j$):} Fig.~\ref{fig:FVMGrid} defines $s_i$ as cell width and $\Delta r_i$ as centre-to-centre spacing, whereas equations~\eqref{fFVMDefinition}--\eqref{BIAQuadFull} below use $\Delta r_j = r_{j+1/2} - r_{j-1/2}$ as the cell width. Harmonise these symbols!
+		\end{enumerate}
+	}
+	
+	In the coupling to~\eqref{BoundaryIntegral}, we form the dynamic boundary condition $\mathbf{T}_g\cdot \hat{\underline{n}} = \mathbf{T}_l\cdot \hat{\underline{n}}$, where $\mathbf{T}_{g/l}$ is the stress tensor of the gas and liquid respectively. As the fluids are inviscid, neglecting capillary pressure jumps across the interface at leading order gives the simple potential flow Bernoulli equation $p_\text{liquid} = p_\text{gas}$ at the interface. \flownote{Moved your surface-tension equation~\eqref{SurfaceTension} to Section II.F (`Surface Tension Extension') per your structural preference.} However, equation~\eqref{BoundaryIntegral} is non-trivial to solve numerically via the singularities that naturally emerge from integrals over elliptic\spagnote{SPAG: elliptical $\to$ elliptic} functions.
+	
+	\profnote{Small precision check above: only the \emph{liquid} is inviscid (the gas is viscous, though its normal viscous stress is negligible at leading order in the thin-film approximation), and $p_{\mathrm{liquid}} = p_{\mathrm{gas}}$ comes from the normal-stress dynamic BC rather than Bernoulli's equation.}
+	
+	In the derivation as outlined in~\ref{sec:CauchyPV}, we use the Cauchy Principal Value to evaluate the elliptic\spagnote{SPAG: elliptical $\to$ elliptic} integral singularities. This is an exact expression, but as FVM methods are of order $O(\Delta r^2)$, we can make a much cheaper approximation and still generate the same results to leading order, as long as all the integrand components are of order $O(\Delta r^2)$! Specifically, we will assume that the function $f(r) := r \frac{\partial p_l(r,0)}{\partial r}$ varies \underline{linearly} across a cell of size $\Delta r_j$ (see the verification below), where
+	\begin{subequations}
+		\label{fFVMDefinition}
+		\begin{align}
+			& \qquad f(r') = f(r_j) + f'(r_j)(r' - r_j), \label{fFVMDefinition:1} \\[6pt]
+			f(r_j) = &\frac{f_{j+1/2} + f_{j-1/2}}{2}, \qquad f'(r_j) = \frac{f_{j+1/2} - f_{j-1/2}}{\Delta r_j},  \label{fFVMDefinition:2}
+		\end{align}
+	\end{subequations}
+	(in order to define $p$ at the centre of each cell). Thus, continuing from the quadrature form of equation~\eqref{BoundaryIntegralAntiderivative} by piece-wise integrating over each cell $(r_{j-1/2}, r_{j+1/2})$ and Taylor expanding in this small region, we get:
+	\begin{equation}
+		\label{BIAQuad}
+		\begin{aligned}
+			\frac{\partial^2 h(r_i,t)}{\partial t^2} &\approx \sum^N_{j = 1} \int^{r_{j+1/2}}_{r_{j-1/2}} f(r') \frac{\partial \mathcal{K}(r_i, r')}{\partial r'}\, dr'\quad \left( \mathcal{K}(r, r') := \frac{2K(m)}{\pi(r+r')},\ m(r,r') = \frac{4rr'}{(r+r')^2} \right) \\
+			&\approx \sum^N_{j = 1} f(r_j) \underbrace{\int^{r_{j+1/2}}_{r_{j-1/2}} \frac{\partial \mathcal{K}(r_i, r')}{\partial r'}\, dr'}_{\mathbf{K}^{(0)}_{ij}} + f'(r_j) \underbrace{\int^{r_{j+1/2}}_{r_{j-1/2}}  (r'-r_j)\frac{\partial \mathcal{K}(r_i, r')}{\partial r'}\, dr'}_{\mathbf{K}^{(1)}_{ij}},
+		\end{aligned}
+	\end{equation}
+	where $r_{N+1/2} = R$ and, as mentioned in Section~\ref{sec:CauchyPV}, $R \gg 1$ is the upper bound of our simulation, chosen large enough to approximate the far-field boundary condition $\lim_{r \to \infty }p_l(r,z) = 0$. As previously covered, the kernel $\mathcal{K}(r_i,r')$ contains an integrable logarithmic singularity at $r' = r_i$ (only in the summation term $i = j$), and thus we can cleanly apply the Fundamental Theorem of Calculus to the $\frac{\partial \mathcal{K}}{\partial r'}$ term.
+	
+	In the last step of~\eqref{BIAQuad}, we have also performed Taylor expansion over $f(r)$, however it is important to verify that this is sufficiently smooth, such that neglecting higher-order derivatives still gives a solid approximation, thus ensuring that we don't introduce a significant bottleneck in the second-order accuracy of Finite Volume Method discretisation. In particular, we show that the linear approximation of $f$ is bounded by the quadratic Taylor remainder $\frac{1}{2}f''(r)\Delta r^2$ at $O(\Delta r^2)$.
+	
+	We take $\frac{\partial p_g(r,t)}{\partial r} r$ from the lubrication equation~\eqref{LubricationND}, and use Bernoulli to equate this to $f(r)$. For the initial interface $h = y + r^2/2$, where $y = h_0(0,0) -Ut$ is the gap between the interface and the solid, we define the characteristic length $\ell = \sqrt{2y}$ (the radius for which $h = 2y$, or rather the characteristic pressure width). Rearranging~\eqref{LubricationND} gives $f(r)=-6r^2/(\text{St}\,h^3)$. Rescaling via the variable $\xi = r/\ell$ gives $f(\xi)=-\frac{12}{\text{St}\,y^2}\,\frac{\xi^2}{(1+\xi^2)^3}$, a smooth, single-humped function $\approx\xi^2$ near the axis, peaking at $\xi=1/\sqrt2$, and decaying like $\xi^{-4}$.
+	
+	The variation of $f$ across one cell can be written $\frac{|f(r+\Delta r)-f(r)|}{|f|_{\max}}$, whilst the remainder after linear approximation can be written $\frac{|f(r') - [f(r) + f'(r)(r'-r)]|}{|f|_{\max}}$. Writing $\epsilon=\Delta r/\ell$, by the chain rule on $\xi$, we can therefore bound above the former of these by $\frac{|f'|_\text{max}}{|f|_\text{max}}\Delta r = c_1\epsilon$ (where, analytically, $c_1 \approx 2.36$), and the latter of these by $\frac{1}{2}\frac{|f''|_\text{max}}{|f|_\text{max}}\Delta r^2 = c_2\epsilon^2$ (where, analytically, $c_2 = 6.75$). Hence, provided $\epsilon \ll 1$, our linear approximation of $f$ matches the Finite Volume Method truncation error.
+	
+	\profnote{This analytical smoothness check ($c_1 \approx 2.36$, $c_2 = 6.75$) is very nice! Remember to incorporate your own green lab-book note right here too: for a deformable interface, $\ell$ does not shrink to zero as in the rigid-drop calculation, because the dimple sets a natural horizontal scale $\mathcal{O}(\mathrm{St}^{-1/3})$ (or $\ell_{\mathrm{neck}}$), so $\epsilon \ll 1$ requires $\Delta r \ll \mathrm{St}^{-1/3}$.}
+	
+	Despite this global $\mathcal{O}(\Delta r)$ behaviour, the above analysis reveals that locally in the inner-most cells (as $\xi \to 0$), though $f(\xi)$ is flat, $f''(\xi) \to 2$ (much like the standard 2nd-order polynomial)! I.e.\spagnote{SPAG: Ie $\to$ I.e.} to leading order $f(0)$ is approximated by a \underline{quadratic} piece-wise function. To avoid excessive calculations in this local region, however, all that is needed is to push this $f''(\xi)$ information into its gradient, which is captured by the locally affine representation of some function $g(r)$ (which has the same global behaviour of $f$). An easy way to handle this is to enforce $g(r)$ odd, for which a suitable form $f(r) = r g(r)$ emerges. Trivially, $g(r)$ must therefore be equal to $\frac{\partial p_l(r,0)}{\partial r}$, and this is the function we assume is locally affine:
+	\begin{equation}
+		\label{fExpansion}
+		\begin{aligned}
+			f(r') &\approx f(r_j) + \left[ g(r_j) +  g'(r_j)r_j \right](r'-r_j) \\
+			&= r'\left[ g(r_j) + g'(r_j) (r' - r_j) \right].
+		\end{aligned}
+	\end{equation}
+	Note that $g(r) \approx f(r)$ in the far-field approach, so we get the same $\mathcal{O}(\Delta r)$ behaviour globally -- we do push lots of information to $g'''(r)$ as a result of this odd behaviour, however this is well-bounded, missed by our half-index $r_{i \pm 1/2}$, and of order $\mathcal{O}(\Delta r^2)$.
+	
+	\profnote{Small algebraic check on~\eqref{fExpansion}: line 1 is strictly linear in $(r' - r_j)$, whereas line 2 includes the quadratic term $g'(r_j)(r'-r_j)^2$ (as you expand cleanly in~\eqref{fAddSubtract}), so lines 1 and 2 are not equal ($=$). Simply drop line 1 so~\eqref{fExpansion} directly writes $f(r') \approx r'[g(r_j) + g'(r_j)(r'-r_j)]$. Also clarify `$g(r) \approx f(r)$ in the far-field` (since $f(r) = r g(r)$, what matches is the relative cell variation, not their magnitudes).}
+	
+	Adding and subtracting the term $r_j$ to the preceding $r'$ term in~\eqref{fExpansion} gives,
+	\begin{equation}
+		\label{fAddSubtract}
+		\begin{aligned}
+			f(r') &= \left[r_j + (r' - r_j)\right]\left[g(r_j) + g'(r_j)(r' - r_j)\right] \\
+			&= r_j g(r_j) + \left[g(r_j) + r_j g'(r_j)\right](r' - r_j) + g'(r_j)(r' - r_j)^2 \\
+			&= f(r_j) + f'(r_j) (r'-r_j) + g'(r_j)(r'-r_j)^2,
+		\end{aligned}
+	\end{equation}
+	where each coefficient $\{f(r_j), f'(r_j), g'(r_j)\}$ is constant across cell $j$. This allows us to both rewrite equations~\eqref{fFVMDefinition:2} in the case of $g$ locally affine rather than $f$ locally affine, as
+	\begin{equation}
+		\label{gFVMDefinition}
+		f(r_j) = \frac{f_{j+1/2} + f_{j-1/2}}{2} - g'(r_j)\left(\frac{\Delta r_j}{2}\right)^2, \qquad f'(r_j) = \frac{f_{j+1/2} - f_{j-1/2}}{\Delta r_j},
+	\end{equation}
+	and replace each term of the summation in~\eqref{BIAQuad} with the updated:
+	\begin{equation}
+		\label{BIAQuadg}
+		\int^{r_{j+1/2}}_{r_{j-1/2}} f(r') \frac{\partial \mathcal{K}(r_i, r')}{\partial r'}\, dr' = f(r_j)\mathbf{K}^{(0)}_{ij} + f'(r_j)\mathbf{K}^{(1)}_{ij} + g'(r_j)\underbrace{\int^{r_{j+1/2}}_{r_{j-1/2}} (r'-r_j)^2 \frac{\partial \mathcal{K}(r_i, r')}{\partial r'}\, dr'}_{\mathbf{K}^{(2)}_{ij}}.
+	\end{equation}
+	In other words, the problem reduces to the case of the locally affine $f(r)$ approximation, plus the extra term $g'(r_j)\mathbf{K}^{(2)}_{ij}$. Applying the Fundamental Theorem of Calculus and integration by parts to $\mathbf{K}^{\{0, 1, 2\}}_{ij}$ (using equations~\eqref{BIAQuad} and~\eqref{BIAQuadg}),\spagnote{SPAG: added missing closing `)'}
+	\begin{subequations}
+		\label{KIntegralByParts}
+		\begin{align}	
+			\mathbf{K}^{(0)}_{ij} &= \mathcal{K}(r_i, r_{j+1/2}) - \mathcal{K}(r_i, r_{j-1/2}), \\[-2pt]
+			\mathbf{K}^{(1)}_{ij} &= \frac{\Delta r_j}{2}\left[\mathcal{K}(r_i,r_{j+1/2}) + \mathcal{K}(r_i,r_{j-1/2})\right] - \overbrace{\int^{r_{j+1/2}}_{r_{j-1/2}} \mathcal{K}(r_i,r')\, dr'}^{\mathbf{K}^P_{ij}}, \label{KIntegralByParts:1} \\
+			\mathbf{K}^{(2)}_{ij} &= \left(\frac{\Delta r_j}{2}\right)^2\left[\mathcal{K}(r_i, r_{j+1/2}) - \mathcal{K}(r_i, r_{j-1/2})\right] - 2 \underbrace{\int_{r_{j-1/2}}^{r_{j+1/2}} (r' - r_j)\mathcal{K}(r_i, r')\, dr'}_{\mathbf{K}^{S}_{ij}}. \label{KIntegralByParts:2}
+		\end{align}
+	\end{subequations}
+	First considering the simpler case of $f$ affine (thus neglecting the component $\mathbf{K}^{(2)}_{ij}$) to produce a leading-order solution to~\eqref{BIAQuad}, applying formula~\eqref{fFVMDefinition:2} gives:
+	\begin{equation}
+		\label{BIAQuad2}
+		\begin{aligned}
+			\frac{\partial^2 h(r_i,t)}{\partial t^2} &\approx \sum^N_{j = 1} f(r_{j+1/2})\mathcal{K}(r_i, r_{j+1/2}) - f(r_{j-1/2})\mathcal{K}(r_i, r_{j-1/2}) - f'(r_j)\mathbf{K}^P_{ij} \\
+			&= f(R)\mathcal{K}(r_i, R) - f(0)\mathcal{K}(r_i, 0) - \sum^N_{j = 1} f'(r_j)\mathbf{K}^P_{ij} \quad \text{(by telescoping)} \\
+			&\approx -\sum^N_{j = 1} f'(r_j) \mathbf{K}^P_{ij}\quad \text{(by boundary conditions)}.
+		\end{aligned}
+	\end{equation}
+	
+	Finally, by considering $g(r)$ locally affine rather than $f(r)$, and thus adding in the component $g'(r_j)\mathbf{K}^{(2)}_{ij}$ from~\eqref{KIntegralByParts:2}, we substitute~\eqref{KIntegralByParts} into~\eqref{BIAQuadg}. Note that in this case, we use the approximation method~\eqref{gFVMDefinition} rather than~\eqref{fFVMDefinition:2}, to include this locally affine behaviour. By telescoping and applying boundary conditions as before, we generate the full numerical solution to the interface:
+	\begin{equation}
+		\label{BIAQuadFull}
+		\begin{aligned}
+			\frac{\partial^2 h(r_i,t)}{\partial t^2} &\approx \sum^N_{j = 1} f(r_j)\mathbf{K}^{(0)}_{ij} + f'(r_j)\mathbf{K}^{(1)}_{ij} + g'(r_j)\mathbf{K}^{(2)}_{ij} \\
+			&= \sum^N_{j = 1} \underbrace{\left[f(r_j) + f'(r_j)\frac{\Delta r_j}{2} + g'(r_j)\left(\frac{\Delta r_j}{2}\right)^2\right]}_{f(r_{j+1/2})}\mathcal{K}(r_i, r_{j+1/2}) \\
+			&\qquad\quad - \underbrace{\left[f(r_j) - f'(r_j)\frac{\Delta r_j}{2} + g'(r_j)\left(\frac{\Delta r_j}{2}\right)^2\right]}_{f(r_{j-1/2})}\mathcal{K}(r_i, r_{j-1/2}) - f'(r_j)\mathbf{K}^P_{ij} - 2g'(r_j)\mathbf{K}^S_{ij} \\
+			&\approx \underline{-\sum^N_{j = 1} f'(r_j)\mathbf{K}^P_{ij} + 2g'(r_j)\mathbf{K}^S_{ij}} \quad \text{(by telescoping and boundary conditions)} \\[6pt]
+			&\approx \sum_{j=1}^N \left[ \frac{r_{j-1/2}\, g(r_{j-1/2}) - r_{j+1/2}\, g(r_{j+1/2})}{\Delta r_j} \mathbf{K}^P_{ij} + 2\,\frac{g(r_{j-1/2}) - g(r_{j+1/2})}{\Delta r_j} \mathbf{K}^S_{ij} \right].
+		\end{aligned}
+	\end{equation}
+	
+	The entire problem thus reduces to computing the\spagnote{SPAG: the computing $\to$ computing the} elements of the matrices $\mathbf{K}^R_{ij}$ and $\mathbf{K}^{(1)}_{ij}$. To reduce floating point errors near the singularity (where $m \to 1$), we use the Landen Transform~\cite{DLMF} $K1\left(m_1 := 1 - m = \frac{r - r'}{r + r'}\right) \mapsto$ \texttt{scipy.special.ellipkm1$(m_1)$}. For the off-diagonal terms, note that $\mathcal{K}(r_i, r')$ is completely smooth for $r'$ inside cell $j$, and thus integrating via a standard 20-point Gauss--Legendre quadrature \texttt{np.polynomial.legendre.leggauss(20)} suffices to balance accuracy with ease of computation. For the leading diagonal, we take advantage of the \texttt{QUADPACK} feature of \texttt{scipy.integrate.quad}, which uses Gauss-Kronrod rules with Wynn epsilon-extrapolation to handle the $K(m)$ logarithmic singularity. Our simulation uses the parameters \texttt{(points=[ri], epsabs=0, epsrel=1e-13)}.
+	
+	\profnote{Three tiny but important mathematical typos in~\eqref{BIAQuadFull} and the paragraph immediately below it for you to fix:
+		\begin{enumerate}
+			\item Line 4 of~\eqref{BIAQuadFull} is missing brackets after the minus sign: it should read $-\sum_{j=1}^N \left[f'(r_j)\mathbf{K}^P_{ij} + 2g'(r_j)\mathbf{K}^S_{ij}\right]$ (notice your line 5 already has the correct signs!).
+			\item In the sentence below~\eqref{BIAQuadFull}, `$\mathbf{K}^R_{ij}$ and $\mathbf{K}^{(1)}_{ij}$` should be `$\mathbf{K}^P_{ij}$ and $\mathbf{K}^S_{ij}$`.
+			\item The complementary parameter is $m_1 := 1 - m = \left(\frac{r - r'}{r + r'}\right)^2$ (missing the square!), and passing $m_1$ to \texttt{ellipkm1} exploits the \textbf{complementary elliptic parameter} to avoid catastrophic floating-point cancellation as $m \to 1^-$ (rather than the Landen transform).
+		\end{enumerate}
+	}
+	
+	To increase floating-point accuracy for scipy quadrature integration (in the $i = j$ cases), we use the transform $s = |r' - r_i|$, which gives:
+	\[
+	\mathbf{K}^P_{ii} = \int^{\Delta r_i / 2}_0 \left[\mathcal{K}(r_i, r_i + s) + \mathcal{K}(r_i, r_i - s)\right] ds, \qquad \mathbf{K}^S_{ii} = \int^{\Delta r_i / 2}_0 s \left[\mathcal{K}(r_i, r_i + s) - \mathcal{K}(r_i, r_i - s)\right] ds.
+	\]
+	\spagnote{SPAG: added square brackets around integrand of $\mathbf{K}^P_{ii}$ and comma between equations} Despite evaluating the kernel $\mathcal{K}$ at twice the number of points per quadrature integration step, moving the singularity to the edge $s = 0$ is more optimised for \texttt{QUADPACK}, allowing fewer integration steps overall and improving performance by approximately $17\%$ (for 2500 uniformly distributed points).
+	
+	\label{sec:FailedAsymptotics}
+	\flownote{Condensed your `Failed Asymptotic Expansions' section into one brief summary paragraph per your Q4 instruction, plus your short time-integration remark.}
+	An alternative local asymptotic expansion of~\eqref{BIAQuad}---approximating off-diagonal terms $\mathbf{K}^{(1)}_{ij} \approx 0$ ($i \neq j$) and evaluating the singular diagonal cell via the logarithmic expansion of $K(m)$~\cite{Taib1985, AbramowitzStegun1964, DLMF} to obtain $\mathbf{K}^{(1)}_{ii} = -\frac{\Delta r}{\pi r_i} + \mathcal{O}\left(\frac{\Delta r^3}{r_i^3}\ln\frac{r_i}{\Delta r}\right)$---was also investigated, but was found to lose around $10\%$ accuracy on directly neighbouring cells, motivating the full quadrature matrices $\mathbf{K}^P_{ij}$ and $\mathbf{K}^S_{ij}$ above. Given this interface acceleration $\partial_{tt} h(r,t)$, the time evolution is formulated as a first-order ODE system for the state $(h(t), w(t))$ with $dw/dt = \partial^2 h / \partial t^2$.
+	
+	\profnote{Rewrite the short purple `[FLOW]` summary paragraph above in your own words if you keep it, and mention explicitly which explicit time-stepping scheme you used in Term 1 (matching your RK2-type adaptive step description in Section III.A).}
+	
+	
+	\subsection{Surface Tension Extension}
+	\flownote{Placed your surface-tension dynamic boundary condition here as an add-on at the end of Theory per your Q2 instruction.}
+	
+	When considering capillary effects, we recover
+	\begin{equation}
+		\label{SurfaceTension}
+		\begin{aligned}
+			p_\text{liquid} &= p_\text{gas} + \frac{\kappa}{\text{We}},\\
+			\text{where } \kappa &= \frac{1}{r} \frac{\partial}{\partial r} \left(r \frac{\partial h(r,t)}{\partial r}\right),
+		\end{aligned}
+	\end{equation}
+	where $\text{We} := \frac{\rho R U^2}{\sigma}$ is the Weber number of the liquid~\cite{Batchelor1967, LandauLifshitz1987}.
+	
+	Mandre, Mani \& Brenner (2009)~\cite{MandreManiBrenner2009} showed that surface tension effects are negligible for initial dimple formation, where the local curvature is inherently small. However, as the dimple develops into the sharp ridge, surface tension effects rapidly attempt to smooth the interface, leading to capillary waves being released outwards at the rim (different to the bulk capillary smoothing mentioned above) -- a `rippling' effect~\cite{MandreManiBrenner2009}, that occurs\spagnote{SPAG: occur $\to$ occurs} as the smoothing of the interface corner near $h_\text{min}$ causes liquid to escape quickly through the slit created and overshoot, creating a diffraction pattern that launches ripples along the interface.
+	
+	\profnote{Great add-on placement! Two tiny checks: (1) note explicitly that $\kappa = \frac{1}{r}\partial_r(r \partial_r h)$ is the \emph{small-slope (linearised)} axisymmetric curvature valid for $|\partial_r h| \ll 1$; (2) check the sign convention of $\kappa/\mathrm{We}$ against your positive-$z$ orientation ($h(r,t) \ge 0$, convex downward droplet has $\kappa > 0$, raising $p_{\mathrm{liquid}}$ inside the drop above $p_{\mathrm{gas}}$, so $p_l = p_g + \kappa/\mathrm{We}$ is physically consistent!).}
+	
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\section{Summary of Work Done in Term 1}
+	
+	\profnote{\textbf{WARWICK PAGE LIMIT REMINDER:} In your final submission, Section III (\emph{Summary of Work Done in Term 1}) \textbf{must occupy no more than 2 pages}. I have deliberately included all of your Term 1 results, analysis, and figures below so nothing is lost; when trimming, keep the 2--3 strongest figures (e.g.\ Figs.~\ref{fig:Figure3HPJS}, \ref{fig:StokesScaling}, and \ref{fig:ConvergenceUniform}/\ref{fig:Figure3HPJSSurfaceTension}) and condense the surrounding prose tightly.}
+	
+	\authorfill{Term 1 Milestone Summary Table (Recommended by Warwick Brief)}{
+		Warwick's brief specifically suggests a concise bullet list or summary table so your supervisor can quickly assess your 10 weeks of work. Fill in the right-hand columns with your own realistic week numbers and status:
+		\begin{center}
+			\begin{tabular}{@{}p{0.18\textwidth}p{0.58\textwidth}p{0.16\textwidth}@{}}
+				\toprule
+				\textbf{Weeks} & \textbf{Milestone / Task Completed} & \textbf{Status} \\
+				\midrule
+				Weeks 1--2 & Literature review; lubrication \& BIM derivation & \textit{[Complete]} \\
+				Weeks 3--4 & Exploratory testing of Cauchy PV / Stroud--Secrest \& asymptotic kernel methods & \textit{[Investigated]} \\
+				Weeks 5--6 & Implemented coupled FVM--BIM solver (piecewise-affine $g(r)$, $\mathbf{K}^P, \mathbf{K}^S$) & \textit{[Complete]} \\
+				Weeks 7--8 & Validated against Hicks \& Purvis (2010) \& Sprittles BIM; $\mathrm{St}^{-1/3}$ scaling, convergence, runtime \& custom equidistribution mesh & \textit{[Complete]} \\
+				Weeks 9--10 & Preliminary explicit surface tension ($\mathrm{We}=3$); capillary-wave / Vichnevetsky analysis \& prototype implicit BDF2 tests & \textit{[In progress]} \\
+				\bottomrule
+			\end{tabular}
+		\end{center}
+	}
+	
+	\subsection{Validation, Stokes Scaling, Convergence and Mesh Optimisation}
+	
+	Forming this coupled system in an explicit time scheme, we configure a parabolic drop $h(r,t_0) = h_0(t_0) + \frac{1}{2}r^2$, where time is scaled such that $\bar{t} = 0$ (denoted $t^* := h_0$ in non-dimensional variables: the touchdown time) corresponds to the impact time of a rigid, immovable drop. Following earlier 2D work by Purvis \& Smith (2004)~\cite{PurvisSmith2004}, we rescale as:
+	\begin{equation}
+		\begin{aligned}
+			\{\bar{r},\bar{t},\bar{h},\bar{p}\} &= \left\{ \frac{r}{\delta\sqrt[3]{4} }, \frac{t - t^*}{\delta^2\sqrt[3]{2} }, \frac{h}{\delta^2\sqrt[3]{2} }, \frac{p \delta}{\sqrt[3]{2}} \right\},\\
+			\delta &:= \text{St}^{-1/3},
+		\end{aligned}
+	\end{equation}
+	where overbar coordinates represent scaled variables, and non-overbar coordinates are the regular non-dimensional quantities in the above theory. $h_0$ is chosen in these rescaled parameters such that timing starts at $t_0 = -8$, and regular measurements are taken from $\bar{t} = -6$ to $\bar{t} = 6$. In this respect, we aim to recreate Hicks \& Purvis (2010, Figure 3)~\cite{HicksPurvis2010}.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{images/Initial_Plot_NoST.pdf}
+		\caption{A comparison of the droplet's early dimple and ridge formation (no surface tension), with both Hicks \& Purvis (2010)~\cite{HicksPurvis2010}, and James Sprittles (internal benchmark: BIM solver for the full droplet surface). Simulation parameters of $N_r = 4096$, $N_t = 8000$ are used.}
+		\label{fig:Figure3HPJS}
+	\end{figure}
+	
+	In the above tests, we achieve an\spagnote{SPAG: a $\to$ an} $L_2$ RMS error of $0.19169$ and $0.04626$ (for $\bar{h}$ and $\bar{p}$ respectively) when comparing against Hicks \& Purvis (2010)~\cite{HicksPurvis2010}, and $0.14992$ and $0.03688$ when comparing against James Sprittles. A maximum $L_\infty$ error of $0.71086$ and $0.39380$ is achieved in the $\bar{t} = 6$ plot of Hicks \& Purvis, and $0.56049$ and $0.32377$ for the same plot in James Sprittles' results.
+	
+	Visually, the interface forms a dimple about $r = 0$, the boundary of which (a ring of maximal pressure, corresponding to points of minimum $\bar{h}$ in Figure~\ref{fig:Figure3HPJS}) traps a pocket of air~\cite{HicksPurvis2010}. Analytically, this ring radius $r_\text{ring}$ theoretically scales like $\text{St}^{-1/3}$, found by matching viscous lubrication pressure in the gas with the inviscid response in the droplet~\cite{HicksPurvis2010, SmithLiWu2003, BouwhuisEtAl2012}. Crucially, this scaling also holds for drop-drop collisions: we still recover much of the physics through this symmetric discussion~\cite{SmithLiWu2003}.
+	
+	We consider sufficiently large values of Stokes' number to neglect smoothing from the bulk capillary smoothing that emerges\spagnote{SPAG: emerge $\to$ emerges} at low Stokes number values~\cite{BouwhuisEtAl2012}.\spagnote{SPAG: removed stray word `effects'}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.7\textwidth]{images/Stokes_Scaling.pdf}
+		\caption{Scaling Results for the Dimple Radius against $O(\mathrm{St}^{-1/3})$, with no surface tension. 16 equidistant values of Stokes' Number are selected from the range $[3\times 10^3, 3 \times 10^5]$, and results for the dimple radius are scaled by the common factor $\approx 5.0763$ to fit with the theoretical $\mathrm{St}^{-1/3}$ curve. Simulations are run\spagnote{SPAG: ran $\to$ run} with fixed $N_r = 1500$, $N_t = 32000$. The results give a maximum deviation of $\approx 0.0484\%$ from the theoretical $\mathrm{St}^{-1/3}$ scaling.}
+		\label{fig:StokesScaling}
+	\end{figure}
+	
+	\profnote{\textbf{Great catch to add explicitly here:} Note in the caption/text that the dimple radius in Fig.~\ref{fig:StokesScaling} was measured at scaled time $\bar{t} = 15.0$. Dividing your fitted prefactor $5.0763$ by $4^{1/3}$ gives $\bar{r}_{\mathrm{ring}} \approx 3.20$, which is slightly below Hicks \& Purvis's (2010) late-time/touchdown prefactor $6.03$ ($\bar{r}_{\mathrm{ring}} \approx 3.80$) precisely because the dimple rim is still creeping slowly outward at finite $\bar{t} = 15.0$---highlighting this shows deep physical mastery!}
+	
+	Next, we study the convergence and complexity of the algorithm. Spatial and temporal sweeps are conducted to calculate $L_2$ and $L_\infty$ norm errors relative to a baseline simulation of parameters $N_r = 4096$, $N_t = 32000$, $\bar{t} \in [-8, 6]$, and results are taken at regular intervals starting with $\bar{t} = -6$.\spagnote{SPAG: added missing full stop}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{images/Convergence_JS_UniformMesh.pdf}
+		\caption{Convergence Results of my simulation (spatial\spagnote{SPAG: spacial $\to$ spatial} and temporal), tested across a wide variety of parameters, and compared against theoretical $O(N^{-2})$ and $O(N^{-1})$ convergence rates for space and time respectively. A uniform mesh is used, and a convergence threshold is drawn, characterising a 1-pixel difference on a 600DPI copy of Figure~\ref{fig:Figure3HPJS}.}
+		\label{fig:ConvergenceUniform}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{images/Runtime_Complexity_JS_UniformMesh.pdf}
+		\caption{A plot of the space and time complexity of the simulation, for both the main solver (i.e.\spagnote{SPAG: ie $\to$ i.e.} solving the coupled system~\eqref{LubricationND} and~\eqref{BoundaryIntegral}) and the pre-computation of the kernel data in equation~\eqref{BIAQuadFull}.}
+		\label{fig:RuntimeComplexity}
+	\end{figure}
+	
+	By utilising Python vectorisation, we are able to compute elements of the kernel in $O(N_r^{1.2})$, whilst the coupled solver loop scales from $O(N)$ for small values of $N_r$ to $O(N^2)$ asymptotically. This is because AHHHHHH???????? Nonetheless, by pre-computing the kernel information in $O(N^2)$ before the coupled solver loop starts\spagnote{SPAG: stats $\to$ starts}, we effectively improve the standard spatial $O(N^4)$ algorithm in Hicks \& Purvis (2010, 2011)~\cite{HicksPurvis2010, HicksPurvis2011} to an\spagnote{SPAG: a $\to$ an} $O(N^2)$ solution.
+	
+	\profnote{Two things to fix in the paragraph above before submitting:
+		\begin{enumerate}
+			\item Replace `AHHHHHH????????` with the real reason in your own words: each timestep runs an $O(N_r)$ banded tridiagonal FVM solve (\texttt{solve\_banded}) plus an $O(N_r^2)$ dense matrix--vector multiplication with your precomputed $\mathbf{K}^P, \mathbf{K}^S$ matrices. Because BLAS/NumPy matvec has a very small constant prefactor, the $O(N_r)$ overhead dominates at small $N_r$, while $O(N_r^2)$ dominates asymptotically at large $N_r$.
+			\item Double-check your `$O(N^4)$` complexity claim for Hicks \& Purvis (2010, 2011) before keeping it: a 1D axisymmetric dense BIM solve is typically $O(N_r^2)$ per matrix--vector multiply or $O(N_r^3)$ for direct dense inversion, rather than $O(N_r^4)$.
+		\end{enumerate}
+	}
+	
+	Furthermore, one can modify the distribution of spatial grid nodes to achieve heightened performance, taking advantage of the far-field pressure boundary condition $p(N,t) = 0$ (in other words, most of the physics is contained close to the centre) and the affine suitability of the function $g(r)$ in Section~\ref{sec:AffineApprox}. As previously covered, affine approximations for $f(r)$ break down at the origin, so it is intuitive to cluster points more densely in this region. Furthermore, Figure~\ref{fig:Figure3HPJS} reveals that, as the interface edges towards touchdown, the sharp corner around $h_\text{min}$ forms a spike in the pressure function, which locally acts like an\spagnote{SPAG: a $\to$ an} exponential of decreasing width, and thus breaks the assumption of $g(r)$ affine. This is confirmed in theory, where the high pressure in the dimple forces the incident water flow sideways, where pressure continuously builds.\spagnote{SPAG: added missing full stop}~\cite{SmithLiWu2003, HicksPurvis2010} This is visualised in more detail in Figure~\ref{fig:DropEvolutionNoST}.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.8\textwidth]{images/DropletEarlyEvolutionNoST.png}
+		\caption{A small-scale snapshot of the droplet interface, and related pressure function, at non-dimensional outer time $t \approx 0.041\, U/R$. Simulation parameters of $N_r = 1024$, $N_t = 8000$ are used, and one observes a pressure asymptote forming near touchdown. The heat-map in the upper image illustrates the pressure distribution in the droplet.}
+		\label{fig:DropEvolutionNoST}
+	\end{figure}
+	
+	\profnote{Quick dimensional check in the caption of Fig.~\ref{fig:DropEvolutionNoST}: non-dimensional time is scaled by $R/U$ (so dimensional time is $t \approx 0.041\,R/U$, not $U/R$, since $U/R$ has units of $\mathrm{s}^{-1}$!).}
+	
+	Though this pressure spike naturally emerges in schemes with no surface tension, we can improve accuracy by dynamically reducing the simulation time-step as $h_\text{min} \to 0$ in our explicit scheme (enforced by creating two distance guards in a 2nd-order Runge-Kutta-type structure: create two distance updates in the time-step, one from acceleration information and the other from velocity information, and enforce that the interface cannot move more than $1\%$ of $h_\text{min}$ in that time-step), and clustering more grid nodes around the dimple ring, in a smoothed exponential-like pattern. A typical approach of achieving the latter is the equidistribution principle, using a mesh density function $\rho(r)$ with $\int^R_0 \rho(r) \, dr = N$~\cite{HuangRussell2011}. This cleanly enforces $\Delta r_i = r_{i+1/2} - r_{i-1/2} \approx \frac{1}{\rho(r_i)}$. Our simulation uses the density mesh function
+	\begin{equation}
+		\label{CustomGridMeshNoST}
+		\rho(r) = e^{-2r} + 2e^{-(20(r-r_\text{ring}))^2},\spagnote{SPAG: fixed missing closing `)' per author confirmation}
+	\end{equation}
+	where $r_\text{ring}$ is determined via the scaling in Figure~\ref{fig:StokesScaling}.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{images/Convergence_JS_CustomMesh.pdf}
+		\caption{A copy of Figure~\ref{fig:ConvergenceUniform}, but using the custom grid as described by equation~\eqref{CustomGridMeshNoST}.}
+		\label{fig:ConvergenceCustom}
+	\end{figure}
+	
+	The data reveals that the addition of the custom mesh reduces $L_2$ error in $\bar{h}$ by $\approx 69\%$, and $\bar{p}$ $L_2$ error by $\approx 88\%$! Equivalently, we attain the same order of accuracy as a uniform grid, with $\approx 1.8 - 2.9\times$ fewer grid points respectively, corresponding to a simulation performance increase of $\approx 3-8\times$. Space and time complexity are unaffected.
+	
+	
+	\subsection{Preliminary Surface Tension and Implicit-Scheme Extensions}
+	
+	\flownote{Collected your surface tension results, capillary-wave analysis, and implicit-scheme prototype here per Q2 so they bridge cleanly into your Term 2 Work Plan.}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{images/Initial_Plot_ST.pdf}
+		\caption{A comparison of the droplet's early dimple and ridge formation (now with the inclusion of surface tension: $\text{We} = 3$), with both Hicks \& Purvis (2010)~\cite{HicksPurvis2010}, and James Sprittles (internal benchmark: BIM solver for the full droplet surface). The same simulation parameters\spagnote{SPAG: paramaters $\to$ parameters} as in Figure~\ref{fig:Figure3HPJS} are used. Note that the H\&P simulation does not take into account surface tension, and is used for reference only.}
+		\label{fig:Figure3HPJSSurfaceTension}
+	\end{figure}
+	
+	In the above tests, we achieve an\spagnote{SPAG: a $\to$ an} $L_2$ RMS error of $0.13517$ and $0.01579$ (for $\bar{h}$ and $\bar{p}$ respectively) when comparing against James Sprittles. A maximum $L_\infty$ error of $0.48839$ and $0.06467$ is achieved in the $\bar{t} = 6$ plot of James Sprittles' results. This is a huge improvement over the results obtained in Figure~\ref{fig:Figure3HPJS}, demonstrating that surface tension effects after $\bar{t} = 0$ are significant at $\text{We} = 3$, and that adding it to the 1D solver\spagnote{SPAG: solves $\to$ solver} captures much of the physics of a full Navier-Stokes solver (such as James Sprittles), whilst completing in mere seconds.
+	
+	\profnote{\textbf{Consistency check (per your Q5 confirmation):} Change `full Navier-Stokes solver (such as James Sprittles)` above to `full-droplet BIM solver (such as James Sprittles')` so it matches all your figure captions!}
+	
+	Adding surface tension also smooths the ridges present in Figure~\ref{fig:DropEvolutionNoST}, meaning the custom mesh clustered around the pressure asymptote is no longer necessary, however clustering around the centre is still useful for preserving the affine behaviour of $g(r)$.
+	
+	Fourier analysis on the coupled system~\cite{PurvisSmith2004} gives the dispersion relation $\omega = |k|^{3/2} / \sqrt{\text{We}}$~\cite{LandauLifshitz1987, ManiMandreBrenner2010}: as typical with capillary waves, thin waves travel faster in the medium~\cite{Lighthill1978}, and our assumptions of negligible far-field pressure break down as the capillary waves propagate undamped to the edges of the simulation~\cite{PurvisSmith2004}. As the interface is approximated as a weak parabola, rather than a full spherical surface in reality, the wave hits the $r = N$ boundary and creates severe boundary curvature that cannot be accurately resolved. The simulation grid resolution is thus limited by the characteristic wavelength $\text{St}^{-1/3}/\text{We}$~\cite{MandreManiBrenner2009} (giving a time-step upper limit of $2\left[\text{We}^{1/3} \frac{\min_i \Delta r_i}{\pi}\right]^{3/2}$~\cite{ManiMandreBrenner2010}), roughly $\bar{\lambda} = 0.0048$ for typical water-based parameters. Transforming to non-dimensional variables in the critical Nyquist limit (two grid points per wavelength, as an absolute minimum), we therefore require $\approx 7981$ uniform grid cells to accurately resolve the details -- a number which is difficult to achieve with the $O(N_r^2)$ scaling.
+	
+	\profnote{Your explicit capillary timestep formula $2\left[\mathrm{We}^{1/3}\frac{\min_i \Delta r_i}{\pi}\right]^{3/2}$ is algebraically spot-on! Adding one short parenthetical showing that it comes directly from $k_{\max} = \pi / \min_i \Delta r_i$ and $\omega_{\max}\Delta t \le 2$ (along with the pressure-balance origin of $\lambda \sim \mathrm{St}^{-1/3}/\mathrm{We}$) will make this immediately clear to a general physicist.}
+	
+	Hence, we search for a density mesh function which preserves capillary physics near the origin, but damps capillary wave motion in the far-field, before it hits the wall $r = N$.
+	
+	Vichnevetsky (1981)~\cite{Vichnevetsky1981} shows that, as the FVM scheme is non-dissipative, a 1D wave travelling between a small cell to a large cell loses speed, with frequency conserved~\cite{Vichnevetsky1981}. Hence, if we widen the grid in the far-field, even the fastest-moving capillary waves take increasingly long to reach the boundary. However, this widening creates a reflectance $\rho = \frac{c_L - c_R}{c_L + c_R}$, where $\{c_L,c_R\}$ is the wave group velocity in the left and right cells respectively~\cite{Vichnevetsky1981}. If this widening of cells is sharp, the significant reflection that occurs creates more curvature errors (as those discussed in the above paragraph) that cannot be resolved. Moreover, the critical value $\Delta r_i = \lambda/2$ (called the coarse-grid stop band) cannot be exceeded, as this causes total reflectance from the inability of the grid to accurately resolve the wave~\cite{Vichnevetsky1981}. The system is non-dissipative, so the energy is forced to reflect internally and interfere with other waves.
+	
+	Hence, a gradual widening of the cell width as $r \to N$ is key. This also aids the FVM solver, whose 1st-order discrete gradient operator errors become large over significant jumps in cell width. Exponential decay is a proposed way to handle this, scaled slightly so that the coarse-grid stop band is reached. We propose the density mesh function $\rho(r) = e^{-1.5r} + 0.3$, which ensures that any capillary wave with wavelength $\lambda \gtrsim 5$ is\spagnote{SPAG: are $\to$ is} physically resolved in the Nyquist limit.
+	
+	\profnote{Three quick checks in the paragraph above: (1) `scaled slightly so that the coarse-grid stop band is reached` almost certainly meant `is \textbf{not} reached`; (2) specify the units/meaning of `$\lambda \gtrsim 5$` (e.g.\ in $\bar{r}$ units vs.\ non-dimensional outer units); (3) avoid reusing $\rho$ for both mesh density and Vichnevetsky reflectance in adjacent paragraphs!}
+	
+	Another viable alternative is increasing the maximum grid length $N$ (or rather, stretching all grid nodes), which increases the time for capillary waves to reach the boundary, at the cost of decreased spatial accuracy. The exact value of such a suitable value of $N$ depends on the time duration of the simulation.
+	
+	To damp outgoing capillary waves before they reflect or reach $r = N$, we must migrate to a mildly dissipative, implicit time-integration scheme. Unlike explicit schemes, which require relevant time-step guards to handle the inherent stiffness of the coupled system (of order $h^3_\text{min}$ for lubrication stability~\cite{OronDavisBankoff1997, DiezKondic2002}, and order $\Delta r^{3/2}$ for capillary wave stability~\cite{BrackbillKotheZemach1992}), implicit schemes remain stable beyond these limits, meaning we have free rein of the choice of the time-step, depending on the required\spagnote{SPAG: requires $\to$ required} simulation accuracy~\cite{HouLowengrubShelley1994}. At the cost of solving a non-linear equation at each time-step (evaluating the coupled system at the next time-step to iteratively solve for the next value of $h$), in most cases the increased stability at larger time-steps actually increases performance significantly rather than harms it~\cite{HouLowengrubShelley1994, ManiMandreBrenner2010}.
+	
+	Hou, Lowengrub \& Shelley (1994)~\cite{HouLowengrubShelley1994} demonstrated that implicit Crank--Nicolson (coupled to interface BIMs) provides no numerical damping of the fastest capillary waves, requiring us to suppress them directly. Instead, we adopt the L-stable, second-order implicit scheme, 2nd-order Backward Differential Formula (BDF2).
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.7\textwidth]{images/Extended_Plot_Implicit_ST.pdf}
+		\caption{A full evolution of the droplet for times succeeding those measured in Figures~\ref{fig:Figure3HPJS} and~\ref{fig:Figure3HPJSSurfaceTension}, compared with internal benchmarks by James Sprittles (BIM, $\text{We} = 3$). The figure contains data for non-dimensional times $\bar{t} \in [40, 181]$.\spagnote{SPAG: added missing full stop and removed `TODO' note per author Q5 confirmation} To generate these results, the solver was upgraded to an implicit scheme, and simulation parameters $N_r = 2048$ were chosen.}
+		\label{fig:JSFullEvolution}
+	\end{figure}
+	
+	Though the extended region above pushes the limits of the assumed parabolic interface shape, we do take comfort in the fact that capillary waves are present and appear in roughly the same radius region. In fact, one can contort the $t = 0\, R/U$\spagnote{SPAG: R/W $\to$ R/U per author Q3 confirmation} curve to map onto the unit circle, for comparison with James Sprittles' full BIM solver. Applying the same transformation to the other curves (whilst tracking the mean descent via rigid descent), we obtain the results of Figure~\ref{fig:JSFullEvolutionCircleMap}. The strong matching of these results with internal benchmarks confirm\spagnote{SPAG: consider `confirms' (subject: matching)} that weak parabolic assumptions capture much of the physics until roughly $\bar{t} = 80$, after which capillary deviations significantly undershoot the expected results. All curves eventually converge to the expected results in the far-field limit, as the interface becomes increasingly well-approximated by the unit circle.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.7\textwidth]{images/Extended_Plot_Implicit_ST_CircleMap.pdf}
+		\caption{Prototype only:\spagnote{SPAG: labelled prototype only and removed `TODO' note per author Q5 confirmation} a transformation of Figure~\ref{fig:JSFullEvolution}, with parabolic interface mapped onto a descending rigid unit circle.}
+		\label{fig:JSFullEvolutionCircleMap}
+	\end{figure}
+	
+	
+	\subsection{Collaboration and Acknowledgements}
+	
+	\authorfill{Mandatory Attribution of Help Received and Pair-Working Statement (Warwick Requirement)}{
+		The Warwick brief requires you to acknowledge \textbf{all help received} (including from your project partner and supervisor) so your supervisor can accurately assess your Term 1 work, and optionally add a brief statement on pair working. Based on your Q6 reply, write 1 short paragraph in your own words covering:
+		\begin{itemize}
+			\item All theoretical derivations, code implementation, numerical verification, and figures presented in this report are your own independent work.
+			\item Acknowledge your supervisor, Prof.\ James Sprittles, for project guidance and for providing the internal full-droplet BIM benchmark datasets used in Figures~\ref{fig:Figure3HPJS}, \ref{fig:Figure3HPJSSurfaceTension}, \ref{fig:JSFullEvolution}, and~\ref{fig:JSFullEvolutionCircleMap}.
+			\item Briefly note the collaboration status with project partner Jiya Dhoot (that independent work streams have been pursued in Term 1 and will be integrated/compared in Term 2, e.g., asymptotic scaling analysis).
+		\end{itemize}
+	}
+	
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\section{Plan for Term 2}
+	
+	\profnote{\textbf{WARWICK PAGE LIMIT REMINDER:} Section IV (\emph{Plan for Term 2}) \textbf{must occupy no more than 1 page} in your final submission. Your Final Report is due \textbf{Thursday Week 10 of Term 2}, so plan to finish collecting new simulation results by the \textbf{end of Week 8}.}
+	
+	\flownote{Preserved your verbatim lab-book notes from Sections 6 and 7 below, followed by a clean Week 1--10 Term 2 template for you to populate in your own words per Q7.}
+	
+	For an analytic comparison, we can compare the $\text{St}^{-1/3}$ dimple scaling, asymptotics, and produce a kymograph\spagnote{SPAG: Kymo Graph $\to$ kymograph}.
+	
+	Disjoining Pressure (microscopic van der Waals attraction) pulls interfaces together. Knudsen Gas-Kinetic Slip (as $h$ goes to mean free path, the cushion strength is reduced as the molecules begin to slip). The scaling is achieved by the $\text{Kn}$ number. As the drop descends, the following things happen in order:
+	\begin{enumerate}
+		\item We get slip at the boundaries.
+		\item The bulk equations begin to break.
+	\end{enumerate}
+	To resolve this, we consider viscosity $\mu \to \mu(h)$ at these small scales.
+	
+	\authorfill{Structured Term 2 Work Plan (Weeks 1--10 Template --- Rewrite \& Populate in Your Own Words)}{
+		Turn your notes above into a concise, realistic Term 2 plan fitting on \textbf{one page maximum}. Adjust the week allocations below to match your actual priorities:
+		\begin{center}
+			\begin{tabular}{@{}p{0.16\textwidth}p{0.62\textwidth}p{0.15\textwidth}@{}}
+				\toprule
+				\textbf{Term 2 Weeks} & \textbf{Planned Tasks \& Deliverables} & \textbf{Target Output} \\
+				\midrule
+				Weeks 1--2 & Finalise implicit BDF2 solver with surface tension, far-field capillary-wave damping/mesh stretching, and re-run the Figure~\ref{fig:JSFullEvolutionCircleMap} prototype cleanly. & Validated BDF2 + ST solver \\
+				Weeks 3--5 & Implement microscale rupture physics into the coupled FVM--BIM model: van der Waals disjoining pressure and Knudsen gas-kinetic slip ($\mathrm{Kn}$, effective viscosity $\mu \to \mu(h)$) to predict bouncing vs.\ touchdown/coalescence boundaries. & Touchdown / bounce regime solver \\
+				Weeks 6--7 & Extended physical analysis: kymograph visualisations of film/dimple evolution, asymptotic comparisons (e.g.\ $\mathrm{St}^{-1/3}$ scaling, drop--drop symmetry factor of 4, and optional gas compressibility check). & Regime maps \& kymographs \\
+				Week 8 & Final parameter sweeps, convergence checks on extended physics, and reconciliation/integration with partner Jiya Dhoot. \textbf{Hard cutoff for collecting new results.} & Frozen final datasets \\
+				Weeks 9--10 & Final Report writing, figure refinement, proofreading, and submission (\textbf{Thursday Week 10}). & Final Report submission \\
+				\bottomrule
+			\end{tabular}
+		\end{center}
+	}
+	
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\section{Statement on use of AI tools}
+	
+	\authorfill{Statement on Use of AI Tools (Allowed Past the 10-Page Limit)}{
+		Complete this section honestly in accordance with University of Warwick Physics guidelines (e.g., stating if AI tools were used strictly for refactoring/reformatting your own lab-book notes into the Warwick \LaTeX\ template, generating the BibTeX bibliography from your cited sources, and flagging SPAG/mathematical audit points for your own revision, while confirming that all physics derivations, code, figures, and final prose are your own work).
+	}
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\bibliographystyle{plain}
+	\bibliography{LaTex_References}
+	
 \end{document}

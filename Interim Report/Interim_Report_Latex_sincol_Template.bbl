@@ -1,0 +1,223 @@
+\begin{thebibliography}{10}
+
+\bibitem{AbramowitzStegun1964}
+M.~Abramowitz and I.~A. Stegun, editors.
+\newblock {\em Handbook of Mathematical Functions with Formulas, Graphs, and
+  Mathematical Tables}.
+\newblock National Bureau of Standards, Washington, DC, 1964.
+
+\bibitem{Batchelor1967}
+G.~K. Batchelor.
+\newblock {\em An Introduction to Fluid Dynamics}.
+\newblock Cambridge University Press, Cambridge, 1967.
+
+\bibitem{BeatyLister2023}
+E.~Beaty and J.~R. Lister.
+\newblock Inertial and viscous dynamics of jump-to-contact between fluid drops
+  under van der {Waals} attraction.
+\newblock {\em Journal of Fluid Mechanics}, 957:A25, 2023.
+
+\bibitem{BouwhuisEtAl2012}
+W.~Bouwhuis, R.~C.~A. van~der Veen, T.~Tran, D.~L. Keij, K.~G. Winkels, I.~R.
+  Peters, D.~van~der Meer, C.~Sun, J.~H. Snoeijer, and D.~Lohse.
+\newblock Maximal air bubble entrainment at liquid-drop impact.
+\newblock {\em Physical Review Letters}, 109(26):264501, 2012.
+
+\bibitem{BrackbillKotheZemach1992}
+J.~U. Brackbill, D.~B. Kothe, and C.~Zemach.
+\newblock A continuum method for modeling surface tension.
+\newblock {\em Journal of Computational Physics}, 100(2):335--354, 1992.
+
+\bibitem{BreslinAndersen1994}
+J.~P. Breslin and P.~Andersen.
+\newblock {\em Hydrodynamics of Ship Propellers}.
+\newblock Cambridge University Press, Cambridge, 1994.
+
+\bibitem{DiezKondic2002}
+J.~A. Diez and L.~Kondic.
+\newblock Computing three-dimensional thin film flows including contact lines.
+\newblock {\em Journal of Computational Physics}, 183(1):274--306, 2002.
+
+\bibitem{Evans2010}
+L.~C. Evans.
+\newblock {\em Partial Differential Equations}.
+\newblock American Mathematical Society, Providence, RI, 2nd edition, 2010.
+
+\bibitem{GabaiEtAl2017}
+R.~Gabai, D.~Ilssar, R.~Shaham, N.~Cohen, and I.~Bucher.
+\newblock A rotational traveling wave based levitation device -- modelling,
+  design, and control.
+\newblock {\em Sensors and Actuators A: Physical}, 255:34--45, 2017.
+
+\bibitem{GelfandShilov1964}
+I.~M. Gel'fand and G.~E. Shilov.
+\newblock {\em Generalized Functions, Volume 1: Properties and Operations}.
+\newblock Academic Press, New York, 1964.
+
+\bibitem{GradshteynRyzhik2014}
+I.~S. Gradshteyn and I.~M. Ryzhik.
+\newblock {\em Table of Integrals, Series, and Products}.
+\newblock Academic Press, Amsterdam, 8th edition, 2014.
+
+\bibitem{Hamrock1994}
+B.~J. Hamrock.
+\newblock {\em Fundamentals of Fluid Film Lubrication}.
+\newblock McGraw-Hill, New York, 1994.
+
+\bibitem{HicksEtAl2012}
+P.~D. Hicks, E.~V. Ermanyuk, N.~V. Gavrilov, and R.~Purvis.
+\newblock Air trapping at impact of a rigid sphere onto a liquid.
+\newblock {\em Journal of Fluid Mechanics}, 695:310--320, 2012.
+
+\bibitem{HicksPurvis2010}
+P.~D. Hicks and R.~Purvis.
+\newblock Air cushioning and bubble entrapment in three-dimensional droplet
+  impacts.
+\newblock {\em Journal of Fluid Mechanics}, 649:135--163, 2010.
+
+\bibitem{HicksPurvis2011}
+P.~D. Hicks and R.~Purvis.
+\newblock Air cushioning in droplet impacts with liquid layers and other
+  droplets.
+\newblock {\em Physics of Fluids}, 23(6):062104, 2011.
+
+\bibitem{HouLowengrubShelley1994}
+T.~Y. Hou, J.~S. Lowengrub, and M.~J. Shelley.
+\newblock Removing the stiffness from interfacial flows with surface tension.
+\newblock {\em Journal of Computational Physics}, 114(2):312--338, 1994.
+
+\bibitem{HuangRussell2011}
+W.~Huang and R.~D. Russell.
+\newblock {\em Adaptive Moving Mesh Methods}.
+\newblock Springer, New York, 2011.
+
+\bibitem{IlssarBucherFlashner2017}
+D.~Ilssar, I.~Bucher, and H.~Flashner.
+\newblock Modeling and closed loop control of near-field acoustically levitated
+  objects.
+\newblock {\em Mechanical Systems and Signal Processing}, 85:367--381, 2017.
+
+\bibitem{Jackson1999}
+J.~D. Jackson.
+\newblock {\em Classical Electrodynamics}.
+\newblock John Wiley \& Sons, New York, 3rd edition, 1999.
+
+\bibitem{JosserandThoroddsen2016}
+C.~Josserand and S.~T. Thoroddsen.
+\newblock Drop impact on a solid surface.
+\newblock {\em Annual Review of Fluid Mechanics}, 48:365--391, 2016.
+
+\bibitem{Lamb1932}
+H.~Lamb.
+\newblock {\em Hydrodynamics}.
+\newblock Cambridge University Press, Cambridge, 6th edition, 1932.
+
+\bibitem{LandauLifshitz1987}
+L.~D. Landau and E.~M. Lifshitz.
+\newblock {\em Fluid Mechanics}, volume~6 of {\em Course of Theoretical
+  Physics}.
+\newblock Pergamon Press, Oxford, 2nd edition, 1987.
+
+\bibitem{Lighthill1978}
+J.~Lighthill.
+\newblock {\em Waves in Fluids}.
+\newblock Cambridge University Press, Cambridge, 1978.
+
+\bibitem{MandreManiBrenner2009}
+S.~Mandre, M.~Mani, and M.~P. Brenner.
+\newblock Precursors to splashing of liquid droplets on a solid surface.
+\newblock {\em Physical Review Letters}, 102(13):134502, 2009.
+
+\bibitem{ManiMandreBrenner2010}
+M.~Mani, S.~Mandre, and M.~P. Brenner.
+\newblock Events before droplet splashing on a solid surface.
+\newblock {\em Journal of Fluid Mechanics}, 647:163--185, 2010.
+
+\bibitem{MeseguerTrefethen2003}
+A.~Meseguer and L.~N. Trefethen.
+\newblock Linearized pipe flow to {Reynolds} number $10^7$.
+\newblock {\em Journal of Computational Physics}, 186(1):178--197, 2003.
+
+\bibitem{NowakowskiZajaczkowski2022}
+B.~Nowakowski and W.~M. Zajaczkowski.
+\newblock Stability of nonswirl axisymmetric solutions to the {Navier--Stokes}
+  equations.
+\newblock {\em Mathematical Methods in the Applied Sciences}, 46(4):4429--4459,
+  2023.
+
+\bibitem{DLMF}
+F.~W.~J. Olver, D.~W. Lozier, R.~F. Boisvert, and C.~W. Clark, editors.
+\newblock {\em {NIST} Handbook of Mathematical Functions}.
+\newblock Cambridge University Press, Cambridge, 2010.
+
+\bibitem{OronDavisBankoff1997}
+A.~Oron, S.~H. Davis, and S.~G. Bankoff.
+\newblock Long-scale evolution of thin liquid films.
+\newblock {\em Reviews of Modern Physics}, 69(3):931--980, 1997.
+
+\bibitem{Pozrikidis1992}
+C.~Pozrikidis.
+\newblock {\em Boundary Integral and Singularity Methods for Linearized Viscous
+  Flow}.
+\newblock Cambridge University Press, Cambridge, 1992.
+
+\bibitem{PurvisSmith2004}
+R.~Purvis and F.~T. Smith.
+\newblock Air-water interactions near droplet impact.
+\newblock {\em European Journal of Applied Mathematics}, 15(6):853--871, 2004.
+
+\bibitem{ReboucasLoewenberg2022}
+R.~B. Rebou{\c{c}}as and M.~Loewenberg.
+\newblock Resistance and mobility functions for the near-contact motion of
+  permeable particles.
+\newblock {\em Journal of Fluid Mechanics}, 938:A27, 2022.
+
+\bibitem{Schlichting1968}
+H.~Schlichting.
+\newblock {\em Boundary-Layer Theory}.
+\newblock McGraw-Hill, New York, 6th edition, 1968.
+
+\bibitem{SmithLiWu2003}
+F.~T. Smith, L.~Li, and G.~X. Wu.
+\newblock Air cushioning with a lubrication/inviscid balance.
+\newblock {\em Journal of Fluid Mechanics}, 482:291--318, 2003.
+
+\bibitem{Strauss2008}
+W.~A. Strauss.
+\newblock {\em Partial Differential Equations: An Introduction}.
+\newblock John Wiley \& Sons, Hoboken, NJ, 2nd edition, 2008.
+
+\bibitem{StroudSecrest1966}
+A.~H. Stroud and D.~Secrest.
+\newblock {\em Gaussian Quadrature Formulas}.
+\newblock Prentice-Hall, Englewood Cliffs, NJ, 1966.
+
+\bibitem{Taib1985}
+B.~B. Taib.
+\newblock {\em Boundary Integral Methods Applied to Cavitation Bubble
+  Dynamics}.
+\newblock PhD thesis, University of Wollongong, 1985.
+
+\bibitem{ThoroddsenEtAl2005}
+S.~T. Thoroddsen, T.~G. Etoh, K.~Takehara, N.~Ootsuka, and Y.~Hatsuki.
+\newblock The air bubble trapped under a drop impacting on a solid surface.
+\newblock {\em Journal of Fluid Mechanics}, 545:203--212, 2005.
+
+\bibitem{vanDamLeClerc2004}
+D.~B. van Dam and C.~Le~Clerc.
+\newblock Experimental study of the impact of an ink-jet printed droplet on a
+  solid substrate.
+\newblock {\em Physics of Fluids}, 16(9):3403--3414, 2004.
+
+\bibitem{Vichnevetsky1981}
+R.~Vichnevetsky.
+\newblock Propagation through numerical mesh refinement for hyperbolic
+  equations.
+\newblock {\em Mathematics and Computers in Simulation}, 23(4):344--353, 1981.
+
+\bibitem{Watson1944}
+G.~N. Watson.
+\newblock {\em A Treatise on the Theory of Bessel Functions}.
+\newblock Cambridge University Press, Cambridge, 2nd edition, 1944.
+
+\end{thebibliography}
