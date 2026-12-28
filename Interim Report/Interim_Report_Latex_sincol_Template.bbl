@@ -43,12 +43,6 @@ L.~C. Evans.
 \newblock {\em Partial Differential Equations}.
 \newblock American Mathematical Society, Providence, RI, 2nd edition, 2010.
 
-\bibitem{GabaiEtAl2017}
-R.~Gabai, D.~Ilssar, R.~Shaham, N.~Cohen, and I.~Bucher.
-\newblock A rotational traveling wave based levitation device -- modelling,
-  design, and control.
-\newblock {\em Sensors and Actuators A: Physical}, 255:34--45, 2017.
-
 \bibitem{GelfandShilov1964}
 I.~M. Gel'fand and G.~E. Shilov.
 \newblock {\em Generalized Functions, Volume 1: Properties and Operations}.
@@ -58,6 +52,11 @@ I.~M. Gel'fand and G.~E. Shilov.
 I.~S. Gradshteyn and I.~M. Ryzhik.
 \newblock {\em Table of Integrals, Series, and Products}.
 \newblock Academic Press, Amsterdam, 8th edition, 2014.
+
+\bibitem{gunn1949terminal}
+Ross Gunn and Gilbert~D Kinzer.
+\newblock The terminal velocity of fall for water droplets in stagnant air.
+\newblock {\em Journal of Atmospheric Sciences}, 6(4):243--248, 1949.
 
 \bibitem{Hamrock1994}
 B.~J. Hamrock.
@@ -133,11 +132,6 @@ M.~Mani, S.~Mandre, and M.~P. Brenner.
 \newblock Events before droplet splashing on a solid surface.
 \newblock {\em Journal of Fluid Mechanics}, 647:163--185, 2010.
 
-\bibitem{MeseguerTrefethen2003}
-A.~Meseguer and L.~N. Trefethen.
-\newblock Linearized pipe flow to {Reynolds} number $10^7$.
-\newblock {\em Journal of Computational Physics}, 186(1):178--197, 2003.
-
 \bibitem{NowakowskiZajaczkowski2022}
 B.~Nowakowski and W.~M. Zajaczkowski.
 \newblock Stability of nonswirl axisymmetric solutions to the {Navier--Stokes}
@@ -165,12 +159,6 @@ C.~Pozrikidis.
 R.~Purvis and F.~T. Smith.
 \newblock Air-water interactions near droplet impact.
 \newblock {\em European Journal of Applied Mathematics}, 15(6):853--871, 2004.
-
-\bibitem{ReboucasLoewenberg2022}
-R.~B. Rebou{\c{c}}as and M.~Loewenberg.
-\newblock Resistance and mobility functions for the near-contact motion of
-  permeable particles.
-\newblock {\em Journal of Fluid Mechanics}, 938:A27, 2022.
 
 \bibitem{Schlichting1968}
 H.~Schlichting.
