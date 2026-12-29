@@ -6,45 +6,45 @@ The style file: plain.bst
 Reallocating 'name_of_file' (item size: 1) to 17 items.
 Database file #1: LaTex_References.bib
 Warning--can't use both author and editor fields in GradshteynRyzhik2014
-You've used 39 entries,
+You've used 51 entries,
             2118 wiz_defined-function locations,
-            756 strings with 9581 characters,
-and the built_in function-call counts, 11743 in all, are:
-= -- 1144
-> -- 547
+            827 strings with 11837 characters,
+and the built_in function-call counts, 16146 in all, are:
+= -- 1554
+> -- 817
 < -- 1
-+ -- 220
-- -- 176
-* -- 817
-:= -- 2031
-add.period$ -- 117
-call.type$ -- 39
-change.case$ -- 194
++ -- 326
+- -- 270
+* -- 1198
+:= -- 2800
+add.period$ -- 153
+call.type$ -- 51
+change.case$ -- 277
 chr.to.int$ -- 0
-cite$ -- 40
-duplicate$ -- 448
-empty$ -- 943
-format.name$ -- 176
-if$ -- 2403
+cite$ -- 52
+duplicate$ -- 579
+empty$ -- 1245
+format.name$ -- 270
+if$ -- 3273
 int.to.chr$ -- 0
-int.to.str$ -- 39
-missing$ -- 54
-newline$ -- 198
-num.names$ -- 80
-pop$ -- 206
+int.to.str$ -- 51
+missing$ -- 66
+newline$ -- 258
+num.names$ -- 104
+pop$ -- 265
 preamble$ -- 1
-purify$ -- 166
+purify$ -- 237
 quote$ -- 0
-skip$ -- 269
+skip$ -- 355
 stack$ -- 0
-substring$ -- 675
-swap$ -- 42
+substring$ -- 942
+swap$ -- 54
 text.length$ -- 1
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 120
+type$ -- 168
 warning$ -- 1
-while$ -- 114
-width$ -- 41
-write$ -- 440
+while$ -- 152
+width$ -- 53
+write$ -- 572
 (There was 1 warning)

@@ -23,6 +23,13 @@ W.~Bouwhuis, R.~C.~A. van~der Veen, T.~Tran, D.~L. Keij, K.~G. Winkels, I.~R.
 \newblock Maximal air bubble entrainment at liquid-drop impact.
 \newblock {\em Physical Review Letters}, 109(26):264501, 2012.
 
+\bibitem{bouwhuis2012maximal}
+Wilco Bouwhuis, Roeland~CA van~der Veen, Tuan Tran, Diederik~L Keij, Koen~G
+  Winkels, Ivo~R Peters, Devaraj van~der Meer, Chao Sun, Jacco~H Snoeijer, and
+  Detlef Lohse.
+\newblock Maximal air bubble entrainment at liquid-drop impact.
+\newblock {\em Physical review letters}, 109(26):264501, 2012.
+
 \bibitem{BrackbillKotheZemach1992}
 J.~U. Brackbill, D.~B. Kothe, and C.~Zemach.
 \newblock A continuum method for modeling surface tension.
@@ -32,6 +39,29 @@ J.~U. Brackbill, D.~B. Kothe, and C.~Zemach.
 J.~P. Breslin and P.~Andersen.
 \newblock {\em Hydrodynamics of Ship Propellers}.
 \newblock Cambridge University Press, Cambridge, 1994.
+
+\bibitem{chan2011film}
+Derek~YC Chan, Evert Klaseboer, and Rogerio Manica.
+\newblock Film drainage and coalescence between deformable drops and bubbles.
+\newblock {\em Soft Matter}, 7(6):2235--2264, 2011.
+
+\bibitem{chubynsky2020bouncing}
+Mykyta~V Chubynsky, Kirill~I Belousov, Duncan~A Lockerby, and James~E
+  Sprittles.
+\newblock Bouncing off the walls: the influence of gas-kinetic and van der
+  waals effects in drop impact.
+\newblock {\em Physical Review Letters}, 124(8):084501, 2020.
+
+\bibitem{damak2016enhancing}
+Maher Damak, Md~Nasim Hyder, and Kripa~K Varanasi.
+\newblock Enhancing droplet deposition through in-situ precipitation.
+\newblock {\em Nature communications}, 7(1):12560, 2016.
+
+\bibitem{de2015wettability}
+Jolet De~Ruiter, Rudy Lagraauw, Dirk Van Den~Ende, and Frieder Mugele.
+\newblock Wettability-independent bouncing on flat surfaces mediated by thin
+  air films.
+\newblock {\em Nature physics}, 11(1):48--53, 2015.
 
 \bibitem{DiezKondic2002}
 J.~A. Diez and L.~Kondic.
@@ -47,6 +77,11 @@ L.~C. Evans.
 I.~M. Gel'fand and G.~E. Shilov.
 \newblock {\em Generalized Functions, Volume 1: Properties and Operations}.
 \newblock Academic Press, New York, 1964.
+
+\bibitem{gilet2015fluid}
+Tristan Gilet and Lydia Bourouiba.
+\newblock Fluid fragmentation shapes rain-induced foliar disease transmission.
+\newblock {\em Journal of the Royal Society Interface}, 12(104):20141092, 2015.
 
 \bibitem{GradshteynRyzhik2014}
 I.~S. Gradshteyn and I.~M. Ryzhik.
@@ -106,6 +141,12 @@ C.~Josserand and S.~T. Thoroddsen.
 \newblock Drop impact on a solid surface.
 \newblock {\em Annual Review of Fluid Mechanics}, 48:365--391, 2016.
 
+\bibitem{kolinski2012skating}
+John~M Kolinski, Shmuel~M Rubinstein, Shreyas Mandre, Michael~P Brenner,
+  David~A Weitz, and L~Mahadevan.
+\newblock Skating on a film of air: drops impacting on a surface.
+\newblock {\em Physical review letters}, 108(7):074503, 2012.
+
 \bibitem{Lamb1932}
 H.~Lamb.
 \newblock {\em Hydrodynamics}.
@@ -116,6 +157,16 @@ L.~D. Landau and E.~M. Lifshitz.
 \newblock {\em Fluid Mechanics}, volume~6 of {\em Course of Theoretical
   Physics}.
 \newblock Pergamon Press, Oxford, 2nd edition, 1987.
+
+\bibitem{lee2012does}
+Ji~San Lee, Byung~Mook Weon, Jung~Ho Je, and Kamel Fezzaa.
+\newblock How does an air film evolve into a bubble during drop impact?
+\newblock {\em Physical review letters}, 109(20):204501, 2012.
+
+\bibitem{lewin2024collision}
+Peter Lewin-Jones, Duncan~A Lockerby, and James~E Sprittles.
+\newblock Collision of liquid drops: bounce or merge?
+\newblock {\em Journal of Fluid Mechanics}, 995:A1, 2024.
 
 \bibitem{Lighthill1978}
 J.~Lighthill.
@@ -149,6 +200,12 @@ A.~Oron, S.~H. Davis, and S.~G. Bankoff.
 \newblock Long-scale evolution of thin liquid films.
 \newblock {\em Reviews of Modern Physics}, 69(3):931--980, 1997.
 
+\bibitem{pan2008experimental}
+Kuo-Long Pan, Chung~K Law, and Biao Zhou.
+\newblock Experimental and mechanistic description of merging and bouncing in
+  head-on binary droplet collision.
+\newblock {\em Journal of Applied Physics}, 103(6), 2008.
+
 \bibitem{Pozrikidis1992}
 C.~Pozrikidis.
 \newblock {\em Boundary Integral and Singularity Methods for Linearized Viscous
@@ -169,6 +226,11 @@ H.~Schlichting.
 F.~T. Smith, L.~Li, and G.~X. Wu.
 \newblock Air cushioning with a lubrication/inviscid balance.
 \newblock {\em Journal of Fluid Mechanics}, 482:291--318, 2003.
+
+\bibitem{sprittles2024gas}
+James~E Sprittles.
+\newblock Gas microfilms in droplet dynamics: When do drops bounce?
+\newblock {\em Annual Review of Fluid Mechanics}, 56(1):91--118, 2024.
 
 \bibitem{Strauss2008}
 W.~A. Strauss.
@@ -196,6 +258,13 @@ D.~B. van Dam and C.~Le~Clerc.
 \newblock Experimental study of the impact of an ink-jet printed droplet on a
   solid substrate.
 \newblock {\em Physics of Fluids}, 16(9):3403--3414, 2004.
+
+\bibitem{van2012direct}
+Roeland~CA Van Der~Veen, Tuan Tran, Detlef Lohse, and Chao Sun.
+\newblock Direct measurements of air layer profiles under impacting droplets
+  using high-speed color interferometry.
+\newblock {\em Physical Review E—Statistical, Nonlinear, and Soft Matter
+  Physics}, 85(2):026315, 2012.
 
 \bibitem{Vichnevetsky1981}
 R.~Vichnevetsky.

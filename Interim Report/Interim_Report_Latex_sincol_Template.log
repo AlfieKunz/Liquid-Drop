@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.3.23)  28 DEC 2026 22:30
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.3.23)  29 DEC 2026 18:30
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -559,6 +559,13 @@ File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 z/libraries\tikzlibrarytopaths.code.tex
 File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )))
+(C:\Users\Alfie\AppData\Local\Programs\MiKTeX\tex/latex/parskip\parskip.sty
+Package: parskip 2021-03-14 v2.0h non-zero parskip adjustments
+
+(C:\Users\Alfie\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count324
+))
 (C:\Users\Alfie\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
 aryarrows.meta.code.tex
 File: pgflibraryarrows.meta.code.tex 2025-08-29 v3.1.11a (3.1.11a)
@@ -578,7 +585,7 @@ decorations.code.tex
 \pgfdecoratedinputsegmentcompleteddistance=\dimen298
 \pgfdecoratedinputsegmentremainingdistance=\dimen299
 \pgf@decorate@distancetomove=\dimen300
-\pgf@decorate@repeatstate=\count324
+\pgf@decorate@repeatstate=\count325
 \pgfdecorationsegmentamplitude=\dimen301
 \pgfdecorationsegmentlength=\dimen302
 )
@@ -593,24 +600,24 @@ File: tikzlibrarycalc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 (C:\Users\Alfie\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
 tex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count325
+\l__color_backend_stack_int=\count326
 ) (Interim_Report_Latex_sincol_Template.aux)
 \openout1 = `Interim_Report_Latex_sincol_Template.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 70.
-LaTeX Font Info:    ... okay on input line 70.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 70.
-LaTeX Font Info:    ... okay on input line 70.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 70.
-LaTeX Font Info:    ... okay on input line 70.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 70.
-LaTeX Font Info:    ... okay on input line 70.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 70.
-LaTeX Font Info:    ... okay on input line 70.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 70.
-LaTeX Font Info:    ... okay on input line 70.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 70.
-LaTeX Font Info:    ... okay on input line 70.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 71.
+LaTeX Font Info:    ... okay on input line 71.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 71.
+LaTeX Font Info:    ... okay on input line 71.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 71.
+LaTeX Font Info:    ... okay on input line 71.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 71.
+LaTeX Font Info:    ... okay on input line 71.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 71.
+LaTeX Font Info:    ... okay on input line 71.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 71.
+LaTeX Font Info:    ... okay on input line 71.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 71.
+LaTeX Font Info:    ... okay on input line 71.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -650,24 +657,24 @@ LaTeX Font Info:    ... okay on input line 70.
 (C:\Users\Alfie\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
 ii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count326
+\scratchcounter=\count327
 \scratchdimen=\dimen303
 \scratchbox=\box70
-\nofMPsegments=\count327
-\nofMParguments=\count328
+\nofMPsegments=\count328
+\nofMParguments=\count329
 \everyMPshowfont=\toks39
-\MPscratchCnt=\count329
+\MPscratchCnt=\count330
 \MPscratchDim=\dimen304
-\MPnumerator=\count330
-\makeMPintoPDFobject=\count331
+\MPnumerator=\count331
+\makeMPintoPDFobject=\count332
 \everyMPtoPDFconversion=\toks40
 )
-LaTeX Font Info:    Trying to load font information for U+msa on input line 81.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 82.
 
  (C:\Users\Alfie\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 81.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 82.
 
 
 (C:\Users\Alfie\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
@@ -675,109 +682,101 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 
 LaTeX Font Warning: Font shape `OT1/cmr/bx/sc' undefined
-(Font)              using `OT1/cmr/bx/n' instead on input line 85.
+(Font)              using `OT1/cmr/bx/n' instead on input line 86.
 
 [1
 
 {C:/Users/Alfie/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}]
-Overfull \hbox (0.8413pt too wide) in paragraph at lines 102--102
-[]\OT1/cmr/bx/n/10 [PROFESSOR NOTE]: Crit-i-cal physics pol-ish: \OT1/cmr/m/n/1
-0 (1) Re-move `(en-tropy -- ...)` immediately---flattening
+<images/VanDerVeen2012_Fig4.png, id=13, 407.3619pt x 143.21506pt>
+File: images/VanDerVeen2012_Fig4.png Graphic file (type png)
+<use images/VanDerVeen2012_Fig4.png>
+Package pdftex.def Info: images/VanDerVeen2012_Fig4.png  used on input line 95.
+
+(pdftex.def)             Requested size: 409.71692pt x 144.04727pt.
+ [2 <./images/VanDerVeen2012_Fig4.png (PNG copy)>] [3] [4] [5] [6] [7] [8] [9] 
+[10]
+[11] [12]
+Overfull \hbox (11.28311pt too wide) in paragraph at lines 451--452
+\OT1/cmr/m/n/12 use the Lan-den Trans-form [[]] $\OML/cmm/m/it/12 K\OT1/cmr/m/n
+/12 1 [] \OMS/cmsy/m/n/12 7!$ \OT1/cmtt/m/n/12 scipy.special.ellipkm1$\OT1/cmr/
+m/n/12 (\OML/cmm/m/it/12 m[]\OT1/cmr/m/n/12 )$.
  []
 
-[2{C:/Users/Alfie/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/cm-super/cm-sup
-er-ts1.enc}] [3] [4] [5] [6] [7] [8] [9] [10] [11] [12]
-Overfull \hbox (27.276pt too wide) in paragraph at lines 466--467
-\OT1/cmr/m/n/12 we use the Lan-den Trans-form [[]] $\OML/cmm/m/it/12 K\OT1/cmr/
-m/n/12 1 [] \OMS/cmsy/m/n/12 7!$ \OT1/cmtt/m/n/12 scipy.special.ellipkm1$\OT1/c
-mr/m/n/12 (\OML/cmm/m/it/12 m[]\OT1/cmr/m/n/12 )$.
- []
 
-
-Overfull \hbox (1.1681pt too wide) in paragraph at lines 466--467
+Overfull \hbox (1.1681pt too wide) in paragraph at lines 451--452
 \OT1/cmr/m/n/12 com-pu-ta-tional ef-fi-ciency. For the sin-gu-lar di-ag-o-nal e
 n-tries ($\OML/cmm/m/it/12 i \OT1/cmr/m/n/12 = \OML/cmm/m/it/12 j$\OT1/cmr/m/n/
 12 ), we ex-ploit the \OT1/cmtt/m/n/12 QUADPACK
  []
 
 
-Overfull \hbox (38.89093pt too wide) detected at line 469
+Overfull \hbox (38.89093pt too wide) detected at line 454
 \OT1/cmr/bx/sc/12 K[] \OT1/cmr/m/n/12 = [][] [] \OML/cmm/m/it/12 ds;  \OT1/cmr/
 bx/sc/12 K[] \OT1/cmr/m/n/12 = [][] \OML/cmm/m/it/12 s [] ds:
  []
 
 [13]
-Overfull \hbox (42.70946pt too wide) in paragraph at lines 503--503
+Overfull \hbox (42.70946pt too wide) in paragraph at lines 488--488
  [] 
  []
 
 [14]
-Overfull \hbox (3.9193pt too wide) in paragraph at lines 514--515
-[]\OT1/cmr/m/n/12 Implementing the cou-pled FVM--BIM solver in Python with vec-
-torised pre-computation
- []
-
-<images/Initial_Plot_NoST.pdf, id=76, 567.45032pt x 471.3192pt>
+<images/Initial_Plot_NoST.pdf, id=75, 567.45032pt x 471.3192pt>
 File: images/Initial_Plot_NoST.pdf Graphic file (type pdf)
 <use images/Initial_Plot_NoST.pdf>
-Package pdftex.def Info: images/Initial_Plot_NoST.pdf  used on input line 527.
+Package pdftex.def Info: images/Initial_Plot_NoST.pdf  used on input line 512.
 (pdftex.def)             Requested size: 400.61703pt x 332.75473pt.
-[15]
+ [15{C:/Users/Alfie/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/cm-super/cm-s
+uper-ts1.enc}]
 <images/Stokes_Scaling.pdf, id=80, 499.867pt x 355.32385pt>
 File: images/Stokes_Scaling.pdf Graphic file (type pdf)
 <use images/Stokes_Scaling.pdf>
-Package pdftex.def Info: images/Stokes_Scaling.pdf  used on input line 538.
+Package pdftex.def Info: images/Stokes_Scaling.pdf  used on input line 523.
 (pdftex.def)             Requested size: 213.96529pt x 152.09227pt.
 <images/Convergence_JS_UniformMesh.pdf, id=81, 852.6455pt x 621.47784pt>
 File: images/Convergence_JS_UniformMesh.pdf Graphic file (type pdf)
 <use images/Convergence_JS_UniformMesh.pdf>
 Package pdftex.def Info: images/Convergence_JS_UniformMesh.pdf  used on input l
-ine 544.
+ine 529.
 (pdftex.def)             Requested size: 227.62206pt x 165.90466pt.
- [16 <./images/Initial_Plot_NoST.pdf>]
-Overfull \hbox (7.63164pt too wide) in paragraph at lines 552--553
-[]\OT1/cmr/m/n/12 Next, we stud-ied con-ver-gence and com-pu-ta-tional com-plex
--ity rel-a-tive to a high-resolution
- []
-
-[17 <./images/Stokes_Scaling.pdf> <./images/Convergence_JS_UniformMesh.pdf>]
-<images/Initial_Plot_ST.pdf, id=349, 567.45032pt x 471.3192pt>
+ [16 <./images/Initial_Plot_NoST.pdf>] [17 <./images/Stokes_Scaling.pdf> <./ima
+ges/Convergence_JS_UniformMesh.pdf>] [18]
+<images/Initial_Plot_ST.pdf, id=354, 567.45032pt x 471.3192pt>
 File: images/Initial_Plot_ST.pdf Graphic file (type pdf)
 <use images/Initial_Plot_ST.pdf>
-Package pdftex.def Info: images/Initial_Plot_ST.pdf  used on input line 585.
+Package pdftex.def Info: images/Initial_Plot_ST.pdf  used on input line 572.
 (pdftex.def)             Requested size: 400.61703pt x 332.75473pt.
-
-[18] [19 <./images/Initial_Plot_ST.pdf>] [20]
-<images/Extended_Plot_Implicit_ST_CircleMap.pdf, id=431, 511.86726pt x 651.0884
+ [19 <./images/Initial_Plot_ST.pdf>] [20]
+<images/Extended_Plot_Implicit_ST_CircleMap.pdf, id=432, 511.86726pt x 651.0884
 7pt>
 File: images/Extended_Plot_Implicit_ST_CircleMap.pdf Graphic file (type pdf)
 <use images/Extended_Plot_Implicit_ST_CircleMap.pdf>
 Package pdftex.def Info: images/Extended_Plot_Implicit_ST_CircleMap.pdf  used o
-n input line 605.
+n input line 592.
 (pdftex.def)             Requested size: 309.56265pt x 393.77562pt.
- [21 <./images/Extended_Plot_Implicit_ST_CircleMap.pdf>]
-Underfull \hbox (badness 2608) in paragraph at lines 636--636
+ [21] [22 <./images/Extended_Plot_Implicit_ST_CircleMap.pdf>]
+Underfull \hbox (badness 2608) in paragraph at lines 623--623
 \OT1/cmr/m/n/10 kinetic slip ($[]$, $\OML/cmm/m/it/10 ^^V \OMS/cmsy/m/n/10 ! \O
 ML/cmm/m/it/10 ^^V\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 h\OT1/cmr/m/n/10 )$) to map
  bounce vs. touch-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 636--636
+Underfull \hbox (badness 10000) in paragraph at lines 623--623
 []\OT1/cmr/m/n/10 Rupture /
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 636--636
+Underfull \hbox (badness 10000) in paragraph at lines 623--623
 \OT1/cmr/m/n/10 bounce regime
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 636--636
+Underfull \hbox (badness 10000) in paragraph at lines 623--623
 []\OT1/cmr/m/n/10 Final frozen
  []
 
-[22] (Interim_Report_Latex_sincol_Template.bbl [23] [24] [25]) [26]
+[23] (Interim_Report_Latex_sincol_Template.bbl [24] [25] [26] [27]) [28]
 (Interim_Report_Latex_sincol_Template.aux)
  ***********
 LaTeX2e <2025-11-01>
@@ -789,13 +788,13 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
  ) 
 Here is how much of TeX's memory you used:
- 16204 strings out of 467871
- 333511 string characters out of 5418376
- 743887 words of memory out of 5000000
- 44774 multiletter control sequences out of 15000+600000
- 641640 words of font info for 93 fonts, out of 8000000 for 9000
+ 16577 strings out of 467871
+ 338846 string characters out of 5418376
+ 751454 words of memory out of 5000000
+ 45140 multiletter control sequences out of 15000+600000
+ 641294 words of font info for 92 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,16n,104p,1396b,830s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,16n,104p,1909b,828s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/Alfie/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
 cmbx10.pfb><C:/Users/Alfie/AppData/Local/Programs/MiKTeX/fonts/type1/public/ams
 fonts/cm/cmbx12.pfb><C:/Users/Alfie/AppData/Local/Programs/MiKTeX/fonts/type1/p
@@ -828,10 +827,10 @@ Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt12.pfb><C:/Users/Alfie/AppDa
 ta/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb><C:/Use
 rs/Alfie/AppData/Local/Programs/MiKTeX/fonts/type1/public/cm-super/sfrm1200.pfb
 >
-Output written on Interim_Report_Latex_sincol_Template.pdf (26 pages, 753402 by
-tes).
+Output written on Interim_Report_Latex_sincol_Template.pdf (28 pages, 1105106 b
+ytes).
 PDF statistics:
- 629 PDF objects out of 1000 (max. 8388607)
+ 636 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
- 38 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 43 words of extra memory for PDF output out of 10000 (max. 10000000)
 
