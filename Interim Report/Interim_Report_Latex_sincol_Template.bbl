@@ -98,6 +98,12 @@ B.~J. Hamrock.
 \newblock {\em Fundamentals of Fluid Film Lubrication}.
 \newblock McGraw-Hill, New York, 1994.
 
+\bibitem{hendrix2016universal}
+Maurice~HW Hendrix, Wilco Bouwhuis, Devaraj van~der Meer, Detlef Lohse, and
+  Jacco~H Snoeijer.
+\newblock Universal mechanism for air entrainment during liquid impact.
+\newblock {\em Journal of fluid mechanics}, 789:708--725, 2016.
+
 \bibitem{HicksEtAl2012}
 P.~D. Hicks, E.~V. Ermanyuk, N.~V. Gavrilov, and R.~Purvis.
 \newblock Air trapping at impact of a rigid sphere onto a liquid.
@@ -199,6 +205,11 @@ F.~W.~J. Olver, D.~W. Lozier, R.~F. Boisvert, and C.~W. Clark, editors.
 A.~Oron, S.~H. Davis, and S.~G. Bankoff.
 \newblock Long-scale evolution of thin liquid films.
 \newblock {\em Reviews of Modern Physics}, 69(3):931--980, 1997.
+
+\bibitem{oron1997long}
+Alexander Oron, Stephen~H Davis, and S~George Bankoff.
+\newblock Long-scale evolution of thin liquid films.
+\newblock {\em Reviews of modern physics}, 69(3):931, 1997.
 
 \bibitem{pan2008experimental}
 Kuo-Long Pan, Chung~K Law, and Biao Zhou.

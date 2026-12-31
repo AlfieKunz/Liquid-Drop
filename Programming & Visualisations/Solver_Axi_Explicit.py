@@ -144,7 +144,7 @@ if BATCH_Args.out: SAVEFILE = ""; SAVESIMULATION = False
 if SimulationConfig.startswith("Water"):
     # Sets up water-like configuration into a non-dimensionless constant. Afer this, we can remove all dimensions from further points.
     rho = 1e3
-    R = 5e-4
+    L = 5e-4
     U = 1.0
     mu_g = 1.8e-5
     mu_l = 1e-3
@@ -152,8 +152,8 @@ if SimulationConfig.startswith("Water"):
     sigma = 72.8e-3 # Surface tension of water.
     
     ScalingFactor = 1.0
-    St = ScalingFactor * rho * R * U / mu_g
-    We = rho * U**2 * R / sigma
+    St = ScalingFactor * rho * L * U / mu_g
+    We = rho * U**2 * L / sigma
     # Re = rho * U * R / mu_l #? Is this mu_g or mu_l?
 
 elif SimulationConfig.startswith("JS"):
