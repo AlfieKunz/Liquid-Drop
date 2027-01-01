@@ -20,6 +20,7 @@
 \usepackage{tikz}
 \usepackage{parskip}
 \usetikzlibrary{arrows.meta, decorations.pathreplacing, calc}
+\usepackage{multicol}
 
 % --- TEMPORARY EDITORIAL/PROFESSOR NOTES (REMOVE BEFORE FINAL SUBMISSION) ---
 \usepackage{xcolor}
@@ -97,14 +98,14 @@
 		\label{fig:ExperimentDimple}
 	\end{figure}
 	
-	It is also worth mentioning that these drop-solid collisions are not interchangeable with binary droplet collisions. In fact, bounces upon solid impacts only happen for nano-smooth surfaces, as small ridges can puncture through the air film and stick to the liquid~\cite{de2015wettability, sprittles2024gas} (Lee et al (2012)~\cite{lee2012does} resisted puncturing using a polished silicon wafer with RMS roughness $\approx 2\,\text{nm}$, whilst van der Veen et al (2012)~\cite{van2012direct} demonstrated similar effects using glass slides with average roughness $\approx 10\,\text{nm}$). However, experiments detecting trapped air bubbles in binary impacts remain a challenge~\cite{HicksPurvis2011}. Comfortingly, by exploiting the symmetry the change in physics simply involve replacing the gas no-slip condition at the solid with the free-slip condition $\left. \frac{\partial u_r}{\partial z}\right|_{z=0} = 0$~\cite{lewin2024collision}, increasing the effective radial flux in equation \eqref{LubricationND} by a factor of 4~\cite{HicksPurvis2011}. In other words, drop-drop collisions can be modelled simply by scaling the Stokes number value used in simulations by the same factor.
+	It is also worth mentioning that these drop-solid collisions are not interchangeable with binary droplet collisions. In fact, bounces upon solid impacts only happen for nano-smooth surfaces, as small ridges can puncture through the air film and stick to the liquid~\cite{de2015wettability, sprittles2024gas} (Lee et al (2012)~\cite{lee2012does} resisted puncturing using a polished silicon wafer with RMS roughness $\approx 2\,\text{nm}$, whilst van der Veen et al (2012)~\cite{van2012direct} demonstrated similar effects using glass slides with average roughness $\approx 10\,\text{nm}$). However, experiments detecting trapped air bubbles in binary impacts remain a challenge~\cite{HicksPurvis2011}. Comfortingly, by exploiting the symmetry the change in physics simply involve replacing the gas no-slip condition at the solid with the free-slip condition $\left. \frac{\partial u_r}{\partial z}\right|_{z=0} = 0$~\cite{lewin2024collision}, increasing the effective radial flux in equation \eqref{LubricationND} by a factor of 4~\cite{HicksPurvis2011, oron1997long}. In other words, drop-drop collisions can be modelled simply by scaling the Stokes number value used in simulations by the same factor.
 	
 	Lee et al. (2012) and van der Veen et al. (2012)~\cite{lee2012does, van2012direct} also note the relation $L \gg h$ (with $L/h \sim 2\times10^3$, where $L$ is the droplet length, and $h$ is the droplet height from the surface: see Figure \ref{fig:ExperimentDimple}): the gas film thins to nanometre scales whilst the interface remains locally flat, making direct 3D Navier-Stokes solvers not only expensive but inadequate. Bouwhuis et al (2012)~\cite{bouwhuis2012maximal} instead considered a Boundary Integral Method (BIM), which assumes that the droplet is a potential flow such that the equations reduce to the interface itself. Exploiting symmetry, this produces a 1D problem (a line integral over the entire spherical interface) for 3D drop-solid impacts.
 	
-	The foundation of this paper's theory is laid out by Hicks \& Purvis (2010)~\cite{HicksPurvis2010}, who simplified the coupled problem to a tractable reduced-order 1D problem: by expanding on the $L \gg h$ relation, they consider a substantially zoomed portion of the interface impact (centred at the origin) to propose a locally weak quadratic interface shape rather than the true spherical geometry. The critical assumption of this paper is that the gas is assumed to be sufficiently incompressible and viscous (whilst the liquid remains inviscid), such that air-lubrication cushioning equations well-approximate the full Navier-Stokes solution in the previously mentioned models. Specifically, Smith, Li \& Wu (2003)~\cite{SmithLiWu2003} and Hicks \& Purvis (2010)~\cite{HicksPurvis2010} demonstrated that the viscous requirement holds under a critical liquid Reynolds number value of $\text{Re} \approx 10^7$: for the applications presented above (for example in the falling of drizzle and rain onto a surface, where a typical drop has diameter $\approx 0.07\text{--} 5.76\,\text{mm}$ which fall and hit the ground with impact speed $0.18 \text{--} 9.17\,\text{m\,s}^{-1}$~\cite{gunn1949terminal}), we recover a Reynolds number value of $\approx 1\times 10^2\text{--} 5\times 10^4$ and Stokes number of $\approx 4\times 10^3\text{--} 1.3\times 10^6$ respectively: well below the theoretical limit, and in keeping with both an inviscid liquid and the gas-to-liquid density ratio $\rho_g / \rho_l \ll \text{St}^{-1/3}$~\cite{SmithLiWu2003, HicksPurvis2010}. This $\text{St}^{-1/3}$ scaling also describes the dimple radius $L/R$, and is crucial for validation: this arises from balancing viscous gas lubrication to unsteady liquid inertia~\cite{HicksPurvis2010,JosserandThoroddsen2016}, and is verified experimentally by Bouwhuis et al (2012)~\cite{bouwhuis2012maximal}.
+	The foundation of this paper's theory is laid out by Hicks \& Purvis (2010)~\cite{HicksPurvis2010}, who simplified the coupled problem to a tractable reduced-order 1D problem: by expanding on the $L \gg h$ relation, they consider a substantially zoomed portion of the interface impact (centred at the origin) to propose a locally weak quadratic interface shape rather than the true spherical geometry. The critical assumption of this paper is that the gas is assumed to be sufficiently incompressible and viscous (whilst the liquid remains inviscid), such that air-lubrication cushioning equations well-approximate the full Navier-Stokes solution in the previously mentioned models. Specifically, Smith, Li \& Wu (2003)~\cite{SmithLiWu2003} and Hicks \& Purvis (2010)~\cite{HicksPurvis2010} demonstrated that the viscous requirement holds under a critical liquid Reynolds number value of $\text{Re} \approx 10^7$: for the applications presented above (for example in the falling of drizzle and rain onto a surface, where a typical drop has diameter $\approx 0.07\text{--} 5.76\,\text{mm}$ which fall and hit the ground with impact speed $0.18 \text{--} 9.17\,\text{m\,s}^{-1}$~\cite{gunn1949terminal}), we recover a Reynolds number value of $\approx 1\times 10^2\text{--} 5\times 10^4$ and Stokes number of $\approx 4\times 10^3\text{--} 1.3\times 10^6$ respectively: well below the theoretical limit, and in keeping with both an inviscid liquid and the gas-to-liquid density ratio $\rho_g / \rho_l \ll \text{St}^{-1/3}$~\cite{SmithLiWu2003, HicksPurvis2010}. This $\text{St}^{-1/3}$ scaling also describes the dimple radius $\ell/L$, and is crucial for validation: this arises from balancing viscous gas lubrication to unsteady liquid inertia~\cite{HicksPurvis2010,JosserandThoroddsen2016}, and is verified experimentally by Bouwhuis et al (2012)~\cite{bouwhuis2012maximal}.
 	Hicks \& Purvis (2010)~\cite{HicksPurvis2010} also theoretically postulate and numerically demonstrate that oblique droplet impacts (for sufficiently small impact speeds) act like normal impacts to leading order. Their theory is outlined in Cartesian coordinates (for which integrating over the surface models the drop as an infinitely long cylinder in $\hat{z}$), then converted into axisymmetric coordinates for validity (where integrating instead gives a spherical droplet interface).
 	
-	The aim of this project reduces to computationally modelling both the liquid and gas fluids under the key reduced-order 1D assumptions laid out by the normal impact case of Hicks \& Purvis (2010, 2011)~\cite{HicksPurvis2010, HicksPurvis2011}, along with further novel optimisations to reduce the spatial complexity (discussed and evaluated rigorously in Section \ref{sec:Theory}), and discuss its nature of convergence and applicability to full BIM solvers, and how malleable the method is to the addition of new physics. Specifically, after recreating the standard benchmark of Figure 3, Hicks \& Purvis (2010)~\cite{HicksPurvis2010}, we consider the addition of surface tension effects (which acts against the natural deformation of the droplet interface via inertia) and micro-scale touchdown (disjoining pressure from van der Waals attraction, and film pressure weakening from Knudsen gas-kinetic slip).
+	The aim of this project reduces to computationally modelling both the liquid and gas fluids under the key reduced-order 1D assumptions laid out by the normal impact case of Hicks \& Purvis (2010, 2011)~\cite{HicksPurvis2010, HicksPurvis2011}, along with further novel optimisations to reduce the spatial complexity (discussed and evaluated rigorously in Section \ref{sec:Theory}), and discuss its nature of convergence and applicability to full BIM solvers, and how malleable the method is to the addition of new physics. Specifically, after recreating the standard benchmark of Figure 3, Hicks \& Purvis (2010)~\cite{HicksPurvis2010}, we consider the addition of surface tension effects (which acts against the natural deformation of the droplet interface via inertia) and micro-scale touchdown (disjoining pressure from van der Waals attraction~\cite{oron1997long}, and film pressure weakening from Knudsen gas-kinetic slip).
 	A wide variety of Stokes number values are studied to verify the aforementioned $\text{St}^{-1/3}$ scaling, with a particular parameter space being $\text{St} = 1.0\times 10^4$, and $\text{We} \in \{3, 1000\}$ (with the latter being negligible to consequently ignore surface tension effects).
 	The following sections begin by outlining the relevant assumptions and boundary conditions in modelling each respective fluid, then rigorously derive the coupled system between the gas lubrication equations and the BIM (section \ref{sec:Theory}). We present our work in full axisymmetric coordinates, unlike the preceding Hicks \& Purvis (2010)~\cite{HicksPurvis2010} paper, to bring to life the elegant BIM approximations and elliptical integrals (section \ref{sec:Term1}). Similar work with equivalent Cartesian calculations and results are in development by project partner Jiya Dhoot, and will be compared for validity (see Section \ref{sec:Term2}). Results of numerical simulations are then presented, with complementary discussion for algorithmic optimisation and convergence. Finally, we discuss the plans for the future of this project, until submission of the final paper (section \ref{sec:Term2}).
 	
@@ -114,48 +115,59 @@
 	
 	\subsection{Overview of the Model, and Key Assumptions}
 	
-	We begin by laying out the physical model, in the $(r,z)$ plane: imagine a solid sheet at $z=0$, and an interface initially described by the weak parabola $z = h(r,t)$, $h(r,0) = h_0 + r^2/2$ that initially descents downwards at speed $U$. This interface separates the liquid (upper) from the gas (lower). By the symmetry, the entire system is described using axisymmetric coordinates, and can thus be integrated in $\phi \in [0,2\pi]$ to produce a 3D, paraboloid droplet.
+	We begin by laying out the physical model, in the $(r,z)$ plane: imagine a solid sheet at $z=0$, and an interface initially described by the weak parabola $z = h(r,t)$, $h(r,0) = h_0 + r^2/2$ that initially descends downwards at speed $U$. This interface separates the liquid (upper) from the gas (lower). By the symmetry, the entire system is described using axisymmetric coordinates, and can thus be integrated in $\phi \in [0,2\pi]$ to produce a 3D, paraboloid droplet.
 	
 	The key physical (non-dimensional) parameters of investigation are the system's Stokes Number (describing the force ratio of liquid inertia to gas viscosity), $\text{St} = \frac{\rho_l L U}{\mu_g}$~\cite{hendrix2016universal}, and the liquid's Weber number (the ratio of liquid inertia to interfacial surface tension, which acts oppositely to smooth curvature), $\text{We} = \frac{\rho_l L U^2}{\sigma_l}$~\cite{ManiMandreBrenner2010}. In both of these equations, $L$ is the characteristic droplet length, $\rho_l$ is the liquid density, $\mu_g$ is the dynamic gas viscosity, and $\sigma_l$ is the liquid surface tension parameter.
 	
-	We assume that the liquid is sufficiently inviscid and dense relative to the liquid, and has a locally smooth interface (coming from sufficiently large surface tension effects and $h(r,0)$ containing no first-order terms) from which all forces act. Specifically, this means that the $h(r,t)$ is locally flat for $r$ sufficiently small, and that all body forces are negligible (ie: gravity, which can be neglected as the liquid's Froude number is large~\cite{HicksPurvis2010}). From these assumptions, and enforcing that $h_0$ is large enough such that the droplet initially descends rigidly, we claim that Kelvin's Circulation Theorem applies, and thus the liquid well-approximates a potential flow~\cite{LandauLifshitz1987}. In other words, Laplace's equation $\nabla^2 \phi_l = 0$ is satisfied (notating $\phi_l$ as the liquid potential).
+	We assume that the liquid is sufficiently inviscid and dense relative to the gas, and has a locally smooth interface (coming from sufficiently large surface tension effects and $h(r,0)$ containing no first-order terms) from which all forces act. Specifically, this means that the $h(r,t)$ is locally flat for $r$ sufficiently small, and that all body forces are negligible (ie: gravity, which can be neglected as the liquid's Froude number is large~\cite{HicksPurvis2010}). From these assumptions, and enforcing that $h_0$ is large enough such that the droplet initially descends rigidly, we claim that Kelvin's Circulation Theorem applies, and thus the liquid well-approximates a potential flow~\cite{LandauLifshitz1987}. In other words, Laplace's equation $\nabla^2 \phi_l = 0$ is satisfied (notating $\phi_l$ as the liquid potential).
 	Considering now the gas below the interface, we assume that it is incompressible and has sufficiently low Reynolds number, such that Stokes' equations can be used in the description of a rigid lubricant. These facts can appear rather surprising from intuitive understanding of air on a large scale, however the latter of these assumptions holds immediately from applying the $h \ll L$ scaling to the gas Reynolds number~\cite{oron1997long,Batchelor1967}, and work by Mandre et al (2009)~\cite{MandreManiBrenner2009, HicksPurvis2011} demonstrates that compressibility is significant for impact speeds
 	\begin{equation}
 		U \ll \sqrt[7]{\frac{10^{15} \mu_g}{\rho_l^4 L}}.
 	\end{equation}
-	For drops of diameter $\approx 0.07 \text{--} 5.76\,\text{mm}$, this gives critical impact speeds $1.18 \text{--}2.21\,\text{m\,s}^{-1}$. Comparing to Ross Gunn (1949)~\cite{gunn1949terminal}, we are in the incompressible region for cloud droplet collisions, and small drizzle, and pesticide spray, but not for heavy rain whose drop size exceeds the cross-over diameter $\approx 0.46\,\text{mm}$.
+	For drops of diameter $\approx 0.07 \text{--} 5.76\,\text{mm}$, this gives critical impact speeds $1.18 \text{--}2.21\,\text{m\,s}^{-1}$. Comparing with Gunn \& Kinzer (1949)~\cite{gunn1949terminal}, we are in the incompressible region for cloud droplet collisions, small drizzle, and pesticide spray, but not for heavy rain whose drop size exceeds the cross-over diameter $\approx 0.46\,\text{mm}$.
 	Finally, we neglect heat transfer in the gas and mass diffusion from the gas into the liquid~\cite{ManiMandreBrenner2010} (and likewise for capillary pressure jumps, for sufficiently high values of the Weber number), and neglect body forces such as gravity.
 
-
-
-	The problem is essentially trying to couple both fluids across the evolving droplet interface $z = h(r,t)$. Impermeability and no-slip at the solid substrate give
+	\subsection{Boundary Conditions}
+	
+	We notate $\underline{u}(r,z,t) = (u_r, u_z)$ as the velocity of the gas, and $\underline{u}^{(l)}(r,z,t)$ to denote that of the liquid. For the pressure field, the variables $p_g(r,z,t)$ and $p_l(r,z,t)$ are used respectively, and are measured relative to atmospheric pressure. Turning our focus now to the system's boundary conditions, impermeability and no-slip at the solid gives gas velocity
 	\begin{equation}
 		\label{BCNoSlip}
-		\underline{u}_g(r,0) = (0,0).
+		\underline{u}(r,0,t) = (0,0),
 	\end{equation}
-	Applying impermeability at the moving interface $F(r,z,t) := z - h(r,t) = 0$ by enforcing that the material derivative $\frac{DF}{Dt} = \left( \frac{\partial}{\partial t} + \underline{u}\cdot \nabla \right)F = 0$ evaluates directly to the kinematic boundary condition~\cite{Lamb1932, BreslinAndersen1994, OronDavisBankoff1997}:
+	and, using the symmetry and far-field pressure conditions,
+		\begin{equation}
+		\label{BCPressure}
+		\left.\frac{\partial p_g(r,z,t)}{\partial r}\right|_{r=0} = 0, \qquad \lim_{r \to \infty}p_g(r,z,t) = 0.
+	\end{equation}
+	
+	Considering now impermeability at the interface, clearly $\underline{u}(r,h(r,t),t) = \underline{u}^{(l)}(r,h(r,t),t)$. Defining the level set $F(r,z,t) := z - h(r,t) = 0$ and enforcing the material derivative $\frac{DF}{Dt} = \left( \frac{\partial}{\partial t} + \underline{u}\cdot \nabla \right)F = 0$ (fluid particles on the interface remain on the interface) evaluates directly to
 	\begin{equation}
-		\label{BCKinetic}
+		\label{BCKinematic}
 		u_z(r,h) = \frac{\partial h}{\partial t} + u_r(r,h) \frac{\partial h}{\partial r},
 	\end{equation}
-	which holds for both $\underline{u}_\text{gas}$ and $\underline{u}_\text{liquid}$. From the dynamic normal-stress balance $\mathbf{T}_g \cdot \hat{\underline{n}} = \mathbf{T}_l \cdot \hat{\underline{n}}$, neglecting capillary pressure jumps initially gives $p_\text{liquid} = p_\text{gas}$ at the interface~\cite{HicksPurvis2010}.
+	a \textit{kinematic boundary condition}~\cite{Lamb1932, BreslinAndersen1994, oron1997long}. Note that equation \eqref{BCKinematic} can be equivalently represented in terms of the liquid velocity, rather than the gas velocity.
+	Finally, we consider the dynamic normal-stress balance across the interface, with a constant surface tension $\sigma$, giving $(\mathbf{T}_g - \mathbf{T}_l)\cdot \underline{\hat{n}} = \kappa \sigma \underline{\hat{n}}$~\cite{oron1997long, LandauLifshitz1987}, where $\mathbf{T} := -p\mathbf{I} + \boldsymbol{\tau}$ is the Cauchy stress tensor in the gas and liquid~\cite{Batchelor1967}, $ \underline{\hat{n}}$ is the surface normal at the interface, and $\kappa := -\nabla \cdot \underline{\hat{n}}$ is the total interfacial curvature~\cite{oron1997long}. Neglecting viscous stress tensor components $\boldsymbol{\tau}$ (as the liquid is inviscid, and the $h/L$ lubrication scaling gives $p_g \gg \mathbf{\tau}_{ij}$~\cite{oron1997long}) gives the Young-Laplace equation $p_l = p_g + \sigma \kappa$. Linearising $\kappa$ about locally flat regions, representing in axisymmetric coordinates~\cite{oron1997long}, and non-dimensionalising gives
+	\begin{equation}
+		\label{BCBernoulli}
+		p_l = p_g + \kappa / \text{We},\qquad \kappa = \frac{1}{r} \frac{\partial}{\partial r} \left( r \frac{\partial h(r,t)}{\partial r} \right),
+	\end{equation}
+	where the standard unsteady Bernoulli equation comes from neglecting capillary pressure jumps and setting the final term to $0$~\cite{HicksPurvis2010}.
 	
-	\profnote{\textbf{Tangential BC clarity:} Add one clean sentence right here explaining why we apply $u_{g,r}(r,h) = 0$ in Section II.B despite the liquid being inviscid: by continuity in the thin film, the squeezing gas moves radially at $u_{g,r} \sim (L/H)U \sim U/\delta$, whereas liquid momentum drives only $u_{l,r} \sim U$, so $u_{l,r}/u_{g,r} \sim \delta = \mathrm{St}^{-1/3} \ll 1$ and the droplet surface acts as a radially immobile wall to leading order!}
 	
-	Matching these boundary conditions yields a coupled 1D system solved via the following recipe, which structures the remainder of this section:
+	\subsection{Solving the Coupled System}
+	
+	Motivated by this matching, and recalling that the liquid potential is harmonic (in other words, the problem reduces to the boundary), we generate the following recipe that solves the coupled system:
 	\begin{enumerate}
-		\item \textbf{Gas film (Section II.B):} Solve the thin-film lubrication equation for $\partial_r p_g(r,t)$, given the current interface height $h(r,t)$ and velocity $\partial_t h(r,t)$.
-		\item \textbf{Interface coupling:} Match the gas and liquid pressures across the interface via the dynamic normal-stress boundary condition $p_l(r, h) = p_g(r, t)$ (exploiting $\partial_z p_g = 0$; later extended with surface tension in~\eqref{SurfaceTension}).
-		\item \textbf{Liquid droplet (Section II.C):} Exploit the harmonic liquid pressure ($\nabla^2 p_l = 0$) via axisymmetric Green's functions and the Method of Images to evaluate the interface acceleration $\partial^2 h / \partial t^2$ as a boundary integral of $\partial_r p_l$.
-		\item \textbf{Discretisation and time-stepping (Section II.D):} Discretise the coupled equations with a Finite Volume Method (FVM) and piecewise-affine quadrature, integrate forward in time to update $h(r,t)$, and repeat.
+		\item \textbf{Gas Solver (Section \ref{sec:GasSolve}):} Given $h(r,t_{n-1})$, solve the thin-film lubrication equation in the gas for $\frac{\partial p_g(r,z,t)}{\partial r}$.
+		\item \textbf{Boundary Coupling:} Match the gas and liquid pressures across the interface via equation \eqref{BCBernoulli}.
+		\item \textbf{Liquid Solver (Section \ref{sec:LiquidSolve}):} Use Green's functions and the Method of Images technique to produce a Boundary Integral Method for the liquid's boundary, hence solving for the liquid and generating the interface velocity $\frac{\partial h(r,t)}{\partial t}$.
+		\item Solve for $h(r,t_{n})$, then feed this as an initial condition into Step 1 to form an iterative method!
 	\end{enumerate}
 	
 	
-	\subsection{Step 1: Axisymmetric Thin-Film Lubrication Equation}
+	\subsubsection{Deriving the Axisymmetric Thin-Film Lubrication Equation} \label{sec:GasSolve}
 	
-	The whole problem is axisymmetric in the $z$ axis, hence we can perform the maths on the 2D version of the problem, then convert to a 3D problem by integrating over $\theta$. Hence, it is natural to use cylindrical polar coordinates $(r,z)$: if we used $(x,y)$, the geometry would represent an infinitely long cylinder rather than a circular drop~\cite{MandreManiBrenner2009}. We also restrict attention to normal impact, as oblique impacts remain normal to leading order~\cite{HicksPurvis2010}.
-	
-	By axisymmetry, $\partial / \partial \theta = 0$ and $u_\theta = 0$~\cite{NowakowskiZajaczkowski2022}, giving $\underline{u}(r,z)$ governed by the incompressible axisymmetric Navier--Stokes equations (in the absence of external body forces)~\cite{Batchelor1967}:
+	By axisymmetry, $\partial / \partial \theta = 0$ and $u_\theta = 0$~\cite{NowakowskiZajaczkowski2022}, giving $\underline{u}(r,z)$ described by the incompressible axisymmetric Navier--Stokes equations (in the absence of external body forces)~\cite{Batchelor1967}:
 	\begin{subequations}\label{NavierStokesAXI}
 		\begin{align}
 			\frac{1}{r} \frac{\partial (r u_r)}{\partial r} + \frac{\partial u_z}{\partial z} &= 0, \label{NavierStokesAXI:continuity} \\
@@ -164,14 +176,14 @@
 		\end{align}
 	\end{subequations}
 	
-	Rescaling the momentum equations in the slender-film regime $h / R \ll 1$ (i.e.\ locally flat), we conclude that, to leading order~\cite{Schlichting1968, OronDavisBankoff1997}:
+	Introducing the characteristic pressure width $\ell$ (the horizontal length over which pressure makes a leading-order contribution to the deformation of the droplet, i.e\ the dimple width), we rescale the momentum equations under the thin-film assumption of $h / \ell \ll 1$ (i.e.\ locally flat), we conclude that, to leading order~\cite{Schlichting1968, oron1997long}:
 	\begin{subequations}\label{BoundaryLayerScaling}
 		\begin{align}
 			\frac{\partial p_g}{\partial r} &= \mu_g \frac{\partial^2 u_r}{\partial z^2},\label{BLScaling} \\
 			\frac{\partial p_g}{\partial z} &= 0.
 		\end{align}
 	\end{subequations}
-	This directly shows that $p_g$ is a function of $r$ and $t$ only. Using the boundary conditions $u_r(r,0) = u_r(r,h(r,t)) = 0$, we can integrate~\eqref{BLScaling} to get the Plane-Poiseuille velocity profile~\cite{OronDavisBankoff1997}:
+	This directly implies that $p_g$ is a function of $r$ and $t$ only. Furthermore, scaling the continuity equation \eqref{NavierStokesAXI:continuity} with $h/L \ll 1$ gives $u_r \gg u_z$, whereas for the liquid $u^{(l)}_r \sim u^{(l)}_z$, so matching $\underline{u} = \underline{u}^{(l)}$ at the boundary gives $u_r(r,h(r,t),t) = 0$ to leading order~\cite{HicksPurvis2010,HicksPurvis2011}. Combining with no-slip \eqref{BCNoSlip}, we can integrate equation \eqref{BLScaling} to get the plane-Poiseuille velocity profile~\cite{oron1997long}:
 	\begin{equation}
 		u_r(r,z,t) = \frac{z(z-h(r,t))}{2\mu_g} \frac{\partial p_g(r,t)}{\partial r},
 	\end{equation}
@@ -180,61 +192,66 @@
 		\label{Flux}
 		Q(r,t) = \int^{h(r,t)}_0 u_r\, dz = -\frac{h^3}{12\mu_g} \frac{\partial p_g(r,t)}{\partial r}.
 	\end{equation}
-	To determine the evolution of the film thickness $h(r,t)$, we integrate the continuity equation~\eqref{NavierStokesAXI:continuity} across the entire $z$ domain~\cite{OronDavisBankoff1997, Hamrock1994}:
+	To determine the evolution of the film thickness $h(r,t)$, we integrate the continuity equation~\eqref{NavierStokesAXI:continuity} across the entire $z$ domain~\cite{oron1997long, Hamrock1994}, which gives:
 	\begin{equation}
 		\label{ContInt}
 		\int_0^{h(r,t)} \frac{1}{r} \frac{\partial (r u_r)}{\partial r}\, dz + \int_0^{h(r,t)} \frac{\partial u_z}{\partial z} \, dz = 0.
 	\end{equation}
-	Recalling Leibniz's Integration Rule and applying~\eqref{BCKinetic}~\cite{Hamrock1994}, the first term in~\eqref{ContInt} evaluates to
+	Recalling Leibniz's Integration Rule and applying the kinematic boundary condition \eqref{BCKinematic}~\cite{Hamrock1994}, the first term in equation \eqref{ContInt} evaluates to
 	\begin{equation}
 		\label{ContInt1}
 		\frac{1}{r} \frac{\partial}{\partial r}\left( r \int_0^h u_r\, dz \right) - u_r(r,h)\frac{\partial h}{\partial r} = \frac{1}{r} \frac{\partial (r Q)}{\partial r} - \left( u_z(r,h) - \frac{\partial h}{\partial t} \right),
 	\end{equation}
-	whilst the Fundamental Theorem of Calculus and~\eqref{BCNoSlip} evaluate the second term in~\eqref{ContInt} as merely $u_z(r,h)$. Combining~\eqref{ContInt1} with~\eqref{ContInt} and substituting~\eqref{Flux} for $Q$, we retrieve the axisymmetric Reynolds lubrication equation~\cite{Hamrock1994, IlssarBucherFlashner2017}:
+	whilst the Fundamental Theorem of Calculus and boundary condition \eqref{BCNoSlip} can be used to evaluate the second term in equation \eqref{ContInt} as merely $u_z(r,h)$. Combining all this with equation \eqref{ContInt} and substituting equation \eqref{Flux} for flux $Q$, we retrieve the axisymmetric Reynolds lubrication equation~\cite{Hamrock1994, IlssarBucherFlashner2017}:
 	\begin{equation}
 		\frac{\partial h(r,t)}{\partial t} = \frac{1}{r}\frac{\partial }{\partial r}\left( \frac{rh^3}{12\mu_g} \frac{\partial p_g(r,t)}{\partial r} \right).
 	\end{equation}
-	Scaling radial lengths by the drop radius $R$, film thickness by $H$, time by $R/U$, and pressures by the liquid inertial scale $\rho_l U^2$, this can be expressed in non-dimensional form as:
+	Scaling radial lengths and film thickness by the drop length $L$, time by $L/U$, and pressure by the liquid inertial scale $\rho_l U^2$, this can be expressed in non-dimensional form as~\cite{HicksPurvis2010, hendrix2016universal}:
 	\begin{equation}\label{LubricationND}
 		\frac{\partial h(r,t)}{\partial t} = \frac{\text{St}}{12} \frac{1}{r}\frac{\partial q(r,t)}{\partial r} := \frac{\text{St}}{12} \frac{1}{r}\frac{\partial }{\partial r}\left(  rh^3 \frac{\partial p_g(r,t)}{\partial r} \right),
 	\end{equation}
-	where $\text{St} = \frac{\rho_l R U}{\mu_g}$ is the Stokes number, and $q$ is the effective radial flux through the gas.
-	
-	\profnote{\textbf{Non-dimensionalisation fix:} In the sentence right before~\eqref{LubricationND}, scaling film thickness by $H \neq R$ would leave an extra $(H/R)^2$ factor on the RHS. To obtain~\eqref{LubricationND} (outer non-dimensional variables prior to the $\delta$ rescaling), film thickness $h$ must also be scaled by $R$!}
+	where $q$ is the effective radial flux through the gas.
 	
 	
-	\subsection{Step 2: Axisymmetric Boundary Integral Formulation for the Droplet}
+	\subsubsection{Deriving the Axisymmetric Boundary Integral Formula} \label{sec:LiquidSolve}
 	
-	We now reset our thin-film assumptions and model the liquid pressure $p_l(r,z)$ within the droplet. Introducing the characteristic pressure width $\ell$ (the horizontal length over which pressure makes a leading-order contribution to droplet deformation) and the small ratio $\delta := \ell/R$, we rescale $L \to \delta L$, $t \to \delta^2 t$, $h \to \delta^2 h$, $U \to U$, and $p \to p/\delta$. To leading order as $z \to 0$, we lose the advective terms of the material derivative $\frac{D}{Dt}$~\cite{HicksPurvis2010, SmithLiWu2003}, so that~\eqref{BCKinetic} reduces to~\cite{HicksPurvis2010}
+	Defining the scale factor $\delta := \ell/L \ll 1$, such that $L \to \delta L$, $t \to \delta^2 t$, $h \to \delta^2 h$, $U \to U$, and $p \to p/\delta$. As $\delta \to 0$, to leading order we lose the advective terms of the material derivative $\frac{D}{Dt}$~\cite{HicksPurvis2010, SmithLiWu2003}, meaning the kinematic boundary condition \eqref{BCKinematic} (for the liquid) reduces to~\cite{HicksPurvis2010}
 	\begin{equation}
 		\label{KineticApprox}
-		\frac{\partial h}{\partial t} = u_z(r, h),
+		\frac{\partial h}{\partial t} = u^{(l)}_z(r, h).
 	\end{equation}
-	flattening the droplet interface onto the $z = 0$ plane, while the inviscid (high-$\text{Re}$) axisymmetric momentum equations~\eqref{NavierStokesAXI}\flownote{Updated reference from removed full 3D Navier--Stokes to~\eqref{NavierStokesAXI}.} linearise to:
+	In other words, the droplet interface sits at $z = \delta h$, and so flattens entirely onto the $z = 0$ plane! Meanwhile, the inviscid axisymmetric momentum equations \eqref{NavierStokesAXI} linearise cleanly to
 	\begin{equation}
 		\label{NSHarmonic}
-		\frac{\partial \underline{u}_l}{\partial t} = -\left( \frac{\partial p_l}{\partial r}, \frac{\partial p_l}{\partial z} \right).
-	\end{equation}
-	
-	\profnote{Clarify that advective terms drop out and the interface flattens onto $z = 0^+$ in the asymptotic limit $\delta \to 0$ (rather than `$z \to 0$`).}
-	
-	Taking the cylindrical divergence of~\eqref{NSHarmonic} and equating to~\eqref{NavierStokesAXI:continuity} shows that the liquid pressure field is harmonic~\cite{HicksPurvis2010, SmithLiWu2003, Pozrikidis1992}:
+		\frac{\partial \underline{u}^{(l)}}{\partial t} = -\left( \frac{\partial p_l}{\partial r}, \frac{\partial p_l}{\partial z} \right).
+	\end{equation}	
+	Taking the cylindrical divergence of equation \eqref{NSHarmonic}, and equating to the continuity equation \eqref{NavierStokesAXI:continuity} gives~\cite{HicksPurvis2010, SmithLiWu2003}:
 	\begin{equation}
 		\label{PressureLaplace}
-		\nabla^2 p_l = \frac{1}{r}\frac{\partial}{\partial r}\left(r \frac{\partial p_l}{\partial r}\right) + \frac{\partial^2 p_l}{\partial z^2} = 0,
+		\nabla^2 p_l = \frac{1}{r}\frac{\partial}{\partial r}\left(r \frac{\partial p_l}{\partial r}\right) + \frac{\partial^2 p_l}{\partial z^2} = 0.
 	\end{equation}
-	so by the weak maximum principle $p_l$ is determined uniquely from its boundary values~\cite{Evans2010}. Differentiating~\eqref{KineticApprox} in time and substituting~\eqref{NSHarmonic} relates the vertical interface acceleration directly to the boundary pressure gradient:
+	In other words, $p_l$ pressure field is harmonic~\cite{Pozrikidis1992}, so by the weak maximum principle and boundary condition \eqref{BCPressure} it is determined uniquely from its boundary values (for example, using the Dirichlet Principle)~\cite{Evans2010}. This motivates the use of a technique called the \textbf{boundary integral method} (BIM), which reduces the entire problem of solving the drop physics to a path integral along the interface. Specifically, by differentiating equation \eqref{KineticApprox} in time and substituting into equation \eqref{NSHarmonic}, we relates the vertical interface acceleration directly to the boundary pressure gradient:
 	\begin{equation}
 		\label{KineticODE}
 		-\frac{\partial^2 h(r,t)}{\partial t^2} = \left.\frac{\partial p_l(r,z)}{\partial z}\right|_{z \to 0^+}.
 	\end{equation}
 	
-	To express~\eqref{KineticODE} purely on the droplet boundary via a \textbf{boundary integral method} (BIM), we introduce the axisymmetric free-space Green's function $G(r,z; r',z')$ satisfying $-\nabla^2 G = \frac{\delta(r-r')\delta(z-z')}{2\pi r'}$~\cite{Jackson1999, Pozrikidis1992} (intuitively, the response at $(r,z)$ to an impulsive ring source at $(r',z')$). Expanding in the radial eigenfunctions $J_0(kr')$ gives the Hankel integral~\cite{Jackson1999, Watson1944}
+	
+	
+	
+	NOTE TO ALFIE: CONTINUE FROM HERE PLS THANK YOU!!!!!!!!!!!
+	
+	
+	
+	
+	
+	
+	To formulate this BIM, we introduce the axisymmetric free-space Green's function $G(r,z; r',z')$ satisfying $-\nabla^2 G = \frac{\delta(r-r')\delta(z-z')}{2\pi r'}$~\cite{Jackson1999, Pozrikidis1992} (intuitively, the response at $(r,z)$ to an impulsive ring source at $(r',z')$). Expanding in the radial eigenfunctions $J_0(kr')$ gives the Hankel integral~\cite{Jackson1999, Watson1944}
 	\begin{equation}
 		\label{GreenHankel}
 		G(r, z; r', z') = \frac{1}{4\pi} \int_0^\infty J_0(k r) J_0(k r') e^{-k|z-z'|} \, dk,
 	\end{equation}
-	which Lipschitz--Hankel showed admits the exact closed-form representation~\cite{Pozrikidis1992, GradshteynRyzhik2014}
+	which, via the Lipschitz--Hankel integral, admits the exact closed-form representation~\cite{Pozrikidis1992, GradshteynRyzhik2014}
 	\begin{equation}
 		\label{GreenElliptic}
 		G(r,z; r',z') = \frac{K(m)}{2\pi^2\sqrt{(r+r')^2+(z-z')^2}}, \qquad
@@ -247,7 +264,7 @@
 		\label{Green2}
 		-p_l(r,z) = \iint_\Omega \left(p_l \nabla^2 G - G \nabla^2 p_l\right) 2\pi r' dr' dz' = \oint_{\partial\Omega} \left(p_l \frac{\partial G}{\partial n'} - G \frac{\partial p_l}{\partial n'}\right) 2\pi r' ds.
 	\end{equation}
-	Since the leading-order approximation flattens the interface onto the $z' = 0$ plane, the outer boundary vanishes as $\sqrt{r'^2 + z'^2} \to \infty$~\cite{Pozrikidis1992}, leaving $ds = dr'$ along $z'=0$ with $n' = -z'$. However, $\frac{\partial p_l}{\partial z'}$ remains inside~\eqref{Green2}, which is the exact quantity we are wishing to solve for via~\eqref{KineticODE}. We eliminate it using the \textbf{Method of Images}~\cite{Pozrikidis1992}, subtracting an image Green's function at $-z'$:
+	Since the leading-order approximation flattens the interface onto the $z' = 0$ plane, the outer boundary vanishes as $\sqrt{r'^2 + z'^2} \to \infty$~\cite{Pozrikidis1992}, leaving $ds = dr'$ along $z'=0$ with $\underline{\hat{n}} = -\underline{\hat{z}}$. However, $\frac{\partial p_l}{\partial z'}$ remains inside~\eqref{Green2}, which is the exact quantity we with to solve for via~\eqref{KineticODE}. We eliminate it using the \textbf{Method of Images}~\cite{Pozrikidis1992}, subtracting an image Green's function at $-z'$:
 	\[
 	G_M(r,z; r',z') := G(r,z; r',z') - G(r,z; r',-z') = G(r,z; r',z') - G(r,-z; r',z').
 	\]
@@ -261,7 +278,7 @@
 		\end{aligned}
 	\end{equation}
 	
-	Because~\eqref{LubricationND} directly produces $\frac{\partial p_g}{\partial r}$ (and $p_g = p_l$ at the interface), it is much easier numerically to express $p_l(r,z)$ as an integral of $\frac{\partial p_l}{\partial r'}$. Using the Bessel derivative identities $\frac{\partial}{\partial r} J_0(kr) = -kJ_1(kr)$ and $krJ_0(kr) = \frac{\partial}{\partial r}(rJ_1(kr))$~\cite{AbramowitzStegun1964}, integration by parts in $r'$ (with far-field condition $\lim_{r\to\infty} p_l(r,0)=0$ and $\lim_{r\to 0} rJ_1(kr)=0$~\cite{Jackson1999, AbramowitzStegun1964}) converts~\eqref{PressureGreen} to:
+	Because~\eqref{LubricationND} directly produces $\frac{\partial p_g}{\partial r}$ (with $p_g$ coupled to $p_l$ at the boundary via equation \eqref{BCBernoulli}), it is much easier numerically to express $p_l(r,z)$ as an integral of $\frac{\partial p_l}{\partial r'}$. Using the Bessel derivative identities $\frac{\partial}{\partial r} J_0(kr) = -kJ_1(kr)$ and $krJ_0(kr) = \frac{\partial}{\partial r}(rJ_1(kr))$~\cite{AbramowitzStegun1964}, integration by parts in $r'$ (with far-field condition $\lim_{r\to\infty} p_l(r,0)=0$ and $\lim_{r\to 0} rJ_1(kr)=0$~\cite{Jackson1999, AbramowitzStegun1964}) converts~\eqref{PressureGreen} to:
 	\begin{equation}
 		\label{PressureGreenIBP}
 		p_l(r, z) = -\int^\infty _0 \frac{\partial p_l(r',0)}{\partial r'} r' \int^\infty _0 J_0(kr)J_1(kr')e^{-kz}\, dk\, dr'.
@@ -270,7 +287,7 @@
 	\begin{equation}
 		\label{BoundaryIntegralAntiderivative}
 		\begin{aligned}
-			\frac{\partial^2 h(r, t)}{\partial t^2} = -\lim_{z \to 0} \frac{\partial p_l(r,z)}{\partial z} &= \lim_{z \to 0} \int^\infty _0 \frac{\partial p_l(r',0)}{\partial r'} r' \int^\infty _0 J_0(kr)\left[ \frac{\partial }{\partial r'}J_0(kr') \right]e^{-kz}\, dk\, dr' \\
+			\frac{\partial^2 h(r, t)}{\partial t^2} = -\lim_{z \to 0^+} \frac{\partial p_l(r,z)}{\partial z} &= \lim_{z \to 0} \int^\infty _0 \frac{\partial p_l(r',0)}{\partial r'} r' \int^\infty _0 J_0(kr)\left[ \frac{\partial }{\partial r'}J_0(kr') \right]e^{-kz}\, dk\, dr' \\
 			&= \int^\infty _0 \frac{\partial p_l(r',0)}{\partial r'} r' \left[ \frac{\partial }{\partial r'} \left( \frac{2K(m)}{\pi\sqrt{(r+r')^2 + z^2}} \right) \right]_{z=0}\, dr'.
 		\end{aligned}
 	\end{equation}
@@ -281,9 +298,11 @@
 	\end{equation}
 	Since $m$ is the squared ratio of geometric to arithmetic mean of $r$ and $r'$, $\sqrt{m} \le 1$ and the elliptic functions are well-defined~\cite{HicksEtAl2012}. However, at $r = r'$ ($m \to 1^-$), $\frac{E(m)}{r - r'}$ exhibits a simple pole requiring the Cauchy Principal Value ($\text{PV}$)~\cite{Pozrikidis1992}, while $K(m) \sim \ln\left(\frac{4(r+r')}{|r-r'|}\right)$~\cite{AbramowitzStegun1964} introduces an integrable logarithmic singularity. Rather than explicitly desingularising~\eqref{BoundaryIntegral}, we exploit the antiderivative form~\eqref{BoundaryIntegralAntiderivative} directly in our numerical scheme below.
 	
+	TALK ABOUT HOW SOLVE FULL THINGY LIKE IN OTHER METHODS!!!!!!!!	
 	
-	\subsection{Step 3: Numerical Discretisation (FVM and Piecewise-Affine Quadrature)}
-	\label{sec:AffineApprox}
+	\subsection{Numerical Discretisation (FVM and Piecewise-Affine Quadrature)} \label{sec:AffineApprox}
+	
+	Something something FVM
 	
 	We discretise the finite spatial domain $r \in [0, R]$ (where $R \gg 1$ approximates the far-field condition $\lim_{r\to\infty} p_l = 0$) using the Finite Volume Method (FVM), enforcing divergence-free flow within each cell $i$, centred at $r_i$ with width $s_i$ and half-grid faces $r_{i\pm 1/2}$ (Figure~\ref{fig:FVMGrid}).
 	
@@ -635,7 +654,10 @@
 	}
 	
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	\bibliographystyle{plain}
-	\bibliography{LaTex_References}
+	\begin{multicols}{2}
+		\footnotesize
+		\bibliographystyle{plain}
+		\bibliography{LaTex_References}
+	\end{multicols}
 	
 \end{document}

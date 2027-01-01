@@ -5,46 +5,47 @@ Reallocating 'name_of_file' (item size: 1) to 6 items.
 The style file: plain.bst
 Reallocating 'name_of_file' (item size: 1) to 17 items.
 Database file #1: LaTex_References.bib
+Warning--I didn't find a database entry for "OronDavisBankoff1997"
 Warning--can't use both author and editor fields in GradshteynRyzhik2014
-You've used 53 entries,
+You've used 51 entries,
             2118 wiz_defined-function locations,
-            837 strings with 12157 characters,
-and the built_in function-call counts, 16882 in all, are:
-= -- 1624
-> -- 863
+            827 strings with 11919 characters,
+and the built_in function-call counts, 16167 in all, are:
+= -- 1550
+> -- 832
 < -- 1
-+ -- 344
-- -- 286
-* -- 1260
-:= -- 2929
-add.period$ -- 159
-call.type$ -- 53
-change.case$ -- 291
++ -- 332
+- -- 276
+* -- 1201
+:= -- 2811
+add.period$ -- 153
+call.type$ -- 51
+change.case$ -- 280
 chr.to.int$ -- 0
-cite$ -- 54
-duplicate$ -- 601
-empty$ -- 1294
-format.name$ -- 286
-if$ -- 3418
+cite$ -- 52
+duplicate$ -- 579
+empty$ -- 1238
+format.name$ -- 276
+if$ -- 3273
 int.to.chr$ -- 0
-int.to.str$ -- 53
-missing$ -- 68
-newline$ -- 268
-num.names$ -- 108
-pop$ -- 275
+int.to.str$ -- 51
+missing$ -- 66
+newline$ -- 258
+num.names$ -- 104
+pop$ -- 268
 preamble$ -- 1
-purify$ -- 249
+purify$ -- 240
 quote$ -- 0
-skip$ -- 369
+skip$ -- 354
 stack$ -- 0
-substring$ -- 986
-swap$ -- 56
+substring$ -- 920
+swap$ -- 54
 text.length$ -- 1
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 176
+type$ -- 168
 warning$ -- 1
-while$ -- 159
-width$ -- 55
-write$ -- 594
-(There was 1 warning)
+while$ -- 151
+width$ -- 53
+write$ -- 572
+(There were 2 warnings)
